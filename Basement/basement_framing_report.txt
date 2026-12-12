@@ -1,0 +1,12 @@
+RoomA_HallWall   X[152.4,5829.3] Y[3200.4,3289.3] Z[101.6,2362.0]
+RoomA_SouthWall  X[5740.4,5829.3] Y[152.4,3200.4] Z[101.6,2362.0]
+RoomB_HallWall   X[152.4,5067.3] Y[4635.7,4724.6] Z[101.6,2362.0]
+RoomB_SouthWall  X[4978.4,5067.3] Y[4724.6,7772.6] Z[101.6,2362.0]
+Door_RoomA       X[3073.4,3108.3] Y[2387.6,3200.4] Z[101.6,2133.6]
+Door_RoomB       X[3073.4,3108.3] Y[4724.6,5537.4] Z[101.6,2133.6]
+Room A interior X[152.4,5740.4] Y[152.4,3200.4] = 220 x 120 in
+Room B interior X[152.4,4978.4] Y[4724.6,7772.6] = 190 x 120 in
+Hall Y[3289.3,4635.7] = 53.0 in clear
+Door RO X[3048.0,3911.6], head Z 2197.1
+linked into Basement.FCStd Assembly: ['Joints', 'Body', 'GroundedJoint', 'Floor_Joists', 'Joint', 'Dryer', 'Washer', 'LaundrySink', 'BasementFraming']
+DONE
