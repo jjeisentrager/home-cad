@@ -6,13 +6,19 @@ door slabs), then link the result into Basement.FCStd's Assembly.
 
   Room A  (under main-floor Bedroom 2, WEST side)  : 120" wide x 220" long
   Room B  (under the Master bedroom,   EAST side)  : 120" wide x 190" long
+  Bathroom (south of Room B, EAST side)            : 120" wide x  63" long
+  Utility  (south of the bath, EAST side)          : 120" wide x 195" long
+  (all dimensions are INSIDE faces of the walls)
   Hallway between them (~53"), under the centre beam; the north-wall
   penetration ("big hole", Y 3500-4500) lands at the end of the hall.
 
 Both rooms start at the north foundation wall's inner face (X=152.4) and run
 south (+X). Each room's door is in its hall-side long wall, rough opening
 starting 120" from the OUTSIDE of the north wall (X=3048), directly across
-the hall from the other.
+the hall from the other. The bath (28" door) and utility (32" door) open to
+the hall with 18" between their openings, centred on the partition between
+them, each hinged on the 18" side. The utility room's hall wall stops at the
+chimney (its masonry closes that stretch).
 
 Foundation walls are 6" (inner faces X=152.4 / Y=152.4 / Y=7772.4, see
 place_laundry.py). Walls run slab top (Z=101.6) to the joist underside
@@ -61,14 +67,27 @@ A_X1 = FDN_IN + A_LEN                # 5740.4
 A_Y1 = FDN_IN + ROOM_W               # 3200.4  (room A interior east face)
 B_X1 = FDN_IN + B_LEN                # 4978.4
 B_Y0 = EAST_IN - ROOM_W              # 4724.4  (room B interior west face)
+BATH_X0 = B_X1 + T                   # 5067.3
+BATH_X1 = BATH_X0 + 63.0 * IN        # 6667.5
+UT_X0 = BATH_X1 + T                  # 6756.4
+UT_X1 = UT_X0 + 195.0 * IN           # 11709.4
+CHIM_X0, CHIM_X1 = 9855.2, 11658.6   # chimney mass N/S faces (stands on the hall-wall line)
+PART_C = BATH_X1 + T / 2.0           # partition centre
+GAP18 = 18.0 * IN
+BATH_RO = (PART_C - GAP18 / 2 - 30.0 * IN, PART_C - GAP18 / 2)    # 28" door, 30" RO
+UT_RO = (PART_C + GAP18 / 2, PART_C + GAP18 / 2 + 34.0 * IN)      # 32" door, 34" RO
 
-# walls: (name, axis the wall runs along, start, end, perpendicular face min, door RO or None)
+# walls: (name, axis the wall runs along, start, end, perpendicular face min, [door ROs])
 # 'x' walls run along world X; 'y' walls along world Y. perp = min coord of the wall thickness.
 WALLS = [
-    ("RoomA_HallWall", "x", FDN_IN, A_X1 + T, A_Y1, (RO_X0, RO_X0 + RO_W)),
-    ("RoomA_SouthWall", "y", FDN_IN, A_Y1, A_X1, None),
-    ("RoomB_HallWall", "x", FDN_IN, B_X1 + T, B_Y0 - T, (RO_X0, RO_X0 + RO_W)),
-    ("RoomB_SouthWall", "y", B_Y0, EAST_IN, B_X1, None),
+    ("RoomA_HallWall", "x", FDN_IN, A_X1 + T, A_Y1, [(RO_X0, RO_X0 + RO_W)]),
+    ("RoomA_SouthWall", "y", FDN_IN, A_Y1, A_X1, []),
+    ("RoomB_HallWall", "x", FDN_IN, B_X1 + T, B_Y0 - T, [(RO_X0, RO_X0 + RO_W)]),
+    ("RoomB_SouthWall", "y", B_Y0, EAST_IN, B_X1, []),
+    ("BathUtil_HallWall", "x", BATH_X0, CHIM_X0, B_Y0 - T, [BATH_RO, UT_RO]),
+    ("Util_HallWall_S", "x", CHIM_X1, UT_X1, B_Y0 - T, []),
+    ("Bath_UtilPartition", "y", B_Y0, EAST_IN, BATH_X1, []),
+    ("Util_SouthWall", "y", B_Y0 - T, EAST_IN, UT_X1, []),
 ]
 
 
@@ -80,20 +99,18 @@ def bx(ax, a0, a1, p0, z0, z1):
     return Part.makeBox(T, a1 - a0, z1 - z0, App.Vector(p0, a0, SLAB + z0))
 
 
-def wall(ax, a0, a1, p0, door):
+def wall(ax, a0, a1, p0, doors):
     s = []
     top0 = WALL_H - PLATE_T
     s.append(bx(ax, a0, a1, p0, top0, WALL_H))                 # top plate
-    if door:                                                   # bottom plate cut at the door
-        s.append(bx(ax, a0, door[0], p0, 0, PLATE_T))
-        s.append(bx(ax, door[1], a1, p0, 0, PLATE_T))
-    else:
-        s.append(bx(ax, a0, a1, p0, 0, PLATE_T))
-    keep_out = None
-    if door:
-        r0, r1 = door
+    xs = a0                                                    # bottom plate, cut at doors
+    for r0, r1 in sorted(doors):
+        s.append(bx(ax, xs, r0, p0, 0, PLATE_T)); xs = r1
+    s.append(bx(ax, xs, a1, p0, 0, PLATE_T))
+    keep = []
+    for r0, r1 in doors:
         kl, jl, jr, kr = r0 - 2 * STUD_W, r0 - STUD_W, r1, r1 + STUD_W
-        keep_out = (kl - 1.0, kr + STUD_W + 1.0)
+        keep.append((kl - 1.0, kr + STUD_W + 1.0))
         s.append(bx(ax, kl, kl + STUD_W, p0, PLATE_T, top0))       # king studs
         s.append(bx(ax, kr, kr + STUD_W, p0, PLATE_T, top0))
         s.append(bx(ax, jl, jl + STUD_W, p0, PLATE_T, RO_H))       # jack studs
@@ -107,7 +124,7 @@ def wall(ax, a0, a1, p0, door):
     if abs(pos[-1] - end) > 1e-6:
         pos.append(end)
     for q in pos:
-        if keep_out and keep_out[0] < q + STUD_W and q < keep_out[1]:
+        if any(k0 < q + STUD_W and q < k1 for k0, k1 in keep):
             continue
         s.append(bx(ax, q, q + STUD_W, p0, PLATE_T, top0))
     return Part.makeCompound(s)
@@ -120,12 +137,19 @@ for name, ax, a0, a1, p0, door in WALLS:
     o.Shape = wall(ax, a0, a1, p0, door)
     walls.append(o)
 
-# door slabs, swung 90 deg open into each room, hinged on the north (low-X) jamb
-hx = RO_X0 + (RO_W - DOOR_W) / 2.0          # hinge-side edge of the slab
-for name, yface, sgn in (("Door_RoomA", A_Y1, -1), ("Door_RoomB", B_Y0, +1)):
-    y0 = yface if sgn > 0 else yface - DOOR_W
+# door slabs, swung 90 deg open into each room.
+# (name, RO, slab width, room-side wall face Y, +1 room is +Y / -1 room is -Y, hinge 'n'|'s')
+DOORS = [
+    ("Door_RoomA", (RO_X0, RO_X0 + RO_W), DOOR_W, A_Y1, -1, "n"),
+    ("Door_RoomB", (RO_X0, RO_X0 + RO_W), DOOR_W, B_Y0, +1, "n"),
+    ("Door_Bath", BATH_RO, 28.0 * IN, B_Y0, +1, "s"),
+    ("Door_Utility", UT_RO, DOOR_W, B_Y0, +1, "n"),
+]
+for name, (r0, r1), w, yface, sgn, hinge in DOORS:
+    hx = r0 + IN if hinge == "n" else r1 - IN - DOOR_T
+    y0 = yface if sgn > 0 else yface - w
     o = doc.addObject("Part::Feature", name)
-    o.Shape = Part.makeBox(DOOR_T, DOOR_W, DOOR_H, App.Vector(hx, y0, SLAB))
+    o.Shape = Part.makeBox(DOOR_T, w, DOOR_H, App.Vector(hx, y0, SLAB))
     doors.append(o)
 
 part = doc.addObject("App::Part", "Part")
@@ -151,7 +175,9 @@ for o in walls + doors:
 P("Room A interior X[%.1f,%.1f] Y[%.1f,%.1f] = %.0f x %.0f in" % (FDN_IN, A_X1, FDN_IN, A_Y1, A_LEN / IN, ROOM_W / IN))
 P("Room B interior X[%.1f,%.1f] Y[%.1f,%.1f] = %.0f x %.0f in" % (FDN_IN, B_X1, B_Y0, EAST_IN, B_LEN / IN, ROOM_W / IN))
 P("Hall Y[%.1f,%.1f] = %.1f in clear" % (A_Y1 + T, B_Y0 - T, (B_Y0 - T - A_Y1 - T) / IN))
-P("Door RO X[%.1f,%.1f], head Z %.1f" % (RO_X0, RO_X0 + RO_W, SLAB + RO_H))
+P("Bath interior X[%.1f,%.1f] = %.0f in; Utility interior X[%.1f,%.1f] = %.0f in" % (BATH_X0, BATH_X1, (BATH_X1 - BATH_X0) / IN, UT_X0, UT_X1, (UT_X1 - UT_X0) / IN))
+P("Door RO A/B X[%.1f,%.1f]; bath RO X[%.1f,%.1f]; utility RO X[%.1f,%.1f]; gap %.1f in; head Z %.1f" % (
+    RO_X0, RO_X0 + RO_W, BATH_RO[0], BATH_RO[1], UT_RO[0], UT_RO[1], (UT_RO[0] - BATH_RO[1]) / IN, SLAB + RO_H))
 
 # --- link into the Basement assembly (idempotent) ---------------------------
 bas = App.openDocument(os.path.join(OUT, "Basement.FCStd"))
