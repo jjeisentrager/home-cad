@@ -8,6 +8,8 @@ door slabs), then link the result into Basement.FCStd's Assembly.
   Room B  (under the Master bedroom,   EAST side)  : 120" wide x 190" long
   Bathroom (south of Room B, EAST side)            : 120" wide x  63" long
   Utility  (south of the bath, EAST side)          : 120" wide x 195" long
+  Room C   (south of Room A, WEST side, across from the bath): 100" along
+           the hall x 120" (west foundation to the hall wall)
   (all dimensions are INSIDE faces of the walls)
   Hallway between them (~53"), under the centre beam; the north-wall
   penetration ("big hole", Y 3500-4500) lands at the end of the hall.
@@ -76,11 +78,16 @@ PART_C = BATH_X1 + T / 2.0           # partition centre
 GAP18 = 18.0 * IN
 BATH_RO = (PART_C - GAP18 / 2 - 30.0 * IN, PART_C - GAP18 / 2)    # 28" door, 30" RO
 UT_RO = (PART_C + GAP18 / 2, PART_C + GAP18 / 2 + 34.0 * IN)      # 32" door, 34" RO
+C_X0 = A_X1 + T                      # 5829.3  (room C north face = room A south wall)
+C_X1 = C_X0 + 100.0 * IN             # 8369.3
+C_RO = (C_X0 + 4.0 * IN, C_X0 + 4.0 * IN + RO_W)                 # 32" door at the north end
 
 # walls: (name, axis the wall runs along, start, end, perpendicular face min, [door ROs])
 # 'x' walls run along world X; 'y' walls along world Y. perp = min coord of the wall thickness.
 WALLS = [
     ("RoomA_HallWall", "x", FDN_IN, A_X1 + T, A_Y1, [(RO_X0, RO_X0 + RO_W)]),
+    ("RoomC_HallWall", "x", C_X0, C_X1 + T, A_Y1, [C_RO]),
+    ("RoomC_SouthWall", "y", FDN_IN, A_Y1, C_X1, []),
     ("RoomA_SouthWall", "y", FDN_IN, A_Y1, A_X1, []),
     ("RoomB_HallWall", "x", FDN_IN, B_X1 + T, B_Y0 - T, [(RO_X0, RO_X0 + RO_W)]),
     ("RoomB_SouthWall", "y", B_Y0, EAST_IN, B_X1, []),
@@ -142,6 +149,7 @@ for name, ax, a0, a1, p0, door in WALLS:
 DOORS = [
     ("Door_RoomA", (RO_X0, RO_X0 + RO_W), DOOR_W, A_Y1, -1, "n"),
     ("Door_RoomB", (RO_X0, RO_X0 + RO_W), DOOR_W, B_Y0, +1, "n"),
+    ("Door_RoomC", C_RO, DOOR_W, A_Y1, -1, "n"),
     ("Door_Bath", BATH_RO, 28.0 * IN, B_Y0, +1, "s"),
     ("Door_Utility", UT_RO, DOOR_W, B_Y0, +1, "n"),
 ]
@@ -174,6 +182,7 @@ for o in walls + doors:
     P("%-16s X[%.1f,%.1f] Y[%.1f,%.1f] Z[%.1f,%.1f]" % (o.Name, b.XMin, b.XMax, b.YMin, b.YMax, b.ZMin, b.ZMax))
 P("Room A interior X[%.1f,%.1f] Y[%.1f,%.1f] = %.0f x %.0f in" % (FDN_IN, A_X1, FDN_IN, A_Y1, A_LEN / IN, ROOM_W / IN))
 P("Room B interior X[%.1f,%.1f] Y[%.1f,%.1f] = %.0f x %.0f in" % (FDN_IN, B_X1, B_Y0, EAST_IN, B_LEN / IN, ROOM_W / IN))
+P("Room C interior X[%.1f,%.1f] Y[%.1f,%.1f] = %.0f x %.0f in; door RO X[%.1f,%.1f]" % (C_X0, C_X1, FDN_IN, A_Y1, (C_X1 - C_X0) / IN, ROOM_W / IN, C_RO[0], C_RO[1]))
 P("Hall Y[%.1f,%.1f] = %.1f in clear" % (A_Y1 + T, B_Y0 - T, (B_Y0 - T - A_Y1 - T) / IN))
 P("Bath interior X[%.1f,%.1f] = %.0f in; Utility interior X[%.1f,%.1f] = %.0f in" % (BATH_X0, BATH_X1, (BATH_X1 - BATH_X0) / IN, UT_X0, UT_X1, (UT_X1 - UT_X0) / IN))
 P("Door RO A/B X[%.1f,%.1f]; bath RO X[%.1f,%.1f]; utility RO X[%.1f,%.1f]; gap %.1f in; head Z %.1f" % (
