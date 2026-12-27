@@ -18,6 +18,9 @@ bath counters and the master-bath towel closet.
   MasterCounter    vanity between the towel closet and the toilet; it stops
                    15" from the toilet centreline (IPC 405.3.1 side clearance).
   HallCounter      62" vanity on the hall wall, across from the tub.
+  Shower_*         master shower, 48" x 55" tiled, across the south end of the
+                   master bath over the existing shower drain stub; curb, glass
+                   panel + 24" glass door, valve and head on the south wall.
 
 Coordinates: world X/Y (mm); Z is Main-assembly local, where the subfloor top
 (finished floor reference) is Z = 12.7 (world 2603.5). The App::Part is linked
@@ -118,6 +121,50 @@ MC_X1 = TOILET_CX - 15 * IN
 vanity("MasterCounter", TC_X1, MC_X1, Y_WET_N, +1)
 vanity("HallCounter", X_HB_W, X_HB_W + 62 * IN, Y_HALL_S, +1)
 
+# --- master shower: 48" x 55" tiled shower across the south end of the bath --
+# Built around the existing shower drain stub (S-trap inlet, DrainAssembly
+# "STrap") at world (6705, 6968). The curb starts 16" off the toilet
+# centreline (>= 15" side clearance). Entry from the walkway in front of the
+# toilet through a 24" glass door at the outside-wall end; fixed glass panel
+# behind it. Valve + head on the interior south wall (not the exterior wall).
+SH_X0 = 6273.8                  # curb north face (16" off toilet CL)
+SH_X1 = 7492.9                  # south wall face (V_n39 north face)
+SH_Y0 = Y_WET_N                 # wet wall face
+SH_Y1 = 7823.2                  # exterior wall inner face
+CURB_W, CURB_H = 4.0 * IN, 4.5 * IN
+TILE = 0.5 * IN
+DRAIN = (6705.0, 6968.0)
+GRAY = (0.80, 0.80, 0.78)
+GLASS = (0.75, 0.88, 0.92)
+CHROME = (0.70, 0.72, 0.75)
+cx = SH_X0 + CURB_W
+items.append(("Shower_Curb", box(SH_X0, cx, SH_Y0, SH_Y1, FLOOR, FLOOR + CURB_H), GRAY))
+items.append(("Shower_Floor", box(cx, SH_X1, SH_Y0, SH_Y1, FLOOR, FLOOR + 1.0 * IN), GRAY))
+items.append(("Shower_Drain", Part.makeCylinder(55.0, 3.0, App.Vector(DRAIN[0], DRAIN[1], FLOOR + 1.0 * IN)), CHROME))
+TH = FLOOR + 84 * IN
+items.append(("Shower_Tile", Part.makeCompound([
+    box(cx, SH_X1 - TILE, SH_Y0, SH_Y0 + TILE, FLOOR + 1.0 * IN, TH),        # wet wall
+    box(SH_X1 - TILE, SH_X1, SH_Y0, SH_Y1, FLOOR + 1.0 * IN, TH),            # south wall
+    box(cx, SH_X1 - TILE, SH_Y1 - TILE, SH_Y1, FLOOR + 1.0 * IN, TH)]), GRAY))  # exterior wall
+GL_T = 0.375 * IN
+gx = SH_X0 + CURB_W / 2 - GL_T / 2
+GZ0, GZ1 = FLOOR + CURB_H, FLOOR + CURB_H + 72 * IN
+DOOR_Y0 = SH_Y1 - TILE - 3.0 - 24 * IN
+items.append(("Shower_GlassFixed", box(gx, gx + GL_T, SH_Y0 + TILE + 3.0, DOOR_Y0 - 6.0, GZ0, GZ1), GLASS))
+items.append(("Shower_GlassDoor", box(gx, gx + GL_T, DOOR_Y0, SH_Y1 - TILE - 3.0, GZ0, GZ1), GLASS))
+vy = (SH_Y0 + SH_Y1) / 2
+vr = App.Rotation(App.Vector(0, 1, 0), -90)                       # discs facing -X
+def disc(r, h, z):
+    c = Part.makeCylinder(r, h)
+    c.Placement = App.Placement(App.Vector(SH_X1 - TILE, vy, z), vr)
+    return c
+items.append(("Shower_Valve", disc(90.0, 12.0, FLOOR + 48 * IN), CHROME))
+arm = Part.makeCylinder(12.0, 8 * IN)
+arm.Placement = App.Placement(App.Vector(SH_X1 - TILE, vy, FLOOR + 80 * IN), vr)
+head = Part.makeCylinder(75.0, 20.0)
+head.Placement = App.Placement(App.Vector(SH_X1 - TILE - 8 * IN, vy, FLOOR + 80 * IN - 20.0), App.Rotation())
+items.append(("Shower_Head", Part.makeCompound([arm, head]), CHROME))
+
 # --- document ----------------------------------------------------------------
 doc = App.newDocument("MainInterior")
 objs = []
@@ -140,6 +187,8 @@ if App.GuiUp:
             vo.ShapeAppearance = [m]
         except Exception:
             pass
+        if col == GLASS:
+            vo.Transparency = 70
         o.Visibility = True
         vo.Visibility = True
     part.ViewObject.Visibility = True
