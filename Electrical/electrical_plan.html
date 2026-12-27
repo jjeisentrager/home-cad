@@ -374,6 +374,40 @@ const LEGS=[['b2s','b2l'],['ms','ml'],['mxs','mxl'],['hs','h1'],['cls','cl'],['f
  ['SWP','fc1'],['fc1','fc2'],['fc1','fc3'],['fc3','fc4'],['SWS','axl'],['SWS','kp2'],['kp1','kp2'],['SWS','kc3'],
  ['ks1','kc1'],['kc1','kc2'],['kc2','kc3'],['kc3','kc4'],['bs','bl11'],['ras','ral'],['rbs','rbl'],['hbs','hl2'],['hl2','hl1'],['hl2','hl3'],['rcs','rcl'],['bts','btv'],['bts','btl'],['bts','btf'],['uts','bl9'],['bl9','bl10']];
 
+/* ---------- pre-addition variant ----------
+   electrical_plan_pre_addon.html is generated from this file by make_pre_addon.py,
+   which only flips PRE_ADDON to true. Everything below adapts the data to the
+   house as it stands before the AddOn: the east wall is closed, the AddOn and its
+   kitchen are gone, and the AddOn circuits are reserved and roughed in to J-boxes
+   at the east rim joist in the basement. */
+const PRE_ADDON=false;
+const FUTURE=[2,4,6,8,10,12,14,18,29];          // circuits that only serve the AddOn
+if(PRE_ADDON){
+ const inAddOn=(X,Y)=>Y>7925&&X>7300&&X<15400;
+ // main-house devices that sat on kitchen circuits become general use for now
+ const keep=[];
+ for(const d of MAIN){if(inAddOn(d[2],d[3]))continue;
+  if(FUTURE.includes(d[5])){const e=[...d];
+   if(['g','r'].includes(e[1])){e[1]='r';e[5]=16;e[6]='';e[7]='kitchen end: general receptacle until the kitchen goes in'}
+   else if(e[1]==='s'){e[5]=20;e[6]='S';e[7]='kitchen end light, for now'}
+   else{e[5]=20;e[7]='kitchen end light, for now'}
+   keep.push(e)}else keep.push(d)}
+ MAIN.splice(0,MAIN.length,...keep);
+ const ids=new Set([...MAIN,...BASE].map(d=>d[0]));
+ LEGS.splice(0,LEGS.length,...LEGS.filter(([a,b])=>ids.has(a)&&ids.has(b)));
+ // rough-in: one J-box per future circuit at the east rim joist, by the trunk laterals
+ const addon=[18,29],kit=[2,4,6,8,10,12,14];
+ addon.forEach((c,i)=>BASE.push(['fj'+c,'j',9300+i*380,7550,null,c,'J','future AddOn: home run roughed to here, extend through the rim joist after the addition']));
+ kit.forEach((c,i)=>BASE.push(['fj'+c,'j',11950+i*330,7600,null,c,'J','future kitchen: home run roughed to here, extend through the rim joist after the addition']));
+ for(const c of CK)if(FUTURE.includes(c[0]))c[1]='Future: '+c[1]+' (roughed in to a J-box; breaker later)';
+ // architecture: close the east wall, drop the AddOn and the kitchen
+ MW.splice(0,MW.length,...MW.filter(w=>w[2]<7925),H(7874,7348,15314,102));
+ SLIDERS.splice(0,SLIDERS.length,...SLIDERS.filter(o=>o[2]<7925));
+ WINS.splice(0,WINS.length,...WINS.filter(o=>(o[3]==='x'?o[2]:o[0])<7925));
+ FIX.splice(0,FIX.length,...FIX.filter(f=>!(f[1]>12000||f[3]>7925)));
+ ROOMS.splice(0,ROOMS.length,...ROOMS.filter(r=>!/AddOn|Kitchen/.test(r[0])));
+}
+
 /* ---------- drawing helpers (screen x = world Y, screen y = world X) ---------- */
 const R=(b,c)=>`<rect class="${c}" x="${b[2]}" y="${b[0]}" width="${b[3]-b[2]}" height="${b[1]-b[0]}"/>`;
 const T=(X,Y,s,c,extra='')=>`<text class="${c}" x="${Y}" y="${X}" ${extra}>${esc(s)}</text>`;
@@ -444,9 +478,9 @@ function chim(main){let s=R([9855,11659,4293,5080],'chim');for(let i=1;i<9;i++){
 
 /* ---------- E1 main ---------- */
 function drawMain(){let s='';
- s+=R([7348,15313,7925,14122],'fix').replace('class="fix"','class="fix" style="fill:none;stroke-dasharray:80 60"');
+ if(!PRE_ADDON)s+=R([7348,15313,7925,14122],'fix').replace('class="fix"','class="fix" style="fill:none;stroke-dasharray:80 60"');
  s+=MW.map(w=>R(w,'wall')).join('');
- s+=`<rect class="beam" x="7874" y="7348" width="83" height="7965"/>`+T(11300,7640,'AddOn beam (open)','ann','style="text-anchor:middle" transform="rotate(-90 7640 11300)"');
+ if(!PRE_ADDON)s+=`<rect class="beam" x="7874" y="7348" width="83" height="7965"/>`+T(11300,7640,'AddOn beam (open)','ann','style="text-anchor:middle" transform="rotate(-90 7640 11300)"');
  s+=DOORS.map(doorSvg).join('')+SLIDERS.map(o=>openSvg(o,'slide')).join('')+WINS.map(o=>openSvg(o,'win')).join('');
  s+=FIX.map(f=>R(f,'fix')+(f[4]?T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt',f[4]==='TOWEL'?'style="font-size:95px" transform="rotate(-90 '+((f[2]+f[3])/2)+' '+((f[0]+f[1])/2)+')"':''):'')).join('');
  s+=BIFOLDS.map(bifoldSvg).join('');
@@ -461,9 +495,10 @@ function drawMain(){let s='';
  s+=T(15300,3880,'150 A feeder in attic','annA','style="text-anchor:middle" transform="rotate(-90 3880 15300)"');
  s+=T(12205,3500,'drop in wall to SP ↓','annA','style="text-anchor:end;font-size:160px"');
  WS=MW;s+=legsSvg(MAIN)+hrSvg(MAIN)+MAIN.map(d=>devSvg(d)).join('');
- s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+dimSvg(7925,14122,7000,'y','AddOn '+fi(14122-7925))+dimSvg(7348,15313,14650,'x',fi(15313-7348));
- s+=north(15600,-150)+scale(10500,16600);
- const el=document.getElementById('main');el.setAttribute('viewBox','-1100 -1000 16700 19700');el.innerHTML=s}
+ s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925));
+ if(!PRE_ADDON)s+=dimSvg(7925,14122,7000,'y','AddOn '+fi(14122-7925))+dimSvg(7348,15313,14650,'x',fi(15313-7348));
+ s+=PRE_ADDON?north(8650,-150)+scale(500,18900):north(15600,-150)+scale(10500,16600);
+ const el=document.getElementById('main');el.setAttribute('viewBox',PRE_ADDON?'-1100 -1000 10050 19700':'-1100 -1000 16700 19700');el.innerHTML=s}
 
 /* ---------- E2 basement ---------- */
 const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5721.3,4635.7,4724.6],[6483.3,6940.5,4635.7,4724.6],[7804.1,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6667.5,6756.4,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
@@ -479,7 +514,7 @@ function drawBase(){let s='';const t=152.4;
  // trunk and laterals
  const P=a=>'M'+a.map(([X,Y])=>Y+','+X).join('L');
  s+=`<path class="trunk" d="${P([[12000,TR],[11750,TR],[11750,4100],[9700,4100],[9700,TR],[600,TR]])}${P([[12410,TR],[16500,TR]])}${P([[8800,TR],[8800,7800]])}${P([[13300,TR],[13300,7800]])}"/>`;
- s+=T(8800,4300,'cable trunk: bored holes through lapped joists','annA','style="font-size:150px;text-anchor:end"')+T(8800,7700,'to AddOn ↗','annA','style="text-anchor:end;font-size:150px"')+T(13300,7700,'to kitchen ↗','annA','style="text-anchor:end;font-size:150px"');
+ s+=T(8800,4300,'cable trunk: bored holes through lapped joists','annA','style="font-size:150px;text-anchor:end"')+(PRE_ADDON?'':T(8800,7700,'to AddOn ↗','annA','style="text-anchor:end;font-size:150px"')+T(13300,7700,'to kitchen ↗','annA','style="text-anchor:end;font-size:150px"'));
  // subpanel
  s+=`<rect class="clear" x="4620" y="11824" width="914" height="762"/>`+T(12205,5080,'30 × 36 in clear','annA','style="text-anchor:middle;font-size:130px"');
  s+=`<rect class="sp" x="4520" y="12000" width="100" height="410"/><line x1="4420" y1="11824" x2="4420" y2="12950" style="stroke:var(--ink);stroke-width:60"/>`;
@@ -543,6 +578,12 @@ function select(c){c=c?String(c):'';document.getElementById('pick').value=c;
  for(const svg of document.querySelectorAll('#main,#base')){svg.classList.toggle('sel',!!c);
   svg.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('on',!!c&&(e.dataset.c===c||e.dataset.c2===c)))}
  document.querySelectorAll('#sched tbody tr').forEach(r=>r.classList.toggle('on',!!c&&r.dataset.c===c))}
+if(PRE_ADDON){document.title='Electrical plan — before the addition';
+ document.querySelector('h1').textContent='Electrical plan before the addition: 150 A basement subpanel, every circuit rewired from it';
+ document.querySelector('.lede').textContent='The same plan as the full version, for wiring the house before the AddOn is built. The east wall stays closed. The circuits that will serve the AddOn and its kitchen get their breaker spaces now, and their home runs are pulled to labeled J-boxes at the east rim joist in the basement, ready to extend into the addition.';
+ document.querySelector('.plansheet header h2').textContent='E1 — Main floor (before the addition)';
+ document.querySelector('.plansheet header span').textContent='North up (world −X). The east wall is closed until the AddOn is built. Finished floor Z 2604.';
+ document.querySelector('.notes ul').insertAdjacentHTML('afterbegin','<li class="warn"><b>Before the addition.</b> Circuits '+FUTURE.join(', ')+' are roughed in only: each home run ends in a labeled J-box at the east rim joist (sheet E2), with its breaker space reserved and the breaker added with the addition. Leave the J-boxes accessible (314.29). The kitchen-end receptacles and light in the main house are on general circuits 16 and 20 for now. Circuits 20, 26 and 27 extend into the AddOn later from their nearest devices.</li>')}
 drawMain();drawBase();drawRiser();drawSched();drawFigs();
 document.getElementById('pick').addEventListener('change',e=>select(e.target.value));
 document.addEventListener('click',e=>{const d=e.target.closest('.dev[data-c]');if(d&&d.closest('#main,#base')){const c=d.dataset.c;select(document.getElementById('pick').value===c?'':c);return}

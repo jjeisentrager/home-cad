@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical plan — before the addition</title>
+<meta name="claude:search" content="Residential electrical drawings: a main-floor plan and a basement plan with receptacles, switches, lighting outlets, switch legs and smoke alarms placed room by room, plus a feeder riser diagram and a subpanel schedule. Click any device or schedule row to highlight its circuit. Drawn like an architect's electrical sheet: black walls on white sheets with one red accent for the feeder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#ece8e1);--sheet:light-dark(#ffffff,#211f1c);--mute:light-dark(#6b655d,#a29b90);--line:light-dark(#d3cec6,#3a3631);--fix:light-dark(#f1eee9,#2b2825);--acc:#c8371e;--acc2:light-dark(#c8371e,#ff6a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;max-width:72ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 22px}
+.figs div{font-size:14px;color:var(--mute)}
+.figs b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}
+.figs .a b{color:var(--acc2)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
+button{cursor:pointer}button:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;margin:0 0 20px}
+.sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 16px 6px;border-bottom:1px solid var(--line)}
+.sheet header h2{font-size:20px;margin:0}.sheet header span{color:var(--mute);font-size:14px}
+.sheet .scroll{padding:8px}
+.sheet svg.plan{display:block;height:auto}
+.row{display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);gap:20px;align-items:start}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr)}}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;padding:12px 16px 16px;font-size:14px}
+.legend div{display:flex;align-items:center;gap:8px}.legend svg{width:34px;height:34px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--fix)}
+tr.on td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{color:var(--acc2);font-weight:500}
+.note{font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px}
+.cols ul{margin:0;padding-left:18px}.cols li{margin:0 0 6px}
+section{margin:0 0 28px}
+/* svg */
+.wall{fill:var(--ink)}.wall2{fill:var(--ink);opacity:.8}
+.gap{fill:var(--sheet)}
+.door{fill:none;stroke:var(--ink);stroke-width:14}
+.win{fill:var(--sheet);stroke:var(--ink);stroke-width:12}
+.fix{fill:var(--fix);stroke:var(--mute);stroke-width:14}
+.fixt{fill:var(--mute);font-size:150px;text-anchor:middle;dominant-baseline:middle}
+.beam{fill:none;stroke:var(--mute);stroke-width:18;stroke-dasharray:120 80}
+.chim{fill:var(--fix);stroke:var(--ink);stroke-width:20}
+.hatch{stroke:var(--mute);stroke-width:10}
+.room{fill:var(--ink);font-size:290px;font-weight:700;text-anchor:middle}
+.dim{fill:var(--mute);font-size:180px;text-anchor:middle}
+.dl{stroke:var(--mute);stroke-width:12;fill:none}
+.ann{fill:var(--mute);font-size:170px}
+.annA{fill:var(--acc2);font-size:180px;font-weight:500}
+.feeder{fill:none;stroke:var(--acc);stroke-width:70;stroke-dasharray:260 130}
+.trunk{fill:none;stroke:var(--acc);stroke-width:40;opacity:.55}
+.sof{fill:none;stroke:var(--mute);stroke-width:14;stroke-dasharray:90 60}
+.clear{fill:color-mix(in srgb,var(--acc) 10%,transparent);stroke:var(--acc);stroke-width:16;stroke-dasharray:70 50}
+.sp{fill:var(--acc)}
+.dev circle,.dev rect,.dev path.s{fill:var(--sheet);stroke:var(--ink);stroke-width:22}
+.dev line{stroke:var(--ink);stroke-width:22}
+.dev .fill{fill:var(--ink)}
+.dev text{fill:var(--ink);font-size:150px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+.dev .tag{font-size:115px;font-weight:500;fill:var(--mute)}
+.dev .ck{font-size:130px;font-weight:700;fill:var(--acc2)}
+.dev{cursor:pointer}
+.hr{stroke:var(--acc);stroke-width:20;fill:none}
+.leg{fill:none;stroke:var(--ink);stroke-width:14;stroke-dasharray:60 45;opacity:.5}
+svg.sel .dev:not(.on){opacity:.12}svg.sel .leg:not(.on){opacity:.06}svg.sel .hrg:not(.on){opacity:.08}
+svg.sel .dev.on circle,svg.sel .dev.on rect,svg.sel .dev.on path.s{stroke:var(--acc);stroke-width:34}
+svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity:1}
+.riser text{fill:var(--ink);font-size:13px}.riser .b{font-weight:700;font-size:14px}.riser .m{fill:var(--mute);font-size:12px}
+.riser rect{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5}.riser line,.riser path{stroke:var(--ink);stroke-width:1.5;fill:none}
+.riser .f{stroke:var(--acc);stroke-width:4}.riser .ft{fill:var(--acc2);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@page{size:letter portrait;margin:0.4in}
+@media print{
+ :root,:root[data-theme]{color-scheme:light}
+ body{background:#fff;font-size:11pt;line-height:1.4}
+ main{max-width:none;padding:0}
+ .bar,.sheet header span.hint{display:none}
+ h1{font-size:22pt}.lede{font-size:11pt}.figs{margin:8px 0 10px}.figs b{font-size:18pt}
+ .sheet{border:1px solid #999;border-radius:0;margin:0 0 12px;break-inside:avoid}
+ .scroll{overflow:visible}
+ .sheet.plansheet{break-before:page;break-inside:avoid;page-break-inside:avoid}
+ .sheet.plansheet .scroll{padding:4px;text-align:center}
+ #main,#base{display:block;width:auto!important;max-width:100%;height:8.9in;margin:0 auto}
+ .legend svg{width:26px;height:26px}.legend{font-size:9pt;grid-template-columns:repeat(4,1fr)}
+ .row{display:block}
+ .row>div:last-child{break-before:page}
+ #riser{display:block;width:auto;max-width:100%;height:5.6in;margin:0 auto}
+ section.sched{break-inside:auto}
+ section.sched{break-before:page}
+ thead{display:table-header-group}
+ tr{break-inside:avoid}
+ #sched tr[data-c=""]{display:none}
+ #sched td{padding:2.5px 6px}#sched{font-size:8.5pt}
+ tbody tr:hover{background:none}
+ .stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:4px 6px}.stack td::before{content:none}
+ table{font-size:9.5pt}
+ .cols{display:block}.cols ul{break-inside:auto}.cols li{break-inside:avoid}
+ section.notes{break-inside:avoid}
+ svg.sel .dev:not(.on),svg.sel .leg:not(.on),svg.sel .hrg:not(.on){opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){.dev{transition:opacity .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Electrical plan: 150 A basement subpanel, every circuit rewired from it</h1>
+<p class="lede">A 150 A feeder runs from the garage main panel through the attic, down the center wall beside the chimney, to a new subpanel in the basement. Every house circuit starts from that subpanel. Walls, fixtures and dimensions come from the FreeCAD model. Device locations are a first pass, to be adjusted.</p>
+<div class="figs" id="figs"></div>
+
+<div class="bar">
+  <label for="pick" class="note">Highlight circuit</label>
+  <select id="pick"><option value="">All circuits</option></select>
+  <span class="note" style="margin-left:auto">Zoom</span>
+  <button type="button" data-z="1" aria-pressed="true">1×</button>
+  <button type="button" data-z="1.6" aria-pressed="false">1.6×</button>
+  <button type="button" data-z="2.4" aria-pressed="false">2.4×</button>
+</div>
+
+<div class="sheet plansheet">
+  <header><h2>E1 — Main floor and AddOn</h2><span>North up (world −X). East (+Y) is the AddOn side. Finished floor Z 2604.</span></header>
+  <div class="scroll"><svg class="plan" id="main" role="img" aria-label="Main floor and AddOn electrical plan with receptacles, switches, lights and the feeder route"></svg></div>
+</div>
+
+<div class="row">
+  <div class="sheet plansheet">
+    <header><h2>E2 — Basement</h2><span>Slab Z 102. Rooms A, B, C, bath and utility modeled; the south end is open.</span></header>
+    <div class="scroll"><svg class="plan" id="base" role="img" aria-label="Basement electrical plan with the subpanel beside the chimney and the cable trunk along the center beam"></svg></div>
+  </div>
+  <div>
+    <div class="sheet">
+      <header><h2>E3 — Feeder riser</h2><span>One-line</span></header>
+      <div class="scroll"><svg class="riser" viewBox="0 0 440 560" role="img" aria-label="Riser diagram: utility meter to garage main panel, 150 A feeder to the basement subpanel" id="riser"></svg></div>
+    </div>
+    <div class="sheet">
+      <header><h2>Symbols</h2></header>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</div>
+
+<section class="sheet sched">
+  <header><h2>Subpanel schedule — basement, 150 A, 40 spaces</h2><span class="hint">Click a row to highlight it on the plans</span></header>
+  <div class="scroll" style="padding:0 8px 8px">
+    <table class="stack" id="sched"><thead><tr><th>Ckt</th><th>Serves</th><th>Breaker</th><th>Wire (Cu)</th><th>Devices</th><th>Longest run, ft<br>garage → sub</th><th>Drop at 80 %<br>garage → sub</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="note" style="padding:4px 16px 14px">Run lengths are routing estimates: right-angle paths along the trunk and up through the walls, plus 20 % slack. "Garage" assumes the main panel sits at the south end of the house and old runs go through the attic. Voltage drop uses 80 % of the breaker rating at the farthest device. DF = dual-function AFCI/GFCI breaker.</p>
+</section>
+
+<section class="sheet">
+  <header><h2>Garage main panel after the change</h2><span>Garage not in the model; suggested</span></header>
+  <div class="scroll" style="padding:0 8px 8px">
+    <table class="stack"><thead><tr><th>Ckt</th><th>Serves</th><th>Breaker</th><th>Wire</th></tr></thead><tbody id="mainp"></tbody></table>
+  </div>
+</section>
+
+<section class="sheet notes" style="padding:16px">
+  <h2>Where the drawing is sure and where it guesses</h2>
+  <div class="cols" style="margin-top:10px">
+    <ul>
+      <li><b>From the model:</b> every wall on the main floor (MainFraming WALLS table) and in the AddOn. Also the deck and AddOn sliders, the AddOn windows, the kitchen counters, fridge, range, sink, dishwasher and island, both toilets, the tub, the washer, dryer and laundry sink, the chimney, and the joist lap over the basement beam (Y 3975–4915).</li>
+      <li><b>Your 15 modeled devices are kept where they are:</b> AddOn E1–E3, F1, W1–W3, FridgeA/Low, StoveLow, FrontLeftWin, Slider and Passage switches, plus FridgeB and the FridgeR switch on the main floor. Each is marked "in model" in its tooltip.</li>
+      <li class="warn">E3 is drawn moved to the left of the range. In the model it sits at Y ≈ 10882, behind the range at counter height, where it can't serve the counter.</li>
+      <li class="warn">The counter below WindowWall (Y ≈ 12250–12770) is more than 24 in. from a receptacle. A receptacle on the cabinet face or a narrower window fixes it.</li>
+    </ul>
+    <ul>
+      <li><b>Guessed:</b> the room names and the door to the garage. The front door, the main-floor interior doors, the master closet bifold, both bath counters, the towel closet, the master shower and the lowered ceilings over the counters come from the model (<code>Main/build_mainframing.py</code> and <code>Main/build_main_interior.py</code>).</li>
+      <li class="warn">Master bedroom, wall space with no receptacle (210.52(A)): the outside wall between the slider and the bath (about 3½ ft, with the corner) lost its receptacle at your request, and the 27 in. of wall between the closet bifold and the bath door has none. Code wants a receptacle on any wall space 2 ft or wider. Count on the inspector asking for one in each.</li>
+      <li class="warn">Living room, south end (210.52(A)): with the south-wall receptacles and the southwest one removed, the whole south wall is more than 6 ft along the floor from any receptacle (nearest: the west wall, about 8 ft from the corner). Code wants one within 6 ft of every point on a wall 2 ft or wider, so plan on at least one on the south wall.</li>
+      <li><b>Basement rooms A, B, C, the bath and the utility room</b> come from <code>Basement/build_basement_framing.py</code>. <b>Not modeled:</b> main-floor windows, basement stairs, and the furnace and water heater. The utility room outline and the basement light switch location are placeholders.</li>
+      <li><b>Code checks used (2023 NEC / MI):</b> 210.52 receptacle spacing (6 ft walls, 24 in. counters, bath within 3 ft of the basin, outdoor, laundry, basement, halls of 10 ft or more). 210.8 GFCI covers all kitchen, basement, laundry, bath and outdoor receptacles. 210.12 AFCI covers living areas. 210.70 switched lighting. R314/R315 smoke and CO alarms, interconnected.</li>
+      <li><b>Routing:</b> runs east–west go along the joist bays with no boring. Only the north–south trunk is bored through the lapped joists over the beam. Keep 2–3 cables per hole. The AddOn has no basement: those circuits pass through the east rim joist into the AddOn floor framing.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const IN=25.4;
+const fi=mm=>{let t=Math.round(mm/IN),f=Math.floor(t/12),i=t-f*12;return f+"'-"+i+'"'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- circuits ---------- [n, serves, amps, poles, wire, protection] */
+const CK=[
+ [1,'Dryer, 240 V (if electric)',30,2,'10/3','GFCI'],
+ [2,'Kitchen counter A — fridge end',20,1,'12/2','DF'],
+ [4,'Kitchen counter B — range and corner',20,1,'12/2','DF'],
+ [5,'Laundry — washer and utility sink',20,1,'12/2','GFCI'],
+ [6,'Kitchen counter C — sink wall and island',20,1,'12/2','DF'],
+ [7,'Furnace (dedicated)',15,1,'14/2','—'],
+ [8,'Refrigerator',20,1,'12/2','DF'],
+ [9,'Basement receptacles',20,1,'12/2','GFCI'],
+ [10,'Dishwasher',20,1,'12/2','DF'],
+ [11,'Basement lighting',15,1,'14/2','—'],
+ [12,'Gas range igniter and hood',20,1,'12/2','DF'],
+ [13,'Basement room A (under Bedroom 2)',15,1,'14/2','DF'],
+ [14,'Kitchen lighting',15,1,'14/2','AFCI'],
+ [15,'Living room receptacles',15,1,'14/2','AFCI'],
+ [16,'Great room receptacles',15,1,'14/2','AFCI'],
+ [17,'Living room and entry lighting',15,1,'14/2','AFCI'],
+ [18,'Family room (AddOn) receptacles',15,1,'14/2','AFCI'],
+ [19,'Bedroom 2 — receptacles and light',15,1,'14/2','AFCI'],
+ [20,'Great room and family room lighting',15,1,'14/2','AFCI'],
+ [21,'Master bedroom — receptacles and fan/light',15,1,'14/2','AFCI'],
+ [22,'Bath receptacles (both baths)',20,1,'12/2','GFCI'],
+ [23,'Master bath light and fan',15,1,'14/2','—'],
+ [24,'Hall bath light and fan',15,1,'14/2','—'],
+ [25,'Hall, closet, mudroom lights + all smoke/CO',15,1,'14/2','AFCI'],
+ [26,'Exterior receptacles',20,1,'12/2','GFCI'],
+ [27,'Exterior lights',15,1,'14/2','—'],
+ [28,'Hall, entry and mudroom receptacles',15,1,'14/2','AFCI'],
+ [29,'TV / media wall',20,1,'12/2','AFCI'],
+ [30,'Basement room B (under master)',15,1,'14/2','DF'],
+ [31,'Basement bath light and fan',15,1,'14/2','—'],
+ [32,'Basement room C (south of room A)',15,1,'14/2','DF'],
+];
+const CKM=Object.fromEntries(CK.map(c=>[c[0],c]));
+
+/* ---------- geometry (world mm: X = south, Y = east) ---------- */
+// walls as world rects [X0,X1,Y0,Y1]
+const V=(X,a,b,t,e=0)=>[X-t/2,X+t/2,a-e,b+e], H=(Y,a,b,t,e=0)=>[a-e,b+e,Y-t/2,Y+t/2];
+const MW=[
+ V(51,0,7925,102),V(16993,0,7925,102),H(51,0,17043,102),
+ H(7874,0,1019,102),H(7874,3007,7348,102),H(7874,15314,17043,102),
+ ...[[4051,3226,4216],[4051,4293,6350],[4051,6426,7823],[4966,4293,6350],[6591,5563,6350],[6845,102,3150],[7531,4293,6350],[7531,6426,7823],[9284,102,178],[9284,2007,4216],[15304,5994,7823]].map(w=>V(w[0],w[1],w[2],76,38)),
+ ...[[3188,102,4013],[3188,4089,6807],[4254,4089,4928],[4254,5004,7493],[4254,9322,14326],[6388,4089,4928],[6388,5004,6553],[6388,6629,7493]].map(w=>H(w[0],w[1],w[2],76,38)),
+ // AddOn (3.5in walls)
+ [7348,7437,7925,14122],[15224,15313,7925,14122],[7348,10189,14033,14122],[12158,15313,14033,14122]
+];
+// doors: hinge [X,Y] on wall centre, wall runs along 'x'|'y', width, dir along (+-1), swing side (+-1), wall t
+const DOORS=[
+ {h:[5917,3188],a:'x',w:813,d:-1,s:-1,t:76},  // bedroom 2 (moved ~a door width off the south wall)
+ {h:[4051,3340],a:'y',w:762,d:1,s:-1,t:76},   // master
+ {h:[4051,7721],a:'y',w:711,d:-1,s:1,t:76},   // master bath, 28in (near the outside wall, parks on it)
+ {h:[7391,4254],a:'x',w:762,d:-1,s:1,t:76},   // hall bath
+ {h:[7600,51],a:'x',w:915,d:1,s:-1,t:102},    // front door (in the model), opens out
+ {h:[16993,7415],a:'y',w:815,d:-1,s:-1,t:102} // door to garage (assumed)
+];
+// bifold closet doors [a0,a1, wall coord, wall runs along, t, fold side +-1]
+const BIFOLDS=[[4394,6248,4051,'y',76,-1]];
+// lowered ceiling (soffit) over the bath counters [X0,X1,Y0,Y1]
+const SOFFITS=[[4089,5183,6426,7036],[5004,6579,4293,4902]];
+const SLIDERS=[[1019,3007,7874,'x',102],[10189,12158,14078,'x',89]];
+// windows [a0,a1, wall coord, along, t]
+const WINS=[[12982,14341,14078,'x',89],[8360,9719,14078,'x',89],[11740,13099,15268,'y',89],[12093,13452,7392,'y',89]];
+// fixtures [X0,X1,Y0,Y1,label]
+const FIX=[
+ [14547,15223,6064,8171,''],[14547,15223,9087,10774,''],[14547,15223,11538,13360,''],[12070,15223,13360,14004,''],
+ [14208,15191,8173,9087,'REF'],[14458,15207,10774,11538,'RANGE'],[13149,13991,13406,13970,'SINK'],[12505,13115,13374,14000,'DW'],
+ [12063,13452,9473,12123,'ISLAND'],[5021,6545,5579,6345,'TUB'],[5004,6579,4293,4851,'VANITY'],[4089,5183,6426,6985,'VANITY'],[5183,5488,6426,7036,'TOWEL'],[6274,7493,6426,7823,''],[5628,6110,6433,7180,'WC'],[6858,7340,5596,6343,'WC'],
+ [7445,7515,10529,11880,''],
+];
+const ROOMS=[
+ ['Bedroom 2',4900,1625,[102,6807,102,3150]],
+ ['Master bedroom',3000,4800,[102,4013,3226,7823]],
+ ['Hall',8150,3550,null],
+ ['Entry',8700,1900,null],
+ ['Closet',4560,5900,null,190],
+ ['Hall bath',7150,4900,null,210],
+ ['Master bath',6560,7125,null,180],
+ ['Great room',9600,6300,null],
+ ['Living room',12000,1900,[9322,16955,102,4216]],
+ ['Mudroom',16300,6050,null,250],
+ ['Family room (AddOn)',9800,10200,[7437,13900,7925,14033]],
+ ['Kitchen',13700,8200,null],
+];
+
+/* ---------- devices ---------- [id,type,X,Y,orient,ckt,label,note] */
+const M='in model';
+const MAIN=[
+ // bedroom 2
+ ['b2r1','r',1500,240,'y',19],['b2r2','r',3700,240,'y',19],['b2r3','r',5800,240,'y',19],['b2r4','r',240,2650,'x',19],
+ ['b2r5','r',1300,3010,'y',19],['b2r6','r',3400,3010,'y',19],['b2r7','r',6670,1500,'x',19],
+ ['b2s','s',4950,3010,'y',19,'S'],['b2l','cf',3450,1625,null,19,'CF'],['b2sd','sd',2300,1625,null,25,'SD'],
+ // master bedroom
+ ['m1','r',1200,3365,'y',21],['m2','r',3000,3365,'y',21],['m3','r',240,4500,'x',21],['m4','r',240,6600,'x',21],
+ ['m5','r',600,7685,'y',21],['m7','r',4800,5321,'x',21,'','back of the closet'],
+ ['ms','s',3875,4150,'x',21,'S'],['ml','cf',2050,5520,null,21,'CF'],['msd','sd',1250,5520,null,25,'SD'],
+ ['mxs','s',3250,7685,'y',27,'S'],['mxl','wl',3200,8030,'y',27,'','deck light, switch side of the slider'],['mxr','wp',3750,8030,'y',26,'','deck receptacle'],
+ // hall
+ ['h1','l',5800,3720,null,25],['hs','s',6550,4080,'y',25,'S','back to back with the hall bath S2'],
+ ['hsd','sdco',4900,3720,null,25,'SD/CO','outside bedrooms'],['hr1','r',5700,4080,'y',28],
+ ['cl','l',4510,4850,null,25],['cls','s',3875,4375,'x',25,'S','closet light, beside the bedroom light switch'],
+ // entry
+ ['fl','l',8050,2600,null,17,'','lights the whole entry'],['fsp','s',8700,240,'y',27,'S','porch lights, both sides of the door'],['fs','s',8900,240,'y',17,'S','entry light'],['fxl','wl',7350,-170,'y',27,'','porch light'],['fxl2','wl',8750,-170,'y',27,'','porch light'],
+ ['fxr','wp',9150,-170,'y',26,'','front receptacle'],['fr1','r',7020,1500,'x',28],['fr2','r',9110,2500,'x',28],
+ // hall bath
+ ['ib1','g',5300,4370,'y',22,'','counter'],['ib2','g',5850,4370,'y',22,'','counter, within 3 ft of the basin'],['ib3','g',7360,5325,'x',22,'','between the door and the toilet, clear of the open door'],
+ ['ibv','rc',5300,4700,null,24,'','over the counter, in the lowered ceiling'],['ibv2','rc',6150,4700,null,24,'','over the counter, in the lowered ceiling'],['ibl','l',6000,5215,null,24],
+ ['ibf','fan',5800,5900,null,24,'','exhaust fan'],['ibs','s',6550,4430,'y',24,'S2'],
+ // master bath
+ ['mb1','g',5000,6470,'y',22,'','counter, beside the basin'],['mbv','rc',4636,6731,null,23,'','over the counter, in the lowered ceiling'],['mbl','l',5650,7350,null,23],
+ ['mbf','fan',7150,6900,null,23,'','exhaust fan'],['mbs','s',4230,6830,'x',23,'S2','inside the bath, above the vanity end by the door'],
+ // great room
+ ['g1','r',7705,5000,'x',16],['g2','r',7705,7300,'x',16],['g3','r',9560,4430,'y',16],
+  ['gc1','rc',8700,5300,null,20],['gc2','rc',8700,7000,null,20],['gc3','rc',12600,5450,null,20],['gc4','rc',12600,7000,null,20],
+ ['gs1','s',7705,4550,'x',20,'S3'],['gs2','s',14200,4430,'y',20,'S3'],['gsd','sd',10700,6450,null,25,'SD'],
+ // passage / mudroom
+ ['pl','l',15600,2160,null,25,'','over the future stairs'],['ml2','l',15850,6050,null,25],['ps','s',16820,6400,'x',25,'S','mudroom light'],['ps2','s',16820,4650,'x',25,'S3','stair light; pair with a 3-way at the bottom of the stairs (R303.7)'],
+ ['mr1','r',16150,7685,'y',28],['mr2','r',16820,5450,'x',28],
+ // kitchen, main-house end
+ ['k1','g',15130,6912,'x',2,'',M+' (Outlet_FridgeB)'],['k2','g',15130,7750,'x',2],['ks1','s',15130,6162,'x',14,'S3',M+' (Switch_FridgeR)'],
+ // living room
+ ['lr1','r',10600,240,'y',15],['lr2','r',12500,240,'y',15],['lr3','r',14400,240,'y',15],
+ ['lr6','r',9460,3300,'x',15],
+ ['lr9','r',10200,4080,'y',15],['lr10','r',12800,4080,'y',15],
+ ['lrf','l',13100,2150,null,17],['lrs','s',14150,4080,'y',17,'S'],
+ // AddOn family room
+ ['W1','r',7575,13282,'x',18,'',M+' (W1)'],['W2','d',7575,11154,'x',29,'TV',M+' (W2), behind TV'],['W3','r',7575,8682,'x',18,'',M+' (W3)'],
+ ['FLW','r',8949,13895,'y',18,'',M+' (FrontLeftWin)'],['af','fr',10900,11000,null,18,'','floor box by couch'],
+ ['SWP','s',7575,8382,'x',20,'S',M+' (Switch_Passage)'],
+ ['fc1','rc',8800,9300,null,20],['fc2','rc',8800,12600,null,20],['fc3','rc',10700,9300,null,20],['fc4','rc',10700,12600,null,20],
+ ['SWS','s',12350,13895,'y',14,'S3·S·S',M+' (Switch_Slider): pendants, kitchen cans, deck light'],
+ ['axl','wl',12500,14270,'y',27,'','deck light'],['axr','wp',9950,14270,'y',26,'','deck receptacle'],
+ // kitchen AddOn
+ ['FA','g',15090,9232,'x',2,'',M+' (FridgeA)'],['E2','g',15090,9932,'x',2,'',M+' (E2)'],
+ ['E3','g',15090,10450,'x',4,'',M+' (E3), drawn moved left of the range: in the model it sits at Y≈10882, behind the range'],
+ ['kn','g',15090,11650,'x',4,'','new: covers counter right of range'],['E1','g',15090,13382,'x',4,'',M+' (E1)'],
+ ['F1','g',14523,13895,'y',4,'',M+' (F1)'],['kn2','g',12600,13895,'y',6,'','new: counter left of sink window'],
+ ['is1','g',12757,9330,'y',6,'','island end'],['is2','g',12757,12270,'y',6,'','island end'],
+ ['FL','d',15090,8627,'x',8,'',M+' (FridgeLow), refrigerator'],['dw','d',13350,13780,'y',10,'DW','in sink base'],
+ ['SL','d',15090,11250,'x',12,'',M+' (StoveLow), gas range igniter'],['hd','j',14250,11156,null,12,'HD','hood junction (hood above range)'],
+ ['kp1','p',12757,10300,null,14],['kp2','p',12757,11300,null,14],
+ ['kc1','rc',13900,6900,null,14],['kc2','rc',13900,9700,null,14],['kc3','rc',13900,12400,null,14],['kc4','rc',13500,13000,null,14],
+];
+const BASE=[
+ // room A (under bedroom 2): interior X 152-5740, Y 152-3200
+ ['ra1','g',1500,290,'y',13],['ra2','g',4500,290,'y',13],['ra3','g',290,1650,'x',13],['ra4','g',5600,1650,'x',13],
+ ['ra5','g',1500,3060,'y',13],['ra6','g',5000,3060,'y',13],['ras','s',4050,3060,'y',13,'S'],['ral','l',2946,1676,null,13],
+ ['rasd','sd',4400,1676,null,25,'SD','if used for sleeping'],
+ // room C (south of room A, across from the bath): interior X 5829-8369, Y 152-3200
+ ['rc1','g',7100,290,'y',32],['rc2','g',5970,700,'x',32],['rc3','g',8230,1650,'x',32],['rc4','g',6200,3060,'y',32],
+ ['rcs','s',7700,3060,'y',32,'S'],['rcl','l',7550,1676,null,32],['rcsd','sd',7550,900,null,25,'SD','if used for sleeping'],
+ // room B (under master): interior X 152-4978, Y 4724-7772
+ ['rb1','g',1500,7635,'y',30],['rb2','g',4000,7635,'y',30],['rb3','g',290,6250,'x',30],['rb4','g',4840,6250,'x',30],
+ ['rb5','g',1500,4862,'y',30],['rb6','g',4500,4862,'y',30],['rbs','s',4050,4862,'y',30,'S'],['rbl','l',2565,6248,null,30],
+ ['rbsd','sd',1200,6248,null,25,'SD','if used for sleeping'],
+ // hall between the rooms
+ ['hl1','l',1300,3962,null,11],['hl2','l',4300,3962,null,11],['hl3','l',7200,3962,null,11],['hbs','s',5500,3430,'y',11,'S3'],['hbr','g',2200,4497,'y',9,'','hall receptacle (hall over 10 ft)'],
+ ['bsd','sdco',2800,3962,null,25,'SD/CO','outside the rooms'],
+ // open basement
+ ['bb3','g',10000,290,'y',9],['bb4','g',14500,290,'y',9],
+ ['bb9','g',10000,7635,'y',9,'','utility room'],['bb10','g',16750,2500,'x',9],['bb11','g',12700,4650,'y',9,'','service receptacle by panel'],
+ ['wa','d',15637,7635,'y',5,'W','washer'],['ls','g',14977,7635,'y',5,'','utility sink'],['dr','r240',16348,7635,'y',1,'DRY','30 A dryer receptacle (if electric)'],
+ ['fu','j',9000,7150,null,7,'FURN','furnace switch, location in the utility room to be confirmed'],
+ // bath (south of room B): interior X 5067-6668, Y 4725-7773
+ ['bt1','g',5867,7635,'y',22,'','vanity, within 3 ft of basin'],['btv','wl',5450,7700,'y',31,'','vanity light'],['btl','l',5600,5500,null,31],
+ ['btf','fan',5600,6450,null,31,'','exhaust fan'],['bts','s',5550,4862,'y',31,'S2'],
+ // utility room: interior X 6756-11709, Y 4725-7773
+ ['ut1','g',8300,7635,'y',9,'','utility room'],['ut2','g',11570,6300,'x',9,'','utility room'],['ut3','g',6900,6300,'x',9,'','utility room'],
+ ['uts','s',7950,4862,'y',11,'S'],
+ ['bl4','l',10700,2200,null,11],['bl5','l',13500,2200,null,11],['bl6','l',16000,2200,null,11],
+ ['bl9','l',7700,6000,null,11],['bl10','l',10300,6500,null,11],['bl11','l',12900,6900,null,11],['bl12','l',15800,6600,null,11],
+ ['bs','s',13050,4650,'y',11,'S3','move to the stair base and top (stairs not in model)'],
+];
+const LEGS=[['b2s','b2l'],['ms','ml'],['mxs','mxl'],['hs','h1'],['cls','cl'],['fs','fl'],['fsp','fxl'],['fsp','fxl2'],
+ ['ibs','ibv'],['ibv','ibv2'],['ibs','ibl'],['ibs','ibf'],['mbs','mbv'],['mbs','mbl'],['mbs','mbf'],
+ ['gs1','gc1'],['gc1','gc2'],['gc1','gc3'],['gc3','gc4'],['gc3','gs2'],['ps','ml2'],['ps2','pl'],['lrs','lrf'],
+ ['SWP','fc1'],['fc1','fc2'],['fc1','fc3'],['fc3','fc4'],['SWS','axl'],['SWS','kp2'],['kp1','kp2'],['SWS','kc3'],
+ ['ks1','kc1'],['kc1','kc2'],['kc2','kc3'],['kc3','kc4'],['bs','bl11'],['ras','ral'],['rbs','rbl'],['hbs','hl2'],['hl2','hl1'],['hl2','hl3'],['rcs','rcl'],['bts','btv'],['bts','btl'],['bts','btf'],['uts','bl9'],['bl9','bl10']];
+
+/* ---------- pre-addition variant ----------
+   electrical_plan_pre_addon.html is generated from this file by make_pre_addon.py,
+   which only flips PRE_ADDON to true. Everything below adapts the data to the
+   house as it stands before the AddOn: the east wall is closed, the AddOn and its
+   kitchen are gone, and the AddOn circuits are reserved and roughed in to J-boxes
+   at the east rim joist in the basement. */
+const PRE_ADDON=true;
+const FUTURE=[2,4,6,8,10,12,14,18,29];          // circuits that only serve the AddOn
+if(PRE_ADDON){
+ const inAddOn=(X,Y)=>Y>7925&&X>7300&&X<15400;
+ // main-house devices that sat on kitchen circuits become general use for now
+ const keep=[];
+ for(const d of MAIN){if(inAddOn(d[2],d[3]))continue;
+  if(FUTURE.includes(d[5])){const e=[...d];
+   if(['g','r'].includes(e[1])){e[1]='r';e[5]=16;e[6]='';e[7]='kitchen end: general receptacle until the kitchen goes in'}
+   else if(e[1]==='s'){e[5]=20;e[6]='S';e[7]='kitchen end light, for now'}
+   else{e[5]=20;e[7]='kitchen end light, for now'}
+   keep.push(e)}else keep.push(d)}
+ MAIN.splice(0,MAIN.length,...keep);
+ const ids=new Set([...MAIN,...BASE].map(d=>d[0]));
+ LEGS.splice(0,LEGS.length,...LEGS.filter(([a,b])=>ids.has(a)&&ids.has(b)));
+ // rough-in: one J-box per future circuit at the east rim joist, by the trunk laterals
+ const addon=[18,29],kit=[2,4,6,8,10,12,14];
+ addon.forEach((c,i)=>BASE.push(['fj'+c,'j',9300+i*380,7550,null,c,'J','future AddOn: home run roughed to here, extend through the rim joist after the addition']));
+ kit.forEach((c,i)=>BASE.push(['fj'+c,'j',11950+i*330,7600,null,c,'J','future kitchen: home run roughed to here, extend through the rim joist after the addition']));
+ for(const c of CK)if(FUTURE.includes(c[0]))c[1]='Future: '+c[1]+' (roughed in to a J-box; breaker later)';
+ // architecture: close the east wall, drop the AddOn and the kitchen
+ MW.splice(0,MW.length,...MW.filter(w=>w[2]<7925),H(7874,7348,15314,102));
+ SLIDERS.splice(0,SLIDERS.length,...SLIDERS.filter(o=>o[2]<7925));
+ WINS.splice(0,WINS.length,...WINS.filter(o=>(o[3]==='x'?o[2]:o[0])<7925));
+ FIX.splice(0,FIX.length,...FIX.filter(f=>!(f[1]>12000||f[3]>7925)));
+ ROOMS.splice(0,ROOMS.length,...ROOMS.filter(r=>!/AddOn|Kitchen/.test(r[0])));
+}
+
+/* ---------- drawing helpers (screen x = world Y, screen y = world X) ---------- */
+const R=(b,c)=>`<rect class="${c}" x="${b[2]}" y="${b[0]}" width="${b[3]-b[2]}" height="${b[1]-b[0]}"/>`;
+const T=(X,Y,s,c,extra='')=>`<text class="${c}" x="${Y}" y="${X}" ${extra}>${esc(s)}</text>`;
+function doorSvg(o){const[hx,hy]=o.h;let u=o.a==='x'?[o.d,0]:[0,o.d],v=o.a==='x'?[0,o.s]:[o.s,0];
+ const ex=hx+u[0]*o.w,ey=hy+u[1]*o.w,t=o.t/2+4;
+ const gap=o.a==='x'?[Math.min(hx,ex),Math.max(hx,ex),hy-t,hy+t]:[hx-t,hx+t,Math.min(hy,ey),Math.max(hy,ey)];
+ let pts=[];for(let i=0;i<=12;i++){const a=i/12*Math.PI/2;pts.push((hy+o.w*(Math.cos(a)*u[1]+Math.sin(a)*v[1]))+','+(hx+o.w*(Math.cos(a)*u[0]+Math.sin(a)*v[0])))}
+ return R(gap,'gap')+`<line class="door" x1="${hy}" y1="${hx}" x2="${hy+v[1]*o.w}" y2="${hx+v[0]*o.w}"/><polyline class="door" points="${pts.join(' ')}" style="stroke-width:8"/>`}
+function openSvg([a0,a1,c,al,t],kind){const b=al==='x'?[a0,a1,c-t/2-4,c+t/2+4]:[c-t/2-4,c+t/2+4,a0,a1];
+ let s=R(b,kind==='win'?'win':'gap');
+ const ln=(off)=>al==='x'?`<line class="door" x1="${c+off}" y1="${a0}" x2="${c+off}" y2="${a1}"/>`:`<line class="door" x1="${a0}" y1="${c+off}" x2="${a1}" y2="${c+off}"/>`;
+ if(kind==='win')s+=ln(0);else{s+=(al==='x'?`<line class="door" x1="${c-20}" y1="${a0}" x2="${c-20}" y2="${(a0+a1)/2+60}"/><line class="door" x1="${c+20}" y1="${(a0+a1)/2-60}" x2="${c+20}" y2="${a1}"/>`:'')}
+ return s}
+function bifoldSvg([a0,a1,c,al,t,sd]){const n=4,pw=(a1-a0)/n,k=170*sd;
+ let s=al==='y'?R([c-t/2-4,c+t/2+4,a0,a1],'gap'):R([a0,a1,c-t/2-4,c+t/2+4],'gap'),pts=[];
+ for(let i=0;i<=n;i++){const a=a0+i*pw,o=(i%2)?k:0;pts.push(al==='y'?(a+','+(c+o)):((c+o)+','+a))}
+ return s+`<polyline class="door" points="${pts.join(' ')}"/>`}
+let WS=[];
+function side(X,Y,o){let best=1e9,sg=1;for(const w of WS){if(o==='x'){if(Y<w[2]-60||Y>w[3]+60)continue;const c=(w[0]+w[1])/2,dd=Math.abs(c-X);if(dd<best&&dd<420){best=dd;sg=X>c?1:-1}}
+ else{if(X<w[0]-60||X>w[1]+60)continue;const c=(w[2]+w[3])/2,dd=Math.abs(c-Y);if(dd<best&&dd<420){best=dd;sg=Y>c?1:-1}}}return sg}
+function devSvg(d,legend){const[id,t,X,Y,o,c,lab,note]=d;const x=Y,y=X;let g='';
+ const lines=(n)=>{let s='';for(let i=0;i<n;i++){const off=(i-(n-1)/2)*70;
+   s+=o==='x'?`<line x1="${x+off}" y1="${y-200}" x2="${x+off}" y2="${y+200}"/>`:`<line x1="${x-200}" y1="${y+off}" x2="${x+200}" y2="${y+off}"/>`}return s};
+ let tg='';const tag=s=>{tg=s;return ''};
+ switch(t){
+  case 'r':case 'g':case 'wp':case 'd':case 'r240':case 'fr':
+   if(t==='fr')g+=`<rect x="${x-190}" y="${y-190}" width="380" height="380"/>`;
+   g+=lines(t==='r240'?3:2)+`<circle cx="${x}" cy="${y}" r="115"/>`;
+   if(t==='g')g+=tag('GFI');if(t==='wp')g+=tag('WP GFI');if(t==='d'||t==='r240')g+=tag(lab);
+   if(t==='fr'){g=g.replace(/<line[^>]*>/g,'')+`<line x1="${x-70}" y1="${y-35}" x2="${x+70}" y2="${y-35}"/><line x1="${x-70}" y1="${y+35}" x2="${x+70}" y2="${y+35}"/>`}
+   break;
+  case 's':g+=`<text x="${x}" y="${y}" style="font-size:${(lab||'S').length>3?120:170}px">${esc(lab||'S')}</text>`;break;
+  case 'l':g+=`<line x1="${x-260}" y1="${y}" x2="${x+260}" y2="${y}"/><line x1="${x}" y1="${y-260}" x2="${x}" y2="${y+260}"/><circle cx="${x}" cy="${y}" r="170"/>`;break;
+  case 'rc':g+=`<circle cx="${x}" cy="${y}" r="125"/><circle class="fill" cx="${x}" cy="${y}" r="45"/>`;break;
+  case 'p':g+=`<circle cx="${x}" cy="${y}" r="140"/><text x="${x}" y="${y+8}" style="font-size:150px">P</text>`;break;
+  case 'cf':g+=`<circle cx="${x}" cy="${y}" r="230"/><text x="${x}" y="${y+8}" style="font-size:150px">CF</text>`;break;
+  case 'wl':g+=`<circle cx="${x}" cy="${y}" r="130"/><circle class="fill" cx="${x}" cy="${y}" r="55"/>`+(o==='x'?`<line x1="${x-180}" y1="${y}" x2="${x+180}" y2="${y}"/>`:`<line x1="${x}" y1="${y-180}" x2="${x}" y2="${y+180}"/>`);break;
+  case 'fan':g+=`<rect x="${x-150}" y="${y-150}" width="300" height="300"/><line x1="${x-150}" y1="${y-150}" x2="${x+150}" y2="${y+150}"/><line x1="${x+150}" y1="${y-150}" x2="${x-150}" y2="${y+150}"/>`;break;
+  case 'sd':case 'sdco':g+=`<path class="s" d="M${x-170},${y-100}L${x},${y-195}L${x+170},${y-100}L${x+170},${y+100}L${x},${y+195}L${x-170},${y+100}Z"/><text x="${x}" y="${y+6}" style="font-size:${t==='sd'?120:85}px">${t==='sd'?'SD':'S/CO'}</text>`;break;
+  case 'j':g+=`<rect x="${x-160}" y="${y-160}" width="320" height="320"/><text x="${x}" y="${y+6}" style="font-size:${(lab||'J').length>2?95:130}px">${esc(lab||'J')}</text>`;break;
+ }
+ if(legend)return g;
+ let ck='';if(c){const inner=`<tspan class="ck">${c}</tspan>`+(tg?`<tspan class="tag"> ${esc(tg)}</tspan>`:'');
+  if(o){const sg=side(X,Y,o),off=t==='s'?210:330;
+   ck=o==='x'?`<text x="${x}" y="${y+sg*(off+20)}">${inner}</text>`:`<text x="${x+sg*off}" y="${y+10}" style="text-anchor:${sg>0?'start':'end'}">${inner}</text>`}
+  else ck=`<text x="${x+250}" y="${y-210}" style="text-anchor:start">${inner}</text>`}
+ const ci=CKM[c],tt=`${TN[t]||t}${lab&&t!=='s'?' '+lab:''} — circuit ${c}${ci?': '+ci[1]:''}${note?'. '+note:''}`;
+ return `<g class="dev" data-c="${c}" data-id="${id}" tabindex="0"><title>${esc(tt)}</title>${g}${ck}</g>`}
+const TN={r:'Duplex receptacle',g:'GFCI receptacle',wp:'Weatherproof GFCI receptacle',d:'Dedicated receptacle',r240:'240 V receptacle',fr:'Floor receptacle',s:'Switch',l:'Ceiling light',rc:'Recessed light',p:'Pendant',cf:'Ceiling fan with light',wl:'Wall light',fan:'Exhaust fan',sd:'Smoke alarm',sdco:'Combination smoke/CO alarm',j:'Junction / equipment connection'};
+function legsSvg(devs){const m=Object.fromEntries(devs.map(d=>[d[0],d]));let s='';
+ for(const[a,b]of LEGS){const p=m[a],q=m[b];if(!p||!q)continue;const x1=p[3],y1=p[2],x2=q[3],y2=q[2],mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;
+  s+=`<path class="leg" data-c="${p[5]===q[5]?p[5]:q[5]}" data-c2="${p[5]}" d="M${x1},${y1}Q${mx-dy*.18},${my+dx*.18} ${x2},${y2}"/>`}return s}
+const SP=[12205,4570],TR=4450;
+function hrSvg(devs){ // home-run arrow on the device nearest the panel, per circuit
+ const best={};for(const d of devs){if(!d[5]||d[1]==='s')continue;const L=Math.abs(d[2]-SP[0])+Math.abs(d[3]-TR);if(!best[d[5]]||L<best[d[5]][0])best[d[5]]=[L,d]}
+ let s='';for(const c in best){const d=best[c][1],x=d[3],y=d[2];const ang=Math.atan2(SP[0]-y,TR-x),ox=x+Math.cos(ang)*260,oy=y+Math.sin(ang)*260,ex=ox+Math.cos(ang)*420,ey=oy+Math.sin(ang)*420;
+  const hx=ex-Math.cos(ang-0.45)*150,hy=ey-Math.sin(ang-0.45)*150,h2x=ex-Math.cos(ang+0.45)*150,h2y=ey-Math.sin(ang+0.45)*150;
+  s+=`<g class="hrg" data-c="${c}"><path class="hr" d="M${ox},${oy}L${ex},${ey}M${hx},${hy}L${ex},${ey}L${h2x},${h2y}"/></g>`}return s}
+function dimSvg(a0,a1,c,al,txt){ // dimension string; al 'x' = runs along world X
+ if(al==='x')return `<line class="dl" x1="${c}" y1="${a0}" x2="${c}" y2="${a1}"/><line class="dl" x1="${c-120}" y1="${a0}" x2="${c+120}" y2="${a0}"/><line class="dl" x1="${c-120}" y1="${a1}" x2="${c+120}" y2="${a1}"/><text class="dim" transform="translate(${c-90},${(a0+a1)/2}) rotate(-90)">${txt}</text>`;
+ return `<line class="dl" x1="${a0}" y1="${c}" x2="${a1}" y2="${c}"/><line class="dl" x1="${a0}" y1="${c-120}" x2="${a0}" y2="${c+120}"/><line class="dl" x1="${a1}" y1="${c-120}" x2="${a1}" y2="${c+120}"/><text class="dim" x="${(a0+a1)/2}" y="${c-90}">${txt}</text>`}
+function north(x,y){return `<g transform="translate(${x},${y})"><path d="M0,-520L180,120L0,0L-180,120Z" class="wall"/><text class="room" y="460" style="font-size:300px">N</text></g>`}
+function scale(x,y){let s='';for(let i=0;i<5;i++)s+=`<rect x="${x+i*609.6}" y="${y}" width="609.6" height="90" style="fill:${i%2?'var(--sheet)':'var(--ink)'};stroke:var(--ink);stroke-width:12"/>`;
+ return s+`<text class="dim" x="${x}" y="${y+300}">0</text><text class="dim" x="${x+3048}" y="${y+300}">10 ft</text>`}
+function chim(main){let s=R([9855,11659,4293,5080],'chim');for(let i=1;i<9;i++){const yy=9855+i*200;s+=`<line class="hatch" x1="4293" y1="${yy}" x2="5080" y2="${yy}"/>`}
+ s+=main?R([10021,11494,5080,5537],'fix')+T(10757,5320,'HEARTH','fixt'):R([10021,11494,3835,4293],'fix')+T(10757,4060,'HEARTH','fixt');
+ return s+T(10757,4686,'CHIMNEY','fixt','style="font-size:130px;fill:var(--ink)"')}
+
+/* ---------- E1 main ---------- */
+function drawMain(){let s='';
+ if(!PRE_ADDON)s+=R([7348,15313,7925,14122],'fix').replace('class="fix"','class="fix" style="fill:none;stroke-dasharray:80 60"');
+ s+=MW.map(w=>R(w,'wall')).join('');
+ if(!PRE_ADDON)s+=`<rect class="beam" x="7874" y="7348" width="83" height="7965"/>`+T(11300,7640,'AddOn beam (open)','ann','style="text-anchor:middle" transform="rotate(-90 7640 11300)"');
+ s+=DOORS.map(doorSvg).join('')+SLIDERS.map(o=>openSvg(o,'slide')).join('')+WINS.map(o=>openSvg(o,'win')).join('');
+ s+=FIX.map(f=>R(f,'fix')+(f[4]?T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt',f[4]==='TOWEL'?'style="font-size:95px" transform="rotate(-90 '+((f[2]+f[3])/2)+' '+((f[0]+f[1])/2)+')"':''):'')).join('');
+ s+=BIFOLDS.map(bifoldSvg).join('');
+ s+=SOFFITS.map(f=>R(f,'sof')).join('')+T(7300,7330,'SHOWER','fixt');
+ s+=chim(true);
+ for(const[n,X,Y,b,fs]of ROOMS){s+=T(X,Y,n,'room',fs?`style="font-size:${fs}px"`:'');if(b)s+=T(X+340,Y,fi(b[1]-b[0])+' × '+fi(b[3]-b[2]),'dim')}
+ s+=T(8350,1050,'front door','ann','style="text-anchor:start"');
+ s+=T(17250,7000,'Door to garage (assumed)','ann','style="text-anchor:middle"');
+ // feeder
+ s+=`<rect x="2600" y="17500" width="5200" height="900" style="fill:none;stroke:var(--acc);stroke-width:24;stroke-dasharray:90 60"/>`+T(17950,5200,'Garage — main panel (off plan, assumed)','annA','style="text-anchor:middle"');
+ s+=`<path class="feeder" d="M4254,17500L4254,12205"/><circle cx="4254" cy="12205" r="230" style="fill:var(--acc)"/>`;
+ s+=T(15300,3880,'150 A feeder in attic','annA','style="text-anchor:middle" transform="rotate(-90 3880 15300)"');
+ s+=T(12205,3500,'drop in wall to SP ↓','annA','style="text-anchor:end;font-size:160px"');
+ WS=MW;s+=legsSvg(MAIN)+hrSvg(MAIN)+MAIN.map(d=>devSvg(d)).join('');
+ s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925));
+ if(!PRE_ADDON)s+=dimSvg(7925,14122,7000,'y','AddOn '+fi(14122-7925))+dimSvg(7348,15313,14650,'x',fi(15313-7348));
+ s+=PRE_ADDON?north(8650,-150)+scale(500,18900):north(15600,-150)+scale(10500,16600);
+ const el=document.getElementById('main');el.setAttribute('viewBox',PRE_ADDON?'-1100 -1000 10050 19700':'-1100 -1000 16700 19700');el.innerHTML=s}
+
+/* ---------- E2 basement ---------- */
+const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5721.3,4635.7,4724.6],[6483.3,6940.5,4635.7,4724.6],[7804.1,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6667.5,6756.4,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
+function drawBase(){let s='';const t=152.4;
+ s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
+ s+=R([0,t+10,3500,4500],'gap')+T(-150,4000,'big hole (north wall)','ann','style="text-anchor:middle"');
+ s+=`<rect class="beam" x="4378" y="${t}" width="134" height="${17043-2*t}"/>`+T(2700,4330,'center beam — joists lap Y 3975–4915','ann','style="text-anchor:end" transform="rotate(-90 4330 2700)"');
+ s+=T(14300,7000,'Laundry','room','style="font-size:220px"');
+ s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
+ s+=chim(false);
+ s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6457.9,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6965.9,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
+ s+=T(1500,1676,'Room A','room','style="font-size:260px"')+T(1840,1676,fi(5588)+' × '+fi(3048),'dim')+T(1500,6248,'Room B','room','style="font-size:260px"')+T(1840,6248,fi(4826)+' × '+fi(3048),'dim')+T(6450,1676,'Room C','room','style="font-size:260px"')+T(6790,1676,fi(2540)+' × '+fi(3048),'dim')+T(5350,3962,'Hall','room','style="font-size:220px"')+T(6300,6150,'Bath','room','style="font-size:210px"')+T(6520,6150,fi(1600)+' × '+fi(3048),'dim','style="font-size:140px"')+T(8300,6000,'Utility','room','style="font-size:260px"')+T(8640,6000,fi(4953)+' × '+fi(3048),'dim');
+ // trunk and laterals
+ const P=a=>'M'+a.map(([X,Y])=>Y+','+X).join('L');
+ s+=`<path class="trunk" d="${P([[12000,TR],[11750,TR],[11750,4100],[9700,4100],[9700,TR],[600,TR]])}${P([[12410,TR],[16500,TR]])}${P([[8800,TR],[8800,7800]])}${P([[13300,TR],[13300,7800]])}"/>`;
+ s+=T(8800,4300,'cable trunk: bored holes through lapped joists','annA','style="font-size:150px;text-anchor:end"')+(PRE_ADDON?'':T(8800,7700,'to AddOn ↗','annA','style="text-anchor:end;font-size:150px"')+T(13300,7700,'to kitchen ↗','annA','style="text-anchor:end;font-size:150px"'));
+ // subpanel
+ s+=`<rect class="clear" x="4620" y="11824" width="914" height="762"/>`+T(12205,5080,'30 × 36 in clear','annA','style="text-anchor:middle;font-size:130px"');
+ s+=`<rect class="sp" x="4520" y="12000" width="100" height="410"/><line x1="4420" y1="11824" x2="4420" y2="12950" style="stroke:var(--ink);stroke-width:60"/>`;
+ s+=`<path class="feeder" d="M4254,12205L4520,12205"/><circle cx="4254" cy="12205" r="200" style="fill:var(--acc)"/>`;
+ s+=T(12700,5650,'SP — 150 A subpanel','annA','style="font-size:190px"')+T(12930,5650,'feeder drops from center wall above','ann','style="font-size:140px"');
+ s+=T(9500,2000,'Basement (open)','room');
+ WS=[[0,17043,0,t],[0,17043,7925-t,7925],[0,t,0,7925],[17043-t,17043,0,7925],[11824,12950,4380,4460],...BW];s+=legsSvg(BASE)+hrSvg(BASE)+BASE.map(d=>devSvg(d)).join('');
+ s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925));
+ s+=north(8650,-150)+scale(500,17500);
+ const el=document.getElementById('base');el.setAttribute('viewBox','-1100 -1000 10050 19200');el.innerHTML=s}
+
+/* ---------- riser ---------- */
+function drawRiser(){const r=document.getElementById('riser');r.innerHTML=`
+<text class="b" x="20" y="28">Utility</text><line x1="40" y1="36" x2="40" y2="70"/>
+<circle cx="40" cy="88" r="18" style="fill:var(--sheet);stroke:var(--ink);stroke-width:1.5"/><text x="40" y="93" text-anchor="middle">M</text><text class="m" x="66" y="93">meter</text>
+<line x1="40" y1="106" x2="40" y2="130"/>
+<rect x="20" y="130" width="190" height="170" rx="3"/><text class="b" x="32" y="152">Main panel — garage</text>
+<text x="32" y="174">150 A main breaker</text><text class="m" x="32" y="192">N–G bond here only</text>
+<text class="m" x="32" y="212">GEC → ground rods / water pipe</text>
+<line x1="32" y1="230" x2="196" y2="230" style="stroke:var(--line)"/>
+<text x="32" y="250">Garage circuits stay here</text><text class="ft" x="32" y="282">150 A 2P → feeder</text>
+<path class="f" d="M210,276L300,276L300,330"/>
+<text class="ft" x="232" y="262">attic</text>
+<path class="f" d="M300,330L300,400" style="stroke-dasharray:8 5"/>
+<text class="m" x="310" y="350">down center wall</text><text class="m" x="310" y="366">(H_p11, beside chimney)</text>
+<text class="ft" x="230" y="420" text-anchor="middle" style="font-size:12px">4/0-4/0-4/0-2/0 Al SER</text>
+<text class="m" x="230" y="436" text-anchor="middle">4-wire · ~60 ft · 60 °C sizing in attic insulation</text>
+<line class="f" x1="300" y1="400" x2="300" y2="446"/>
+<rect x="190" y="446" width="230" height="100" rx="3" style="stroke:var(--acc);stroke-width:2.5"/>
+<text class="b" x="202" y="468">Subpanel — basement</text><text x="202" y="488">150 A, 40 spaces</text>
+<text class="m" x="202" y="506">neutral bar isolated (no bond)</text><text class="m" x="202" y="522">ground bar bonded to can</text>
+<text class="m" x="202" y="538">${CK.length} circuits · rest spare</text>
+<text class="m" x="20" y="340">Feeder drop ≈ 0.4 % at 80 A</text><text class="m" x="20" y="356">(4/0 Al, ~60 ft)</text>`}
+
+/* ---------- schedule ---------- */
+const RES={'14/2':0.00828,'12/2':0.00521,'10/3':0.00328},G=[17800,4000];
+const allDev=[...MAIN.map(d=>[d,'m']),...BASE.map(d=>[d,'b'])];
+function runs(c){let n=0,o=0,cnt=0;for(const[d,f]of allDev){if(d[5]!==c)continue;cnt++;
+ const up=f==='m'?3.4:2.0;n=Math.max(n,(Math.abs(d[2]-SP[0])+Math.abs(d[3]-TR))/1000+up);
+ o=Math.max(o,(Math.abs(d[2]-G[0])+Math.abs(d[3]-G[1]))/1000+3+(f==='m'?2.6:5.0))}return[n*1.2,o*1.2,cnt]}
+function vd(L,c){const I=c[2]*0.8,V=c[3]===2?240:120;return 2*L*I*RES[c[4]]/V*100}
+function drawSched(){const rows=[];const used=new Set();CK.forEach(c=>{used.add(c[0]);if(c[3]===2)used.add(c[0]+2)});
+ const all=[...CK];for(let i=1;i<=40;i++)if(!used.has(i))all.push([i,'Spare','',1,'','']);all.sort((a,b)=>a[0]-b[0]);
+ for(const c of all){if(!c[2]){rows.push(`<tr data-c="" tabindex="0"><td class="n">${c[0]}</td><td class="note">Spare</td><td></td><td></td><td></td><td></td><td></td></tr>`);continue}
+  const[n,o,cnt]=runs(c[0]);const ok=cnt>0;
+  rows.push(`<tr data-c="${c[0]}" tabindex="0"><td class="n"><b>${c[0]}${c[3]===2?'/'+(c[0]+2):''}</b></td><td>${esc(c[1])}</td><td class="n">${c[2]} A ${c[3]===2?'2P':''} ${c[5]==='—'?'':c[5]}</td><td class="n">${c[4]}</td><td class="n">${cnt||'at equip.'}</td>`+
+  `<td class="n">${ok?Math.round(o/0.3048)+' → <b>'+Math.round(n/0.3048)+'</b>':''}</td><td class="n">${ok?vd(o,c).toFixed(1)+'% → <b>'+vd(n,c).toFixed(1)+'%</b>':''}</td></tr>`)}
+ document.querySelector('#sched tbody').innerHTML=rows.join('');
+ document.getElementById('mainp').innerHTML=[['1/3','Feeder to basement subpanel','150 A 2P','4/0-4/0-4/0-2/0 Al SER'],['5','Garage receptacles','20 A GFCI','12/2'],['6','Garage lights + exterior at garage','15 A','14/2'],['7','Garage door opener','20 A GFCI','12/2'],['9/11','Future EV charger','50 A 2P GFCI','6/3'],['—','All other spaces','spare','']].map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('');
+ const pick=document.getElementById('pick');pick.innerHTML+=CK.map(c=>`<option value="${c[0]}">${c[0]} — ${esc(c[1])}</option>`).join('')}
+
+/* ---------- figures + legend ---------- */
+function drawFigs(){const all=allDev.map(a=>a[0]);const n=ts=>all.filter(d=>ts.includes(d[1])).length;
+ document.getElementById('figs').innerHTML=[['a',CK.length,'circuits from the subpanel'],['',n(['r','g','wp','d','r240','fr']),'receptacles'],['',n(['s']),'switch locations'],['',n(['l','rc','p','cf','wl','fan']),'lighting outlets and fans'],['',n(['sd','sdco']),'smoke / CO alarms']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
+ const L=[['r','Duplex receptacle, 15/20 A'],['g','GFCI receptacle'],['wp','Weatherproof GFCI (outdoor)'],['d','Dedicated receptacle'],['r240','240 V receptacle'],['fr','Floor receptacle'],['s','Switch (S, S2 two-gang, S3 three-way)','S'],['l','Ceiling light'],['rc','Recessed light'],['p','Pendant'],['cf','Ceiling fan / light','CF'],['wl','Wall or exterior light'],['fan','Exhaust fan'],['sd','Smoke alarm'],['sdco','Smoke / CO alarm'],['j','Equipment connection','J']];
+ document.getElementById('legend').innerHTML=L.map(([t,txt,lab])=>`<div><svg viewBox="-330 -330 660 660" class="plan"><g class="dev">${devSvg(['',t,0,0,'x',0,lab||''],1)}</g></svg>${esc(txt)}</div>`).join('')+
+  `<div><svg viewBox="-330 -330 660 660"><path class="leg" d="M-280,180Q0,-300 280,180" style="opacity:1"/></svg>Switch leg</div><div><svg viewBox="-330 -330 660 660"><path class="hr" d="M-250,0L200,0M60,-120L200,0L60,120" style="stroke-width:40"/></svg>Home run to subpanel</div><div><svg viewBox="-330 -330 660 660"><text x="0" y="60" style="fill:var(--acc2);font:700 220px 'Schibsted Grotesk',sans-serif;text-anchor:middle">16</text></svg>Circuit number</div><div><svg viewBox="-330 -330 660 660"><rect class="sof" x="-280" y="-180" width="560" height="360"/></svg>Lowered ceiling (soffit)</div>`}
+
+/* ---------- interaction ---------- */
+function select(c){c=c?String(c):'';document.getElementById('pick').value=c;
+ for(const svg of document.querySelectorAll('#main,#base')){svg.classList.toggle('sel',!!c);
+  svg.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('on',!!c&&(e.dataset.c===c||e.dataset.c2===c)))}
+ document.querySelectorAll('#sched tbody tr').forEach(r=>r.classList.toggle('on',!!c&&r.dataset.c===c))}
+if(PRE_ADDON){document.title='Electrical plan — before the addition';
+ document.querySelector('h1').textContent='Electrical plan before the addition: 150 A basement subpanel, every circuit rewired from it';
+ document.querySelector('.lede').textContent='The same plan as the full version, for wiring the house before the AddOn is built. The east wall stays closed. The circuits that will serve the AddOn and its kitchen get their breaker spaces now, and their home runs are pulled to labeled J-boxes at the east rim joist in the basement, ready to extend into the addition.';
+ document.querySelector('.plansheet header h2').textContent='E1 — Main floor (before the addition)';
+ document.querySelector('.plansheet header span').textContent='North up (world −X). The east wall is closed until the AddOn is built. Finished floor Z 2604.';
+ document.querySelector('.notes ul').insertAdjacentHTML('afterbegin','<li class="warn"><b>Before the addition.</b> Circuits '+FUTURE.join(', ')+' are roughed in only: each home run ends in a labeled J-box at the east rim joist (sheet E2), with its breaker space reserved and the breaker added with the addition. Leave the J-boxes accessible (314.29). The kitchen-end receptacles and light in the main house are on general circuits 16 and 20 for now. Circuits 20, 26 and 27 extend into the AddOn later from their nearest devices.</li>')}
+drawMain();drawBase();drawRiser();drawSched();drawFigs();
+document.getElementById('pick').addEventListener('change',e=>select(e.target.value));
+document.addEventListener('click',e=>{const d=e.target.closest('.dev[data-c]');if(d&&d.closest('#main,#base')){const c=d.dataset.c;select(document.getElementById('pick').value===c?'':c);return}
+ const r=e.target.closest('#sched tbody tr');if(r&&r.dataset.c){select(document.getElementById('pick').value===r.dataset.c?'':r.dataset.c);document.getElementById('main').scrollIntoView({behavior:'smooth',block:'start'})}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target;if(t.matches('.dev[data-c],#sched tbody tr[data-c]')&&t.dataset.c){e.preventDefault();t.click()}});
+const zb=[...document.querySelectorAll('[data-z]')];
+function zoom(z){for(const b of zb)b.setAttribute('aria-pressed',String(b.dataset.z===String(z)));
+ document.getElementById('main').style.width=(z*100)+'%';document.getElementById('base').style.width=(z*100)+'%'}
+zb.forEach(b=>b.addEventListener('click',()=>zoom(b.dataset.z)));zoom(1);
+}
+</script>
+</body>
+</html>
