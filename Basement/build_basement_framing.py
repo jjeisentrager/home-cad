@@ -80,7 +80,7 @@ BATH_RO = (PART_C - GAP18 / 2 - 30.0 * IN, PART_C - GAP18 / 2)    # 28" door, 30
 UT_RO = (PART_C + GAP18 / 2, PART_C + GAP18 / 2 + 34.0 * IN)      # 32" door, 34" RO
 C_X0 = A_X1 + T                      # 5829.3  (room C north face = room A south wall)
 C_X1 = C_X0 + 100.0 * IN             # 8369.3
-C_RO = (C_X0 + 4.0 * IN, C_X0 + 4.0 * IN + RO_W)                 # 32" door at the north end
+C_RO = ((C_X0 + C_X1 - RO_W) / 2, (C_X0 + C_X1 + RO_W) / 2)       # 32" door centred on the room
 
 # walls: (name, axis the wall runs along, start, end, perpendicular face min, [door ROs])
 # 'x' walls run along world X; 'y' walls along world Y. perp = min coord of the wall thickness.

@@ -82,6 +82,35 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
 .riser rect{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5}.riser line,.riser path{stroke:var(--ink);stroke-width:1.5;fill:none}
 .riser .f{stroke:var(--acc);stroke-width:4}.riser .ft{fill:var(--acc2);font-weight:700}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@page{size:letter portrait;margin:0.4in}
+@media print{
+ :root,:root[data-theme]{color-scheme:light}
+ body{background:#fff;font-size:11pt;line-height:1.4}
+ main{max-width:none;padding:0}
+ .bar,.sheet header span.hint{display:none}
+ h1{font-size:22pt}.lede{font-size:11pt}.figs{margin:8px 0 10px}.figs b{font-size:18pt}
+ .sheet{border:1px solid #999;border-radius:0;margin:0 0 12px;break-inside:avoid}
+ .scroll{overflow:visible}
+ .sheet.plansheet{break-before:page;break-inside:avoid;page-break-inside:avoid}
+ .sheet.plansheet .scroll{padding:4px;text-align:center}
+ #main,#base{display:block;width:auto!important;max-width:100%;height:8.9in;margin:0 auto}
+ .legend svg{width:26px;height:26px}.legend{font-size:9pt;grid-template-columns:repeat(4,1fr)}
+ .row{display:block}
+ .row>div:last-child{break-before:page}
+ #riser{display:block;width:auto;max-width:100%;height:5.6in;margin:0 auto}
+ section.sched{break-inside:auto}
+ section.sched{break-before:page}
+ thead{display:table-header-group}
+ tr{break-inside:avoid}
+ #sched tr[data-c=""]{display:none}
+ #sched td{padding:2.5px 6px}#sched{font-size:8.5pt}
+ tbody tr:hover{background:none}
+ .stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:4px 6px}.stack td::before{content:none}
+ table{font-size:9.5pt}
+ .cols{display:block}.cols ul{break-inside:auto}.cols li{break-inside:avoid}
+ section.notes{break-inside:avoid}
+ svg.sel .dev:not(.on),svg.sel .leg:not(.on),svg.sel .hrg:not(.on){opacity:1}
+}
 @media(prefers-reduced-motion:no-preference){.dev{transition:opacity .15s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -101,14 +130,14 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
   <button type="button" data-z="2.4" aria-pressed="false">2.4×</button>
 </div>
 
-<div class="sheet">
+<div class="sheet plansheet">
   <header><h2>E1 — Main floor and AddOn</h2><span>North up (world −X). East (+Y) is the AddOn side. Finished floor Z 2604.</span></header>
   <div class="scroll"><svg class="plan" id="main" role="img" aria-label="Main floor and AddOn electrical plan with receptacles, switches, lights and the feeder route"></svg></div>
 </div>
 
 <div class="row">
-  <div class="sheet">
-    <header><h2>E2 — Basement</h2><span>Slab Z 102. Rooms A, B, bath and utility modeled; the south end is open.</span></header>
+  <div class="sheet plansheet">
+    <header><h2>E2 — Basement</h2><span>Slab Z 102. Rooms A, B, C, bath and utility modeled; the south end is open.</span></header>
     <div class="scroll"><svg class="plan" id="base" role="img" aria-label="Basement electrical plan with the subpanel beside the chimney and the cable trunk along the center beam"></svg></div>
   </div>
   <div>
@@ -123,8 +152,8 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
   </div>
 </div>
 
-<section class="sheet">
-  <header><h2>Subpanel schedule — basement, 150 A, 40 spaces</h2><span>Click a row to highlight it on the plans</span></header>
+<section class="sheet sched">
+  <header><h2>Subpanel schedule — basement, 150 A, 40 spaces</h2><span class="hint">Click a row to highlight it on the plans</span></header>
   <div class="scroll" style="padding:0 8px 8px">
     <table class="stack" id="sched"><thead><tr><th>Ckt</th><th>Serves</th><th>Breaker</th><th>Wire (Cu)</th><th>Devices</th><th>Longest run, ft<br>garage → sub</th><th>Drop at 80 %<br>garage → sub</th></tr></thead><tbody></tbody></table>
   </div>
@@ -138,7 +167,7 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
   </div>
 </section>
 
-<section class="sheet" style="padding:16px">
+<section class="sheet notes" style="padding:16px">
   <h2>Where the drawing is sure and where it guesses</h2>
   <div class="cols" style="margin-top:10px">
     <ul>
@@ -309,8 +338,8 @@ const BASE=[
  ['ra5','g',1500,3060,'y',13],['ra6','g',5000,3060,'y',13],['ras','s',4050,3060,'y',13,'S'],['ral','l',2946,1676,null,13],
  ['rasd','sd',4400,1676,null,25,'SD','if used for sleeping'],
  // room C (south of room A, across from the bath): interior X 5829-8369, Y 152-3200
- ['rc1','g',7100,290,'y',32],['rc2','g',5970,700,'x',32],['rc3','g',8230,1650,'x',32],['rc4','g',7700,3060,'y',32],
- ['rcs','s',6950,3060,'y',32,'S'],['rcl','l',7550,1676,null,32],['rcsd','sd',7550,900,null,25,'SD','if used for sleeping'],
+ ['rc1','g',7100,290,'y',32],['rc2','g',5970,700,'x',32],['rc3','g',8230,1650,'x',32],['rc4','g',6200,3060,'y',32],
+ ['rcs','s',7700,3060,'y',32,'S'],['rcl','l',7550,1676,null,32],['rcsd','sd',7550,900,null,25,'SD','if used for sleeping'],
  // room B (under master): interior X 152-4978, Y 4724-7772
  ['rb1','g',1500,7635,'y',30],['rb2','g',4000,7635,'y',30],['rb3','g',290,6250,'x',30],['rb4','g',4840,6250,'x',30],
  ['rb5','g',1500,4862,'y',30],['rb6','g',4500,4862,'y',30],['rbs','s',4050,4862,'y',30,'S'],['rbl','l',2565,6248,null,30],
@@ -425,7 +454,7 @@ function drawMain(){let s='';
  const el=document.getElementById('main');el.setAttribute('viewBox','-1100 -1000 16700 19700');el.innerHTML=s}
 
 /* ---------- E2 basement ---------- */
-const BW=[[152.4,3048,3200.4,3289.3],[3911.6,5930.9,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[6794.5,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5721.3,4635.7,4724.6],[6483.3,6940.5,4635.7,4724.6],[7804.1,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6667.5,6756.4,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
+const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5721.3,4635.7,4724.6],[6483.3,6940.5,4635.7,4724.6],[7804.1,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6667.5,6756.4,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
 function drawBase(){let s='';const t=152.4;
  s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
  s+=R([0,t+10,3500,4500],'gap')+T(-150,4000,'big hole (north wall)','ann','style="text-anchor:middle"');
@@ -433,7 +462,7 @@ function drawBase(){let s='';const t=152.4;
  s+=T(14300,7000,'Laundry','room','style="font-size:220px"');
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
  s+=chim(false);
- s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[5956.3,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6457.9,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6965.9,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
+ s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6457.9,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6965.9,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
  s+=T(1500,1676,'Room A','room','style="font-size:260px"')+T(1840,1676,fi(5588)+' × '+fi(3048),'dim')+T(1500,6248,'Room B','room','style="font-size:260px"')+T(1840,6248,fi(4826)+' × '+fi(3048),'dim')+T(6450,1676,'Room C','room','style="font-size:260px"')+T(6790,1676,fi(2540)+' × '+fi(3048),'dim')+T(5350,3962,'Hall','room','style="font-size:220px"')+T(6300,6150,'Bath','room','style="font-size:210px"')+T(6520,6150,fi(1600)+' × '+fi(3048),'dim','style="font-size:140px"')+T(8300,6000,'Utility','room','style="font-size:260px"')+T(8640,6000,fi(4953)+' × '+fi(3048),'dim');
  // trunk and laterals
  const P=a=>'M'+a.map(([X,Y])=>Y+','+X).join('L');
