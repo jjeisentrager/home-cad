@@ -80,6 +80,28 @@ WALLS = [
     ("H_p95_c", "H",  95.5,  -74.5, -40.5, 3.0),
 ]
 
+# --- Interior door rough openings ------------------------------------------
+# wall name -> [(ro_lo, ro_hi)] in the wall's own local axis (inches, same frame
+# as WALLS lo/hi). Each gets king + jack studs each side, a cut bottom plate and
+# a solid header from the RO head up to the top plate. Door slabs, the closet
+# bifold, bath counters and the towel closet live in build_main_interior.py.
+#   world X = (x + 335.5) * 25.4,  world Y = (y + 156) * 25.4
+RO_HEAD = 82.5   # in above the subfloor (80" door + finished floor + shim)
+def _wy(Y): return Y / IN - 156.0     # world Y mm -> local y in
+def _wx(X): return X / IN - 335.5     # world X mm -> local x in
+DOOR_RO = {
+    # master bedroom entry, end of the hall: 30" door, 32" RO (world Y 3314.6-4127.4)
+    "V_n176_a": [(_wy(3314.6), _wy(4127.4))],
+    # master closet, opens to the master bedroom: 72" bifold, 74" RO centred on the closet
+    "V_n176_b": [(_wy(4381.5), _wy(6261.1))],
+    # master bath, from the bedroom, near the outside wall: 30" door, 32" RO
+    "V_n176_c": [(_wy(6934.2), _wy(7747.0))],
+    # hall bath, off the hall: 30" door, 32" RO
+    "H_p11_b": [(_wx(6604.0), _wx(7416.8))],
+    # bedroom 2, off the hall, ~a door width from its south wall: 32" door, 34" RO
+    "H_n30_b": [(_wx(5079.2), _wx(5943.2))],
+}
+
 OUT = os.path.dirname(os.path.abspath(__file__))
 DOCNAME = "MainFraming"
 
@@ -102,7 +124,7 @@ def stud_positions(length):
     return pos
 
 
-def build_wall(orient, lo, hi, thick):
+def build_wall(orient, lo, hi, thick, ros=()):
     """Return a Part.Compound for one wall, in WORLD coordinates, given its
     centerline. Vertical: extends along +y; horizontal: along +x."""
     length = (hi - lo) * IN
@@ -118,17 +140,34 @@ def build_wall(orient, lo, hi, thick):
         return Part.makeCompound(solids), length
 
     stud_h = WALL_HEIGHT - 2 * PLATE_T
-    # plates (full length)
-    if orient == "V":
-        solids.append(box(t, length, PLATE_T, -t / 2, lo * IN, 0))
-        solids.append(box(t, length, PLATE_T, -t / 2, lo * IN, WALL_HEIGHT - PLATE_T))
-        for s in stud_positions(length):
-            solids.append(box(t, STUD_W, stud_h, -t / 2, lo * IN + s, PLATE_T))
-    else:
-        solids.append(box(length, t, PLATE_T, lo * IN, -t / 2, 0))
-        solids.append(box(length, t, PLATE_T, lo * IN, -t / 2, WALL_HEIGHT - PLATE_T))
-        for s in stud_positions(length):
-            solids.append(box(STUD_W, t, stud_h, lo * IN + s, -t / 2, PLATE_T))
+    top0 = WALL_HEIGHT - PLATE_T
+
+    def seg(a0, a1, z0, z1):
+        """box along the wall from offset a0..a1 (mm from lo), Z z0..z1"""
+        if orient == "V":
+            return box(t, a1 - a0, z1 - z0, -t / 2, lo * IN + a0, z0)
+        return box(a1 - a0, t, z1 - z0, lo * IN + a0, -t / 2, z0)
+
+    ro = sorted(((a - lo) * IN, (b - lo) * IN) for a, b in ros)
+    solids.append(seg(0, length, top0, WALL_HEIGHT))            # top plate
+    xs = 0.0                                                    # bottom plate, cut at doors
+    for r0, r1 in ro:
+        solids.append(seg(xs, r0, 0, PLATE_T)); xs = r1
+    solids.append(seg(xs, length, 0, PLATE_T))
+    keep = []
+    head = RO_HEAD * IN
+    for r0, r1 in ro:
+        kl, jl, jr, kr = r0 - 2 * STUD_W, r0 - STUD_W, r1, r1 + STUD_W
+        keep.append((kl - 1.0, kr + STUD_W + 1.0))
+        solids.append(seg(kl, kl + STUD_W, PLATE_T, top0))      # king studs
+        solids.append(seg(kr, kr + STUD_W, PLATE_T, top0))
+        solids.append(seg(jl, jl + STUD_W, PLATE_T, head))      # jack studs
+        solids.append(seg(jr, jr + STUD_W, PLATE_T, head))
+        solids.append(seg(jl, jr + STUD_W, head, top0))         # header
+    for s in stud_positions(length):
+        if any(k0 < s + STUD_W and s < k1 for k0, k1 in keep):
+            continue
+        solids.append(seg(s, s + STUD_W, PLATE_T, top0))
     return Part.makeCompound(solids), length
 
 
@@ -137,7 +176,7 @@ doc = App.newDocument(DOCNAME)
 
 objs = []
 for name, orient, center, lo, hi, thick in WALLS:
-    comp, _ = build_wall(orient, lo, hi, thick)
+    comp, _ = build_wall(orient, lo, hi, thick, DOOR_RO.get(name, ()))
     # translate compound onto its centerline (build_wall put the span on the
     # axis; shift the perpendicular axis to `center`)
     if orient == "V":
@@ -178,10 +217,22 @@ doc.recompute()
 # (offscreen) then writes a GuiDocument.xml so the framing shows by default
 # wherever it's linked (Main / House assemblies). Run this build with:
 #   flatpak run --env=QT_QPA_PLATFORM=offscreen org.freecad.FreeCAD build_mainframing.py
+BROWN = (0.55, 0.40, 0.24)   # same wood colour as recolor_brown.py
 if App.GuiUp:
     for o in objs + [part]:
         if o.ViewObject is not None:
             o.ViewObject.Visibility = True
+    for o in objs:
+        vo = o.ViewObject
+        if vo is None:
+            continue
+        vo.ShapeColor = BROWN
+        try:
+            m = vo.ShapeAppearance[0]
+            m.DiffuseColor = BROWN + (1.0,)
+            vo.ShapeAppearance = [m]
+        except Exception:
+            pass
 
 # --- save / export ----------------------------------------------------------
 fcstd = os.path.join(OUT, DOCNAME + ".FCStd")
