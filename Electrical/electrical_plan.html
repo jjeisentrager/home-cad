@@ -297,7 +297,7 @@ const MAIN=[
  ['hsd','sdco',4900,3720,null,25,'SD/CO','outside bedrooms'],['hr1','r',5700,4080,'y',28],
  ['cl','l',4510,4850,null,25],['cls','s',3875,4375,'x',25,'S','closet light, beside the bedroom light switch'],
  // entry
- ['fl','l',8050,2600,null,17,'','lights the whole entry'],['fs','s',8750,240,'y',17,'S2','porch lights (both sides of the door) + entry light'],['fxl','wl',7350,-170,'y',27,'','porch light'],['fxl2','wl',8750,-170,'y',27,'','porch light'],
+ ['fl','l',8050,2600,null,17,'','lights the whole entry'],['fsp','s',8700,240,'y',27,'S','porch lights, both sides of the door'],['fs','s',8900,240,'y',17,'S','entry light'],['fxl','wl',7350,-170,'y',27,'','porch light'],['fxl2','wl',8750,-170,'y',27,'','porch light'],
  ['fxr','wp',9150,-170,'y',26,'','front receptacle'],['fr1','r',7020,1500,'x',28],['fr2','r',9110,2500,'x',28],
  // hall bath
  ['ib1','g',5300,4370,'y',22,'','counter'],['ib2','g',5850,4370,'y',22,'','counter, within 3 ft of the basin'],['ib3','g',7360,5325,'x',22,'','between the door and the toilet, clear of the open door'],
@@ -307,11 +307,11 @@ const MAIN=[
  ['mb1','g',5000,6470,'y',22,'','counter, beside the basin'],['mbv','rc',4636,6731,null,23,'','over the counter, in the lowered ceiling'],['mbl','l',5650,7350,null,23],
  ['mbf','fan',7150,6900,null,23,'','exhaust fan'],['mbs','s',4230,6830,'x',23,'S2','inside the bath, above the vanity end by the door'],
  // great room
- ['g1','r',7705,5000,'x',16],['g2','r',7705,7300,'x',16],['g3','r',9560,4430,'y',16],['g4','r',12700,4430,'y',16],['g5','r',13800,4430,'y',16],
+ ['g1','r',7705,5000,'x',16],['g2','r',7705,7300,'x',16],['g3','r',9560,4430,'y',16],
   ['gc1','rc',8700,5300,null,20],['gc2','rc',8700,7000,null,20],['gc3','rc',12600,5450,null,20],['gc4','rc',12600,7000,null,20],
  ['gs1','s',7705,4550,'x',20,'S3'],['gs2','s',14200,4430,'y',20,'S3'],['gsd','sd',10700,6450,null,25,'SD'],
  // passage / mudroom
- ['pl','l',15600,5100,null,25],['ml2','l',16100,7150,null,25],['ps','s',16820,6400,'x',25,'S3'],['ps2','s',16820,4650,'x',25,'S3'],
+ ['pl','l',15600,2160,null,25,'','over the future stairs'],['ml2','l',15850,6050,null,25],['ps','s',16820,6400,'x',25,'S','mudroom light'],['ps2','s',16820,4650,'x',25,'S3','stair light; pair with a 3-way at the bottom of the stairs (R303.7)'],
  ['mr1','r',16150,7685,'y',28],['mr2','r',16820,5450,'x',28],
  // kitchen, main-house end
  ['k1','g',15130,6912,'x',2,'',M+' (Outlet_FridgeB)'],['k2','g',15130,7750,'x',2],['ks1','s',15130,6162,'x',14,'S3',M+' (Switch_FridgeR)'],
@@ -368,9 +368,9 @@ const BASE=[
  ['bl9','l',7700,6000,null,11],['bl10','l',10300,6500,null,11],['bl11','l',12900,6900,null,11],['bl12','l',15800,6600,null,11],
  ['bs','s',13050,4650,'y',11,'S3','move to the stair base and top (stairs not in model)'],
 ];
-const LEGS=[['b2s','b2l'],['ms','ml'],['mxs','mxl'],['hs','h1'],['cls','cl'],['fs','fl'],['fs','fxl'],['fs','fxl2'],
+const LEGS=[['b2s','b2l'],['ms','ml'],['mxs','mxl'],['hs','h1'],['cls','cl'],['fs','fl'],['fsp','fxl'],['fsp','fxl2'],
  ['ibs','ibv'],['ibv','ibv2'],['ibs','ibl'],['ibs','ibf'],['mbs','mbv'],['mbs','mbl'],['mbs','mbf'],
- ['gs1','gc1'],['gc1','gc2'],['gc1','gc3'],['gc3','gc4'],['gc3','gs2'],['ps','ml2'],['ml2','pl'],['pl','ps2'],['lrs','lrf'],
+ ['gs1','gc1'],['gc1','gc2'],['gc1','gc3'],['gc3','gc4'],['gc3','gs2'],['ps','ml2'],['ps2','pl'],['lrs','lrf'],
  ['SWP','fc1'],['fc1','fc2'],['fc1','fc3'],['fc3','fc4'],['SWS','axl'],['SWS','kp2'],['kp1','kp2'],['SWS','kc3'],
  ['ks1','kc1'],['kc1','kc2'],['kc2','kc3'],['kc3','kc4'],['bs','bl11'],['ras','ral'],['rbs','rbl'],['hbs','hl2'],['hl2','hl1'],['hl2','hl3'],['rcs','rcl'],['bts','btv'],['bts','btl'],['bts','btf'],['uts','bl9'],['bl9','bl10']];
 
