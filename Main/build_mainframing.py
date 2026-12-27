@@ -99,6 +99,9 @@ DOOR_RO = {
     "V_n176_c": [(_wy(6985.0), _wy(7747.0))],
     # hall bath, off the hall: 30" door, 32" RO
     "H_p11_b": [(_wx(6604.0), _wx(7416.8))],
+    # entry -> living room: wide cased opening (~2 doorways, 72" RO, no door),
+    # starting at the west wall (3" left for the jack + king against it)
+    "V_p30": [(_wy(177.8), _wy(2006.6))],
     # bedroom 2, off the hall, ~a door width from its south wall: 32" door, 34" RO
     "H_n30_b": [(_wx(5079.2), _wx(5943.2))],
 }
