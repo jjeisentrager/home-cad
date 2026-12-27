@@ -13,11 +13,13 @@ bath counters and the master-bath towel closet.
   Door_HallBath    30" door off the hall, swings into the bath.
   Door_Bedroom2    32" door off the hall, ~a door width from bedroom 2's south
                    wall, swings into the bedroom, hinged on the south jamb.
-  TowelCloset      24" wide x 20" deep floor-to-ceiling linen cabinet, first
+  TowelCloset      12" wide x 20" deep floor-to-ceiling linen cabinet, first
                    thing on the right entering the master bath (on the wet wall).
   MasterCounter    vanity between the towel closet and the toilet; it stops
                    15" from the toilet centreline (IPC 405.3.1 side clearance).
   HallCounter      62" vanity on the hall wall, across from the tub.
+  Soffit_*         lowered ceiling over each bath counter for the vanity lights:
+                   84" AFF bottom, 24" deep, full counter length.
   Shower_*         master shower, 48" x 55" tiled, across the south end of the
                    master bath over the existing shower drain stub; curb, glass
                    panel + 24" glass door, valve and head on the south wall.
@@ -99,7 +101,7 @@ for i in range(4):
 items.append(("Bifold_Closet", Part.makeCompound(panels), DOORC))
 
 # --- towel closet: floor-to-ceiling linen cabinet ---------------------------
-TC_X0, TC_X1 = X_MB_E, X_MB_E + 24 * IN        # 24" wide
+TC_X0, TC_X1 = X_MB_E, X_MB_E + 12 * IN        # 12" wide
 TC_Y0, TC_Y1 = Y_WET_N, Y_WET_N + 20 * IN      # 20" deep
 DOOR_FACE = 0.75 * IN
 items.append(("TowelCloset", box(TC_X0, TC_X1, TC_Y0, TC_Y1 - DOOR_FACE, FLOOR, CEIL), WHITE))
@@ -120,6 +122,16 @@ def vanity(name, x0, x1, ywall, sgn):
 MC_X1 = TOILET_CX - 15 * IN
 vanity("MasterCounter", TC_X1, MC_X1, Y_WET_N, +1)
 vanity("HallCounter", X_HB_W, X_HB_W + 62 * IN, Y_HALL_S, +1)
+
+# --- lowered ceiling (soffit) over each bath counter, for the vanity lights ---
+# Drywall-clad soffit hung from the ceiling: bottom 84" above the floor
+# (12" drop from the 96" ceiling), 24" out from the wall (2" past the
+# counter top), running the length of the counter.
+SOFFIT_Z = FLOOR + 84 * IN
+SOFFIT_D = 24 * IN
+CEILC = (0.97, 0.97, 0.95)
+items.append(("Soffit_Master", box(TC_X1, MC_X1, Y_WET_N, Y_WET_N + SOFFIT_D, SOFFIT_Z, CEIL), CEILC))
+items.append(("Soffit_Hall", box(X_HB_W, X_HB_W + 62 * IN, Y_HALL_S, Y_HALL_S + SOFFIT_D, SOFFIT_Z, CEIL), CEILC))
 
 # --- master shower: 48" x 55" tiled shower across the south end of the bath --
 # Built around the existing shower drain stub (S-trap inlet, DrainAssembly
