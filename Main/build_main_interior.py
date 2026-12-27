@@ -12,6 +12,9 @@ bath counters and the master-bath towel closet.
                    hinged on the outside-wall jamb so it parks against that wall.
                    (28" so the swing clears the vanity end, which meets this wall.)
   Door_HallBath    30" door off the hall, swings into the bath.
+  Door_Front       36" exterior entry door in the west wall (RO X 7574.6-8539.8),
+                   opens OUT, hinged on the north jamb, shown open against the
+                   outside of the wall. (No stoop/steps modelled outside it.)
   Door_Bedroom2    32" door off the hall, ~a door width from bedroom 2's south
                    wall, swings into the bedroom, hinged on the south jamb.
   MasterCounter    vanity on the wet wall from the bedroom wall to the towel
@@ -90,6 +93,13 @@ wm = 28 * IN
 items.append(("Door_MasterBath", box(X_MB_E, X_MB_E + wm, y1 - DOOR_T, y1, FLOOR, FLOOR + DOOR_H), DOORC))
 x1 = RO_HBATH[1] - INSET
 items.append(("Door_HallBath", box(x1 - DOOR_T, x1, Y_HALL_S, Y_HALL_S + w, FLOOR, FLOOR + DOOR_H), DOORC))
+# front door: 36" x 80" x 1-3/4" exterior slab, opens out (to -Y), hinge at the
+# north jamb; RO must match DOOR_RO["Ext_South"] in build_mainframing.py
+RO_FRONT = (7574.6, 8539.8)
+Y_EXT_W = 0.0                     # outside face of the west exterior wall
+wf, tf = 36 * IN, 1.75 * IN
+xf = RO_FRONT[0] + INSET
+items.append(("Door_Front", box(xf, xf + tf, Y_EXT_W - wf, Y_EXT_W, FLOOR, FLOOR + DOOR_H), (0.20, 0.22, 0.26)))
 w2 = 32 * IN
 x1 = RO_B2[1] - INSET
 items.append(("Door_Bedroom2", box(x1 - DOOR_T, x1, Y_B2 - w2, Y_B2, FLOOR, FLOOR + DOOR_H), DOORC))

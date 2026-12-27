@@ -178,7 +178,7 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
       <li class="warn">The counter below WindowWall (Y ≈ 12250–12770) is more than 24 in. from a receptacle. A receptacle on the cabinet face or a narrower window fixes it.</li>
     </ul>
     <ul>
-      <li><b>Guessed:</b> the room names, the front door, and the door to the garage. The main-floor interior doors, the master closet bifold, both bath counters, the towel closet, the master shower and the lowered ceilings over the counters come from the model (<code>Main/build_mainframing.py</code> and <code>Main/build_main_interior.py</code>).</li>
+      <li><b>Guessed:</b> the room names and the door to the garage. The front door, the main-floor interior doors, the master closet bifold, both bath counters, the towel closet, the master shower and the lowered ceilings over the counters come from the model (<code>Main/build_mainframing.py</code> and <code>Main/build_main_interior.py</code>).</li>
       <li class="warn">Master bedroom, wall space with no receptacle (210.52(A)): the outside wall between the slider and the bath (about 3½ ft, with the corner) lost its receptacle at your request, and the 27 in. of wall between the closet bifold and the bath door has none. Code wants a receptacle on any wall space 2 ft or wider. Count on the inspector asking for one in each.</li>
       <li class="warn">Living room, south end (210.52(A)): with the south-wall receptacles and the southwest one removed, the whole south wall is more than 6 ft along the floor from any receptacle (nearest: the west wall, about 8 ft from the corner). Code wants one within 6 ft of every point on a wall 2 ft or wider, so plan on at least one on the south wall.</li>
       <li><b>Basement rooms A, B, C, the bath and the utility room</b> come from <code>Basement/build_basement_framing.py</code>. <b>Not modeled:</b> main-floor windows, basement stairs, and the furnace and water heater. The utility room outline and the basement light switch location are placeholders.</li>
@@ -248,7 +248,7 @@ const DOORS=[
  {h:[4051,3340],a:'y',w:762,d:1,s:-1,t:76},   // master
  {h:[4051,7721],a:'y',w:711,d:-1,s:1,t:76},   // master bath, 28in (near the outside wall, parks on it)
  {h:[7391,4254],a:'x',w:762,d:-1,s:1,t:76},   // hall bath
- {h:[7600,51],a:'x',w:915,d:1,s:-1,t:102},    // front door (assumed), opens out
+ {h:[7600,51],a:'x',w:915,d:1,s:-1,t:102},    // front door (in the model), opens out
  {h:[16993,7415],a:'y',w:815,d:-1,s:-1,t:102} // door to garage (assumed)
 ];
 // bifold closet doors [a0,a1, wall coord, wall runs along, t, fold side +-1]
@@ -453,7 +453,7 @@ function drawMain(){let s='';
  s+=SOFFITS.map(f=>R(f,'sof')).join('')+T(7300,7330,'SHOWER','fixt');
  s+=chim(true);
  for(const[n,X,Y,b,fs]of ROOMS){s+=T(X,Y,n,'room',fs?`style="font-size:${fs}px"`:'');if(b)s+=T(X+340,Y,fi(b[1]-b[0])+' × '+fi(b[3]-b[2]),'dim')}
- s+=T(8350,1050,'front door (assumed)','ann','style="text-anchor:start"');
+ s+=T(8350,1050,'front door','ann','style="text-anchor:start"');
  s+=T(17250,7000,'Door to garage (assumed)','ann','style="text-anchor:middle"');
  // feeder
  s+=`<rect x="2600" y="17500" width="5200" height="900" style="fill:none;stroke:var(--acc);stroke-width:24;stroke-dasharray:90 60"/>`+T(17950,5200,'Garage — main panel (off plan, assumed)','annA','style="text-anchor:middle"');

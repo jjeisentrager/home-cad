@@ -99,6 +99,9 @@ DOOR_RO = {
     "V_n176_c": [(_wy(6985.0), _wy(7747.0))],
     # hall bath, off the hall: 30" door, 32" RO
     "H_p11_b": [(_wx(6604.0), _wx(7416.8))],
+    # front door, west exterior wall (named Ext_South in this legacy table: it is
+    # the Y=50.8 wall), entry: 36" exterior door, 38" RO, hinged on the north jamb
+    "Ext_South": [(_wx(7574.6), _wx(8539.8))],
     # entry -> living room: wide cased opening (~2 doorways, 72" RO, no door),
     # starting at the west wall (3" left for the jack + king against it)
     "V_p30": [(_wy(177.8), _wy(2006.6))],
