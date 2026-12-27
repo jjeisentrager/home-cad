@@ -8,15 +8,17 @@ bath counters and the master-bath towel closet.
                    swings into the bedroom, hinged on the north (low-Y) jamb.
   Bifold_Closet    72" 4-panel bifold (shown closed), master closet opens to
                    the master bedroom across its full width.
-  Door_MasterBath  30" door near the outside (east) wall, swings into the bath,
+  Door_MasterBath  28" door near the outside (east) wall, swings into the bath,
                    hinged on the outside-wall jamb so it parks against that wall.
+                   (28" so the swing clears the vanity end, which meets this wall.)
   Door_HallBath    30" door off the hall, swings into the bath.
   Door_Bedroom2    32" door off the hall, ~a door width from bedroom 2's south
                    wall, swings into the bedroom, hinged on the south jamb.
-  TowelCloset      12" wide x 20" deep floor-to-ceiling linen cabinet, first
-                   thing on the right entering the master bath (on the wet wall).
-  MasterCounter    vanity between the towel closet and the toilet; it stops
-                   15" from the toilet centreline (IPC 405.3.1 side clearance).
+  MasterCounter    vanity on the wet wall from the bedroom wall to the towel
+                   closet; the light switches go on the bedroom wall above its end.
+  TowelCloset      12" wide x 24" deep (same as the soffit) floor-to-ceiling
+                   linen cabinet between the vanity and the toilet; it stops 15"
+                   from the toilet centreline (IPC 405.3.1 side clearance).
   HallCounter      62" vanity on the hall wall, across from the tub.
   Soffit_*         lowered ceiling over each bath counter for the vanity lights:
                    84" AFF bottom, 24" deep, full counter length.
@@ -63,7 +65,7 @@ X_HB_W = 5003.8                  # V_n140 east face (hall bath west wall)
 # rough openings (must match DOOR_RO in build_mainframing.py)
 RO_MASTER = (3314.6, 4127.4)     # along Y in V_n176_a
 RO_CLOSET = (4381.5, 6261.1)     # along Y in V_n176_b
-RO_MBATH = (6934.2, 7747.0)      # along Y in V_n176_c
+RO_MBATH = (6985.0, 7747.0)      # along Y in V_n176_c
 RO_HBATH = (6604.0, 7416.8)      # along X in H_p11_b
 RO_B2 = (5079.2, 5943.2)         # along X in H_n30_b
 
@@ -84,7 +86,8 @@ w = 30 * IN
 y0 = RO_MASTER[0] + INSET
 items.append(("Door_Master", box(X_MB_W - w, X_MB_W, y0, y0 + DOOR_T, FLOOR, FLOOR + DOOR_H), DOORC))
 y1 = RO_MBATH[1] - INSET
-items.append(("Door_MasterBath", box(X_MB_E, X_MB_E + w, y1 - DOOR_T, y1, FLOOR, FLOOR + DOOR_H), DOORC))
+wm = 28 * IN
+items.append(("Door_MasterBath", box(X_MB_E, X_MB_E + wm, y1 - DOOR_T, y1, FLOOR, FLOOR + DOOR_H), DOORC))
 x1 = RO_HBATH[1] - INSET
 items.append(("Door_HallBath", box(x1 - DOOR_T, x1, Y_HALL_S, Y_HALL_S + w, FLOOR, FLOOR + DOOR_H), DOORC))
 w2 = 32 * IN
@@ -101,8 +104,9 @@ for i in range(4):
 items.append(("Bifold_Closet", Part.makeCompound(panels), DOORC))
 
 # --- towel closet: floor-to-ceiling linen cabinet ---------------------------
-TC_X0, TC_X1 = X_MB_E, X_MB_E + 12 * IN        # 12" wide
-TC_Y0, TC_Y1 = Y_WET_N, Y_WET_N + 20 * IN      # 20" deep
+TC_X1 = TOILET_CX - 15 * IN                     # 15" off the toilet centreline
+TC_X0 = TC_X1 - 12 * IN                         # 12" wide
+TC_Y0, TC_Y1 = Y_WET_N, Y_WET_N + 24 * IN      # 24" deep (= soffit depth)
 DOOR_FACE = 0.75 * IN
 items.append(("TowelCloset", box(TC_X0, TC_X1, TC_Y0, TC_Y1 - DOOR_FACE, FLOOR, CEIL), WHITE))
 split = FLOOR + 36 * IN
@@ -119,8 +123,8 @@ def vanity(name, x0, x1, ywall, sgn):
     items.append((name + "_Base", box(x0, x1, min(ywall, yb), max(ywall, yb), FLOOR, FLOOR + BASE_H), WHITE))
     items.append((name + "_Top", box(x0, x1, min(ywall, yt), max(ywall, yt), FLOOR + BASE_H, FLOOR + BASE_H + TOP_T), TOPC))
 
-MC_X1 = TOILET_CX - 15 * IN
-vanity("MasterCounter", TC_X1, MC_X1, Y_WET_N, +1)
+MC_X0, MC_X1 = X_MB_E, TC_X0
+vanity("MasterCounter", MC_X0, MC_X1, Y_WET_N, +1)
 vanity("HallCounter", X_HB_W, X_HB_W + 62 * IN, Y_HALL_S, +1)
 
 # --- lowered ceiling (soffit) over each bath counter, for the vanity lights ---
@@ -130,7 +134,7 @@ vanity("HallCounter", X_HB_W, X_HB_W + 62 * IN, Y_HALL_S, +1)
 SOFFIT_Z = FLOOR + 84 * IN
 SOFFIT_D = 24 * IN
 CEILC = (0.97, 0.97, 0.95)
-items.append(("Soffit_Master", box(TC_X1, MC_X1, Y_WET_N, Y_WET_N + SOFFIT_D, SOFFIT_Z, CEIL), CEILC))
+items.append(("Soffit_Master", box(MC_X0, MC_X1, Y_WET_N, Y_WET_N + SOFFIT_D, SOFFIT_Z, CEIL), CEILC))
 items.append(("Soffit_Hall", box(X_HB_W, X_HB_W + 62 * IN, Y_HALL_S, Y_HALL_S + SOFFIT_D, SOFFIT_Z, CEIL), CEILC))
 
 # --- master shower: 48" x 55" tiled shower across the south end of the bath --
@@ -210,7 +214,7 @@ Part.export([o for o, _ in objs], os.path.join(OUT, "MainInterior.step"))
 for o, _ in objs:
     b = o.Shape.BoundBox
     P("%-22s X[%.1f,%.1f] Y[%.1f,%.1f] Z[%.1f,%.1f]" % (o.Name, b.XMin, b.XMax, b.YMin, b.YMax, b.ZMin, b.ZMax))
-P("Master counter length %.1f in (towel closet edge %.1f -> 15in off toilet CL %.1f)" % ((MC_X1 - TC_X1) / IN, TC_X1, TOILET_CX))
+P("Master counter length %.1f in (wall %.1f -> towel closet %.1f; closet ends 15in off toilet CL %.1f)" % ((MC_X1 - MC_X0) / IN, MC_X0, MC_X1, TOILET_CX))
 P("Towel closet %.0f x %.0f in, Z %.1f-%.1f" % ((TC_X1 - TC_X0) / IN, (TC_Y1 - TC_Y0) / IN, FLOOR, CEIL))
 
 # --- link into the Main assembly (idempotent) --------------------------------

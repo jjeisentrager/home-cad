@@ -94,8 +94,9 @@ DOOR_RO = {
     "V_n176_a": [(_wy(3314.6), _wy(4127.4))],
     # master closet, opens to the master bedroom: 72" bifold, 74" RO centred on the closet
     "V_n176_b": [(_wy(4381.5), _wy(6261.1))],
-    # master bath, from the bedroom, near the outside wall: 30" door, 32" RO
-    "V_n176_c": [(_wy(6934.2), _wy(7747.0))],
+    # master bath, from the bedroom, near the outside wall: 28" door, 30" RO
+    # (28" so its swing clears the end of the vanity, which now runs to this wall)
+    "V_n176_c": [(_wy(6985.0), _wy(7747.0))],
     # hall bath, off the hall: 30" door, 32" RO
     "H_p11_b": [(_wx(6604.0), _wx(7416.8))],
     # bedroom 2, off the hall, ~a door width from its south wall: 32" door, 34" RO

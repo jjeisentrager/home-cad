@@ -1,15 +1,15 @@
 Door_Master            X[3251.0,4013.0] Y[3340.0,3374.9] Z[12.7,2044.7]
-Door_MasterBath        X[4089.4,4851.4] Y[7686.7,7721.6] Z[12.7,2044.7]
+Door_MasterBath        X[4089.4,4800.6] Y[7686.7,7721.6] Z[12.7,2044.7]
 Door_HallBath          X[7356.5,7391.4] Y[4292.6,5054.6] Z[12.7,2044.7]
 Door_Bedroom2          X[5882.9,5917.8] Y[2337.2,3150.0] Z[12.7,2044.7]
 Bifold_Closet          X[4036.7,4065.3] Y[4394.2,6232.0] Z[12.7,2044.7]
-TowelCloset            X[4089.4,4394.2] Y[6426.2,6915.1] Z[12.7,2476.5]
-TowelCloset_Doors      X[4092.4,4391.2] Y[6915.1,6934.2] Z[114.3,2473.5]
-MasterCounter_Base     X[4394.2,5488.0] Y[6426.2,6959.6] Z[12.7,889.0]
-MasterCounter_Top      X[4394.2,5488.0] Y[6426.2,6985.0] Z[889.0,927.1]
+TowelCloset            X[5183.2,5488.0] Y[6426.2,7016.7] Z[12.7,2476.5]
+TowelCloset_Doors      X[5186.2,5485.0] Y[7016.7,7035.8] Z[114.3,2473.5]
+MasterCounter_Base     X[4089.4,5183.2] Y[6426.2,6959.6] Z[12.7,889.0]
+MasterCounter_Top      X[4089.4,5183.2] Y[6426.2,6985.0] Z[889.0,927.1]
 HallCounter_Base       X[5003.8,6578.6] Y[4292.6,4826.0] Z[12.7,889.0]
 HallCounter_Top        X[5003.8,6578.6] Y[4292.6,4851.4] Z[889.0,927.1]
-Soffit_Master          X[4394.2,5488.0] Y[6426.2,7035.8] Z[2146.3,2476.5]
+Soffit_Master          X[4089.4,5183.2] Y[6426.2,7035.8] Z[2146.3,2476.5]
 Soffit_Hall            X[5003.8,6578.6] Y[4292.6,4902.2] Z[2146.3,2476.5]
 Shower_Curb            X[6273.8,6375.4] Y[6426.2,7823.2] Z[12.7,127.0]
 Shower_Floor           X[6375.4,7492.9] Y[6426.2,7823.2] Z[12.7,38.1]
@@ -19,7 +19,7 @@ Shower_GlassFixed      X[6319.8,6329.4] Y[6441.9,7191.9] Z[127.0,1955.8]
 Shower_GlassDoor       X[6319.8,6329.4] Y[7197.9,7807.5] Z[127.0,1955.8]
 Shower_Valve           X[7468.2,7480.2] Y[7034.7,7214.7] Z[1141.9,1321.9]
 Shower_Head            X[7202.0,7480.2] Y[7049.8,7199.6] Z[2024.7,2056.7]
-Master counter length 43.1 in (towel closet edge 4394.2 -> 15in off toilet CL 5869.0)
-Towel closet 12 x 20 in, Z 12.7-2476.5
+Master counter length 43.1 in (wall 4089.4 -> towel closet 5183.2; closet ends 15in off toilet CL 5869.0)
+Towel closet 12 x 24 in, Z 12.7-2476.5
 Main Assembly group: ['Joints', 'SubFloor', 'MainFraming', 'GroundedJoint', 'Beams', 'Electrical', 'Interior']
 DONE
