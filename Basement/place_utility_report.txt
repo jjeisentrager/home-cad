@@ -1,0 +1,9 @@
+start
+furnace built
+parts built
+basement open
+Furnace      X[9880.2,10498.6] Y[4965.0,5862.6] Z[101.6,2202.4]
+WaterHeater  X[10588.6,11147.4] Y[4965.0,5743.8] Z[101.6,2039.7]
+recompute errors: 1
+GuiUp 1
+DONE

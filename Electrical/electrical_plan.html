@@ -181,7 +181,7 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
       <li><b>Guessed:</b> the room names and the door to the garage. The front door, the main-floor interior doors, the master closet bifold, both bath counters, the towel closet, the master shower and the lowered ceilings over the counters come from the model (<code>Main/build_mainframing.py</code> and <code>Main/build_main_interior.py</code>).</li>
       <li class="warn">Master bedroom, wall space with no receptacle (210.52(A)): the outside wall between the slider and the bath (about 3½ ft, with the corner) lost its receptacle at your request, and the 27 in. of wall between the closet bifold and the bath door has none. Code wants a receptacle on any wall space 2 ft or wider. Count on the inspector asking for one in each.</li>
       <li class="warn">Living room, south end (210.52(A)): with the south-wall receptacles and the southwest one removed, the whole south wall is more than 6 ft along the floor from any receptacle (nearest: the west wall, about 8 ft from the corner). Code wants one within 6 ft of every point on a wall 2 ft or wider, so plan on at least one on the south wall.</li>
-      <li><b>Basement rooms A, B, C, the bath and the utility room</b> come from <code>Basement/build_basement_framing.py</code>. <b>Not modeled:</b> main-floor windows, basement stairs, and the furnace and water heater. The utility room outline and the basement light switch location are placeholders.</li>
+      <li><b>Basement rooms A, B, C, the bath and the utility room</b> come from <code>Basement/build_basement_framing.py</code>. The furnace and water heater (generic gas units, against the chimney) come from <code>Basement/place_utility.py</code>. <b>Not modeled:</b> main-floor windows and basement stairs.</li>
       <li><b>Code checks used (2023 NEC / MI):</b> 210.52 receptacle spacing (6 ft walls, 24 in. counters, bath within 3 ft of the basin, outdoor, laundry, basement, halls of 10 ft or more). 210.8 GFCI covers all kitchen, basement, laundry, bath and outdoor receptacles. 210.12 AFCI covers living areas. 210.70 switched lighting. R314/R315 smoke and CO alarms, interconnected.</li>
       <li><b>Routing:</b> runs east–west go along the joist bays with no boring. Only the north–south trunk is bored through the lapped joists over the beam. Keep 2–3 cables per hole. The AddOn has no basement: those circuits pass through the east rim joist into the AddOn floor framing.</li>
     </ul>
@@ -200,7 +200,7 @@ const CK=[
  [1,'Dryer, 240 V (if electric)',30,2,'10/3','GFCI'],
  [2,'Kitchen counter A — fridge end',20,1,'12/2','DF'],
  [4,'Kitchen counter B — range and corner',20,1,'12/2','DF'],
- [5,'Laundry — washer and utility sink',20,1,'12/2','GFCI'],
+ [5,'Laundry — washer',20,1,'12/2','GFCI'],
  [6,'Kitchen counter C — sink wall and island',20,1,'12/2','DF'],
  [7,'Furnace (dedicated)',15,1,'14/2','—'],
  [8,'Refrigerator',20,1,'12/2','DF'],
@@ -266,7 +266,7 @@ const FIX=[
  [7445,7515,10529,11880,''],
 ];
 const ROOMS=[
- ['Bedroom 2',4900,1625,[102,6807,102,3150]],
+ ['Bedroom 2',2300,1625,[102,6807,102,3150]],
  ['Master bedroom',3000,4800,[102,4013,3226,7823]],
  ['Hall',8150,3550,null],
  ['Entry',8700,1900,null],
@@ -286,11 +286,11 @@ const MAIN=[
  // bedroom 2
  ['b2r1','r',1500,240,'y',19],['b2r2','r',3700,240,'y',19],['b2r3','r',5800,240,'y',19],['b2r4','r',240,2650,'x',19],
  ['b2r5','r',1300,3010,'y',19],['b2r6','r',3400,3010,'y',19],['b2r7','r',6670,1500,'x',19],
- ['b2s','s',4950,3010,'y',19,'S'],['b2l','cf',3450,1625,null,19,'CF'],['b2sd','sd',5650,2200,null,25,'SD','just inside the door, 3 ft+ from the fan blades'],
+ ['b2s','s',4950,3010,'y',19,'S'],['b2l','cf',3450,1625,null,19,'CF'],['b2sd','sd',5100,1625,null,25,'SD','between the door and the fan, 3 ft+ from the fan blades'],
  // master bedroom
  ['m1','r',1200,3365,'y',21],['m2','r',3000,3365,'y',21],['m3','r',240,4500,'x',21],['m4','r',240,6600,'x',21],
  ['m5','r',600,7685,'y',21],['m7','r',4800,5321,'x',21,'','back of the closet'],
- ['ms','s',3875,4150,'x',21,'S'],['ml','cf',2050,5520,null,21,'CF'],['msd','sd',3100,3750,null,25,'SD','just inside the door, 3 ft+ from the fan blades and the bath door'],
+ ['ms','s',3875,4150,'x',21,'S'],['ml','cf',2050,5520,null,21,'CF'],['msd','sd',2600,3950,null,25,'SD','between the door and the fan, 3 ft+ from the fan blades'],
  ['mxs','s',3250,7685,'y',27,'S'],['mxl','wl',3200,8030,'y',27,'','deck light, switch side of the slider'],['mxr','wp',3750,8030,'y',26,'','deck receptacle'],
  // hall
  ['h1','l',5800,3720,null,25],['hs','s',6550,4080,'y',25,'S','back to back with the hall bath S2'],
@@ -300,7 +300,7 @@ const MAIN=[
  ['fl','l',8050,2600,null,17,'','lights the whole entry'],['fsp','s',8700,240,'y',27,'S','porch lights, both sides of the door'],['fs','s',8900,240,'y',17,'S','entry light'],['fxl','wl',7350,-170,'y',27,'','porch light'],['fxl2','wl',8750,-170,'y',27,'','porch light'],
  ['fxr','wp',9150,-170,'y',26,'','front receptacle'],['fr1','r',7020,1500,'x',28],['fr2','r',9110,2500,'x',28],
  // hall bath
- ['ib1','g',5300,4370,'y',22,'','counter'],['ib2','g',5850,4370,'y',22,'','counter, within 3 ft of the basin'],['ib3','g',7360,5325,'x',22,'','between the door and the toilet, clear of the open door'],
+ ['ib1','g',5300,4370,'y',22,'','counter'],['ib2','g',5850,4370,'y',22,'','counter, within 3 ft of the basin'],
  ['ibv','rc',5300,4700,null,24,'','over the counter, in the lowered ceiling'],['ibv2','rc',6150,4700,null,24,'','over the counter, in the lowered ceiling'],['ibl','l',6000,5215,null,24],
  ['ibf','fan',5800,5900,null,24,'','exhaust fan'],['ibs','s',6550,4430,'y',24,'S2'],
  // master bath
@@ -309,9 +309,9 @@ const MAIN=[
  // great room
  ['g1','r',7705,5000,'x',16],['g2','r',7705,7300,'x',16],['g3','r',9560,4430,'y',16],
   ['gc1','rc',8700,5300,null,20],['gc2','rc',8700,7000,null,20],['gc3','rc',12600,5450,null,20],['gc4','rc',12600,7000,null,20],
- ['gs1','s',7705,4550,'x',20,'S3'],['gs2','s',14200,4430,'y',20,'S3'],['gsd','sd',10700,6450,null,25,'SD'],
+ ['gs1','s',7705,4550,'x',20,'S3'],['gs2','s',14200,4430,'y',20,'S3'],['gsd','sd',9800,7400,null,25,'SD','toward the family room, away from the fireplace; photoelectric'],
  // passage / mudroom
- ['pl','l',15600,2160,null,25,'','over the future stairs'],['ml2','l',15850,6050,null,25],['ps','s',16820,6400,'x',25,'S','mudroom light'],['ps2','s',16820,4650,'x',25,'S3','stair light; pair with a 3-way at the bottom of the stairs (R303.7)'],
+ ['pl','l',16280,2160,null,25,'','over the future stairs'],['ml2','l',15850,6050,null,25],['ps','s',16820,6400,'x',25,'S','mudroom light'],['ps2','s',16820,4650,'x',25,'S3','stair light; pair with a 3-way at the bottom of the stairs (R303.7)'],
  ['mr1','r',16150,7685,'y',28],['mr2','r',16820,5450,'x',28],
  // kitchen, main-house end
  ['k1','g',15130,6912,'x',2,'',M+' (Outlet_FridgeB)'],['k2','g',15130,7750,'x',2],['ks1','s',15130,6162,'x',14,'S3',M+' (Switch_FridgeR)'],
@@ -319,7 +319,7 @@ const MAIN=[
  ['lr1','r',10600,240,'y',15],['lr2','r',12500,240,'y',15],['lr3','r',14400,240,'y',15],
  ['lr6','r',9460,3300,'x',15],
  ['lr9','r',10200,4080,'y',15],['lr10','r',12800,4080,'y',15],
- ['lrf','l',13100,2150,null,17],['lrs','s',14150,4080,'y',17,'S'],
+ ['lrf','l',13100,2150,null,17],['lrs','s',14150,4080,'y',17,'S3'],['lrs2','s',9455,2160,'x',17,'S3','inside the living room, at the opening from the entry'],
  // AddOn family room
  ['W1','r',7575,13282,'x',18,'',M+' (W1)'],['W2','d',7575,11154,'x',29,'TV',M+' (W2), behind TV'],['W3','r',7575,8682,'x',18,'',M+' (W3)'],
  ['FLW','r',8949,13895,'y',18,'',M+' (FrontLeftWin)'],['af','fr',10900,11000,null,18,'','floor box by couch'],
@@ -349,15 +349,15 @@ const BASE=[
  // room B (under master): interior X 152-4978, Y 4724-7772
  ['rb1','g',1500,7635,'y',30],['rb2','g',4000,7635,'y',30],['rb3','g',290,6250,'x',30],['rb4','g',4840,6250,'x',30],
  ['rb5','g',1500,4862,'y',30],['rb6','g',4500,4862,'y',30],['rbs','s',4050,4862,'y',30,'S'],['rbl','l',2565,6248,null,30],
- ['rbsd','sd',3480,5750,null,25,'SD','if used for sleeping; just inside the door'],
+ ['rbsd','sd',3480,6248,null,25,'SD','if used for sleeping; just inside the door'],
  // hall between the rooms
  ['hl1','l',1300,3962,null,11],['hl2','l',4300,3962,null,11],['hl3','l',7200,3962,null,11],['hbs','s',5500,3430,'y',11,'S3'],['hbr','g',2200,4497,'y',9,'','hall receptacle (hall over 10 ft)'],
  ['bsd','sdco',2800,3962,null,25,'SD/CO','outside the rooms'],
  // open basement
  ['bb3','g',10000,290,'y',9],['bb12','g',8596,700,'x',9,'','north wall of the open basement (Room C wall)'],['bb4','g',14500,290,'y',9],
  ['bb9','g',10000,7635,'y',9,'','utility room'],['bb10','g',16750,2500,'x',9],['bb11','g',12700,4650,'y',9,'','service receptacle by panel'],
- ['wa','d',15637,7635,'y',5,'W','washer'],['ls','g',14977,7635,'y',5,'','utility sink'],['dr','r240',16348,7635,'y',1,'DRY','30 A dryer receptacle (if electric)'],
- ['fu','j',9000,7150,null,7,'FURN','furnace connection, location to be confirmed; fed through the service switch north of the chimney'],
+ ['wa','d',15637,7635,'y',5,'W','washer'],['dr','r240',16348,7635,'y',1,'DRY','30 A dryer receptacle (if electric)'],
+ ['fu','j',10172,6080,null,7,'J','furnace connection, fed through the service switch north of the chimney'],
  // bath (south of room B): interior X 5067-6668, Y 4725-7773
  ['bt1','g',5867,7635,'y',22,'','vanity, within 3 ft of basin'],['btv','wl',5450,7700,'y',31,'','vanity light'],['btl','l',5600,5500,null,31],
  ['btf','fan',5600,6450,null,31,'','exhaust fan'],['bts','s',5550,4862,'y',31,'S2'],
@@ -370,7 +370,7 @@ const BASE=[
 ];
 const LEGS=[['b2s','b2l'],['ms','ml'],['mxs','mxl'],['hs','h1'],['cls','cl'],['fs','fl'],['fsp','fxl'],['fsp','fxl2'],
  ['ibs','ibv'],['ibv','ibv2'],['ibs','ibl'],['ibs','ibf'],['mbs','mbv'],['mbs','mbl'],['mbs','mbf'],
- ['gs1','gc1'],['gc1','gc2'],['gc1','gc3'],['gc3','gc4'],['gc3','gs2'],['ps','ml2'],['ps2','pl'],['lrs','lrf'],
+ ['gs1','gc1'],['gc1','gc2'],['gc1','gc3'],['gc3','gc4'],['gc3','gs2'],['ps','ml2'],['ps2','pl'],['lrs','lrf'],['lrs2','lrf'],
  ['SWP','fc1'],['fc1','fc2'],['fc1','fc3'],['fc3','fc4'],['SWS','axl'],['SWS','kp2'],['kp1','kp2'],['SWS','kc3'],
  ['ks1','kc1'],['kc1','kc2'],['kc2','kc3'],['kc3','kc4'],['bs','bl5'],['bl5','bl4'],['bl5','bl11'],['bs2','bl4'],['ras','ral'],['rbs','rbl'],['hbs','hl2'],['hl2','hl1'],['hl2','hl3'],['rcs','rcl'],['bts','btv'],['bts','btl'],['bts','btf'],['uts','bl9'],['fus','fu'],['bl9','bl10']];
 
@@ -508,6 +508,8 @@ function drawBase(){let s='';const t=152.4;
  s+=`<rect class="beam" x="4378" y="${t}" width="134" height="${17043-2*t}"/>`+T(2700,4330,'center beam — joists lap Y 3975–4915','ann','style="text-anchor:end" transform="rotate(-90 4330 2700)"');
  s+=T(14300,7000,'Laundry','room','style="font-size:220px"');
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
+ // furnace and water heater against the chimney (from Basement/place_utility.py)
+ s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'FURNACE','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
  s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6457.9,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6965.9,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
  s+=T(1500,1676,'Room A','room','style="font-size:260px"')+T(1840,1676,fi(5588)+' × '+fi(3048),'dim')+T(1500,6248,'Room B','room','style="font-size:260px"')+T(1840,6248,fi(4826)+' × '+fi(3048),'dim')+T(6450,1676,'Room C','room','style="font-size:260px"')+T(6790,1676,fi(2540)+' × '+fi(3048),'dim')+T(5350,3962,'Hall','room','style="font-size:220px"')+T(6300,6150,'Bath','room','style="font-size:210px"')+T(6520,6150,fi(1600)+' × '+fi(3048),'dim','style="font-size:140px"')+T(8300,6000,'Utility','room','style="font-size:260px"')+T(8640,6000,fi(4953)+' × '+fi(3048),'dim');

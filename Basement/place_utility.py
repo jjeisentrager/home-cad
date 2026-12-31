@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+"""Build the generic furnace and water heater library parts, then place them in
+the basement utility room against the east face of the chimney (world Y=5080),
+both facing east (+Y): the furnace at the north end of the chimney face and the
+water heater south of it (+X). Their flue/vent connectors run straight back into
+the chimney.
+
+Basement is grounded at the House origin, so basement-local == world coords.
+Run OFFSCREEN so GuiDocument.xml survives:
+  flatpak run --env=QT_QPA_PLATFORM=offscreen org.freecad.FreeCAD /abs/Basement/place_utility.py
+"""
+import os, runpy
+import FreeCAD as App, Part
+R = "/home/joee/github/alieniron/home-cad"
+V = App.Vector
+rep = open(os.path.join(R, "Basement/place_utility_report.txt"), "w", buffering=1)
+def P(*a): rep.write(" ".join(str(x) for x in a) + "\n"); rep.flush()
+
+FLOOR = 101.6
+CHIM_X0, CHIM_X1, CHIM_FACE = 9855.2, 11658.6, 5080.0
+GAP_BACK = 25.0          # air gap between the units and the chimney
+FURN_X0 = CHIM_X0 + 50.0
+WH_X0 = FURN_X0 + 21 * 25.4 + 150.0
+
+P("start"); runpy.run_path(os.path.join(R, "Library/Furnace-Upflow/build_furnace.py")); P("furnace built")
+runpy.run_path(os.path.join(R, "Library/WaterHeater-Gas50/build_water_heater.py"))
+fdoc = App.openDocument(os.path.join(R, "Library/Furnace-Upflow/Furnace-Upflow.FCStd"))
+wdoc = App.openDocument(os.path.join(R, "Library/WaterHeater-Gas50/WaterHeater-Gas50.FCStd"))
+
+P("parts built"); bas = App.openDocument(os.path.join(R, "Basement/Basement.FCStd")); P("basement open")
+asm = bas.getObject("Assembly")
+JOBS = [
+    ("Furnace", fdoc.getObject("Part"), V(FURN_X0, CHIM_FACE + GAP_BACK, FLOOR)),
+    ("WaterHeater", wdoc.getObject("Part"), V(WH_X0, CHIM_FACE + GAP_BACK, FLOOR)),
+]
+for name, part, base in JOBS:
+    if bas.getObject(name) is not None:
+        bas.removeObject(name)
+    lnk = bas.addObject("App::Link", name)
+    lnk.LinkedObject = part
+    lnk.Label = name
+    lnk.Placement = App.Placement(base, App.Rotation())
+    if asm is not None:
+        asm.addObject(lnk)
+    lnk.Visibility = True
+    if App.GuiUp and lnk.ViewObject is not None:
+        lnk.ViewObject.Visibility = True
+bas.recompute()
+bas.save()
+
+for name, part, base in JOBS:
+    o = bas.getObject(name)
+    s = Part.makeCompound([c.Shape for c in o.LinkedObject.Group]).copy()
+    s.transformShape(o.Placement.Matrix)
+    bb = s.BoundBox
+    P("%-12s X[%.1f,%.1f] Y[%.1f,%.1f] Z[%.1f,%.1f]" % (name, bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax))
+P("recompute errors:", bas.recompute())
+P("GuiUp", App.GuiUp)
+P("DONE"); rep.close()
