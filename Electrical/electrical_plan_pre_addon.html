@@ -351,7 +351,7 @@ const BASE=[
  ['rb5','g',1500,4862,'y',30],['rb6','g',4500,4862,'y',30],['rbs','s',4050,4862,'y',30,'S'],['rbl','l',2565,6248,null,30],
  ['rbsd','sd',3480,6248,null,25,'SD','if used for sleeping; just inside the door'],
  // hall between the rooms
- ['hl1','l',1300,3962,null,11],['hl2','l',4300,3962,null,11],['hl3','l',7200,3962,null,11],['hbs','s',5500,3430,'y',11,'S3'],['hbr','g',2200,4497,'y',9,'','hall receptacle (hall over 10 ft)'],
+ ['hl1','l',1300,3962,null,11],['hl2','l',4300,3962,null,11],['hl3','l',7200,3962,null,11],['hbs','s',8200,3430,'y',11,'S3','hall lights, at the open-basement end'],['hbs2','s',650,4497,'y',11,'S3','hall lights, north end'],['hxs','s',900,4497,'y',11,'S','exterior light at the north wall'],['hxl','wl',-170,4700,'x',11,'','exterior light, north wall by the big hole'],['hbr','g',2200,4497,'y',9,'','hall receptacle (hall over 10 ft)'],
  ['bsd','sdco',2800,3962,null,25,'SD/CO','outside the rooms'],
  // open basement
  ['bb3','g',10000,290,'y',9],['bb12','g',8596,700,'x',9,'','north wall of the open basement (Room C wall)'],['bb4','g',14500,290,'y',9],
@@ -364,15 +364,15 @@ const BASE=[
  // utility room: interior X 6756-11709, Y 4725-7773
  ['ut1','g',8300,7635,'y',9,'','utility room'],['ut2','g',11570,6300,'x',9,'','utility room'],['ut3','g',6900,6300,'x',9,'','utility room'],
  ['uts','s',7950,4862,'y',11,'S'],['ut4','g',8900,4862,'y',9,'','between the door and the chimney'],['fus','s',9600,4862,'y',7,'S','furnace service switch, just north of the chimney'],
- ['bl4','l',10700,2200,null,11],['bl5','l',13500,2200,null,11],
- ['bl9','l',7700,6000,null,11],['bl10','l',10300,6500,null,11],['bl11','l',12900,6900,null,11],
- ['bs','s',15500,290,'y',11,'S3','open basement lights, at the foot of the future stairs'],['bs2','s',9250,4497,'y',11,'S3','open basement lights, coming in from the hall'],
+ ['obsd','sd',14300,1100,null,25,'SD','open basement, a few feet from the foot of the future stairs; photoelectric'],['bl4','l',10700,2200,null,11],['bl5','l',13500,2200,null,11],
+ ['bl9','l',7700,6000,null,11],['bl10','l',10300,6500,null,11],['bl11','l',12900,6900,null,11],['bl13','l',15750,6300,null,11,'','laundry, in front of the washer and dryer'],
+ ['bs','s',15500,290,'y',11,'S3','open basement lights, at the foot of the future stairs'],['bs2','s',8596,2950,'x',11,'S3','open basement lights, on the north wall by the hall opening'],
 ];
 const LEGS=[['b2s','b2l'],['ms','ml'],['mxs','mxl'],['hs','h1'],['cls','cl'],['fs','fl'],['fsp','fxl'],['fsp','fxl2'],
  ['ibs','ibv'],['ibv','ibv2'],['ibs','ibl'],['ibs','ibf'],['mbs','mbv'],['mbs','mbl'],['mbs','mbf'],
  ['gs1','gc1'],['gc1','gc2'],['gc1','gc3'],['gc3','gc4'],['gc3','gs2'],['ps','ml2'],['ps2','pl'],['lrs','lrf'],['lrs2','lrf'],
  ['SWP','fc1'],['fc1','fc2'],['fc1','fc3'],['fc3','fc4'],['SWS','axl'],['SWS','kp2'],['kp1','kp2'],['SWS','kc3'],
- ['ks1','kc1'],['kc1','kc2'],['kc2','kc3'],['kc3','kc4'],['bs','bl5'],['bl5','bl4'],['bl5','bl11'],['bs2','bl4'],['ras','ral'],['rbs','rbl'],['hbs','hl2'],['hl2','hl1'],['hl2','hl3'],['rcs','rcl'],['bts','btv'],['bts','btl'],['bts','btf'],['uts','bl9'],['fus','fu'],['bl9','bl10']];
+ ['ks1','kc1'],['kc1','kc2'],['kc2','kc3'],['kc3','kc4'],['bs','bl5'],['bl5','bl4'],['bl5','bl11'],['bl11','bl13'],['bs2','bl4'],['ras','ral'],['rbs','rbl'],['hbs','hl3'],['hbs2','hl1'],['hxs','hxl'],['hl2','hl1'],['hl2','hl3'],['rcs','rcl'],['bts','btv'],['bts','btl'],['bts','btf'],['uts','bl9'],['fus','fu'],['bl9','bl10']];
 
 /* ---------- pre-addition variant ----------
    electrical_plan_pre_addon.html is generated from this file by make_pre_addon.py,
@@ -384,14 +384,8 @@ const PRE_ADDON=true;
 const FUTURE=[2,4,6,8,10,12,14,18,29];          // circuits that only serve the AddOn
 if(PRE_ADDON){
  const inAddOn=(X,Y)=>Y>7925&&X>7300&&X<15400;
- // main-house devices that sat on kitchen circuits become general use for now
- const keep=[];
- for(const d of MAIN){if(inAddOn(d[2],d[3]))continue;
-  if(FUTURE.includes(d[5])){const e=[...d];
-   if(['g','r'].includes(e[1])){e[1]='r';e[5]=16;e[6]='';e[7]='kitchen end: general receptacle until the kitchen goes in'}
-   else if(e[1]==='s'){e[5]=20;e[6]='S';e[7]='kitchen end light, for now'}
-   else{e[5]=20;e[7]='kitchen end light, for now'}
-   keep.push(e)}else keep.push(d)}
+ // devices on AddOn/kitchen circuits (incl. the kitchen end at the mudroom wall) go in with the addition
+ const keep=MAIN.filter(d=>!inAddOn(d[2],d[3])&&!FUTURE.includes(d[5]));
  MAIN.splice(0,MAIN.length,...keep);
  const ids=new Set([...MAIN,...BASE].map(d=>d[0]));
  LEGS.splice(0,LEGS.length,...LEGS.filter(([a,b])=>ids.has(a)&&ids.has(b)));
@@ -504,7 +498,7 @@ function drawMain(){let s='';
 const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5721.3,4635.7,4724.6],[6483.3,6940.5,4635.7,4724.6],[7804.1,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6667.5,6756.4,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
 function drawBase(){let s='';const t=152.4;
  s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
- s+=R([0,t+10,3500,4500],'gap')+T(-150,4000,'big hole (north wall)','ann','style="text-anchor:middle"');
+ s+=R([0,t+10,3500,4500],'gap')+T(-150,3400,'big hole (north wall)','ann','style="text-anchor:end"');
  s+=`<rect class="beam" x="4378" y="${t}" width="134" height="${17043-2*t}"/>`+T(2700,4330,'center beam — joists lap Y 3975–4915','ann','style="text-anchor:end" transform="rotate(-90 4330 2700)"');
  s+=T(14300,7000,'Laundry','room','style="font-size:220px"');
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
@@ -516,7 +510,7 @@ function drawBase(){let s='';const t=152.4;
  // trunk and laterals
  const P=a=>'M'+a.map(([X,Y])=>Y+','+X).join('L');
  s+=`<path class="trunk" d="${P([[12000,TR],[11750,TR],[11750,4100],[9700,4100],[9700,TR],[600,TR]])}${P([[12410,TR],[16500,TR]])}${P([[8800,TR],[8800,7800]])}${P([[13300,TR],[13300,7800]])}"/>`;
- s+=T(8800,4300,'cable trunk: bored holes through lapped joists','annA','style="font-size:150px;text-anchor:end"')+(PRE_ADDON?'':T(8800,7700,'to AddOn ↗','annA','style="text-anchor:end;font-size:150px"')+T(13300,7700,'to kitchen ↗','annA','style="text-anchor:end;font-size:150px"'));
+ s+=T(9080,4300,'cable trunk: bored holes through lapped joists','annA','style="font-size:150px;text-anchor:end"')+(PRE_ADDON?'':T(8800,7700,'to AddOn ↗','annA','style="text-anchor:end;font-size:150px"')+T(13300,7700,'to kitchen ↗','annA','style="text-anchor:end;font-size:150px"'));
  // subpanel
  s+=`<rect class="clear" x="4620" y="11824" width="914" height="762"/>`+T(12205,5080,'30 × 36 in clear','annA','style="text-anchor:middle;font-size:130px"');
  s+=`<rect class="sp" x="4520" y="12000" width="100" height="410"/><line x1="4420" y1="11824" x2="4420" y2="12950" style="stroke:var(--ink);stroke-width:60"/>`;
@@ -585,7 +579,7 @@ if(PRE_ADDON){document.title='Electrical plan — before the addition';
  document.querySelector('.lede').textContent='The same plan as the full version, for wiring the house before the AddOn is built. The east wall stays closed. The circuits that will serve the AddOn and its kitchen get their breaker spaces now, and their home runs are pulled to labeled J-boxes at the east rim joist in the basement, ready to extend into the addition.';
  document.querySelector('.plansheet header h2').textContent='E1 — Main floor (before the addition)';
  document.querySelector('.plansheet header span').textContent='North up (world −X). The east wall is closed until the AddOn is built. Finished floor Z 2604.';
- document.querySelector('.notes ul').insertAdjacentHTML('afterbegin','<li class="warn"><b>Before the addition.</b> Circuits '+FUTURE.join(', ')+' are roughed in only: each home run ends in a labeled J-box at the east rim joist (sheet E2), with its breaker space reserved and the breaker added with the addition. Leave the J-boxes accessible (314.29). The kitchen-end receptacles and light in the main house are on general circuits 16 and 20 for now. Circuits 20, 26 and 27 extend into the AddOn later from their nearest devices.</li>')}
+ document.querySelector('.notes ul').insertAdjacentHTML('afterbegin','<li class="warn"><b>Before the addition.</b> Circuits '+FUTURE.join(', ')+' are roughed in only: each home run ends in a labeled J-box at the east rim joist (sheet E2), with its breaker space reserved and the breaker added with the addition. Leave the J-boxes accessible (314.29). The kitchen-end switch, receptacles and light by the mudroom wall go in with the addition. Circuits 20, 26 and 27 extend into the AddOn later from their nearest devices.</li>')}
 drawMain();drawBase();drawRiser();drawSched();drawFigs();
 document.getElementById('pick').addEventListener('change',e=>select(e.target.value));
 document.addEventListener('click',e=>{const d=e.target.closest('.dev[data-c]');if(d&&d.closest('#main,#base')){const c=d.dataset.c;select(document.getElementById('pick').value===c?'':c);return}
