@@ -84,7 +84,21 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
 .riser .f{stroke:var(--acc);stroke-width:4}.riser .ft{fill:var(--acc2);font-weight:700}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @page{size:letter portrait;margin:0.4in}
+/* E4 joist details */
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:8px 24px;padding:12px 16px 4px}
+.jfig{margin:0}.jfig svg{display:block;width:100%;height:auto}
+.jfig figcaption{font-size:14px;color:var(--mute);margin:4px 0 12px}.jfig figcaption b{color:var(--ink)}
+.jx text{font-size:13px;fill:var(--ink)}.jx text.m{fill:var(--mute)}.jx text.tag{fill:var(--acc2);font-weight:700}
+.jx .wood{fill:var(--fix);stroke:var(--ink);stroke-width:1.3}.jx .sub{fill:var(--line);stroke:var(--ink);stroke-width:1}
+.jx .jbeam{fill:var(--mute);opacity:.55}.jx .beamp{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
+.jx .hole{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}.jx .cab{fill:var(--acc)}.jx .cabl{fill:none;stroke:var(--acc);stroke-width:2.5}
+.jx .staple{fill:none;stroke:var(--ink);stroke-width:2}.jx .dl{stroke:var(--mute);stroke-width:1}.jx .dw{stroke:var(--ink);stroke-width:4}
+.jx .grid{stroke:var(--line);stroke-width:1}.jx .axis{stroke:var(--mute);stroke-width:1}.jx .jbar{fill:var(--acc)}.jx .hit{fill:transparent}
+.jx .jb:hover .jbar{opacity:.75}.jx .spm{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.jnotes{margin:0 0 4px;padding:4px 16px 16px 36px;font-size:15px}.jnotes li{margin:4px 0}
+.jtab{font-size:14px;margin:0 0 12px}.jtab summary{cursor:pointer;min-height:32px}.jtab table{width:100%;max-width:420px}
 @media print{
+ #joists{break-before:page}.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.jfig{break-inside:avoid}.jtab{display:none}
  :root,:root[data-theme]{color-scheme:light}
  body{background:#fff;font-size:11pt;line-height:1.4}
  main{max-width:none;padding:0}
@@ -153,6 +167,46 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
   </div>
 </div>
 
+<section class="sheet" id="joists">
+  <header><h2>E4 — Running cable through the basement joists</h2><span>Joists from the model: 1½ × 9 in. at 16 in. on center. The west and east joists lap side by side for 37 in. over the center beam.</span></header>
+  <div class="jgrid">
+    <figure class="jfig">
+      <svg class="jx" viewBox="0 0 640 340" role="img" aria-label="Side view of a lapped joist pair showing the 2 inch no-bore bands at top and bottom, the 5 inch hole band, two staggered rows of 1 inch holes, and the holes kept 2 inches clear of the beam">
+        <defs><pattern id="jh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--mute);stroke-width:1.2"/></pattern></defs>
+        <rect class="sub" x="40" y="44" width="532" height="16"/><text class="m" x="46" y="38">subfloor</text>
+        <rect class="wood" x="40" y="60" width="532" height="198"/>
+        <rect x="40" y="60" width="532" height="44" style="fill:url(#jh)"/><rect x="40" y="214" width="532" height="44" style="fill:url(#jh)"/>
+        <text x="200" y="87" class="tag">no holes — top 2 in.</text><text x="200" y="241" class="tag">no holes — bottom 2 in.</text>
+        <rect class="jbeam" x="436" y="258" width="116" height="52"/><text class="m" x="494" y="328" text-anchor="middle">center beam</text>
+        <g id="jholes"></g>
+        <line class="dl" x1="359" y1="137" x2="436" y2="137"/><line class="dl" x1="436" y1="120" x2="436" y2="214" style="stroke-dasharray:3 3"/><text x="398" y="130" text-anchor="middle" class="m">2 in. min.</text>
+        <line class="dl" x1="596" y1="60" x2="596" y2="258"/><line class="dl" x1="588" y1="60" x2="604" y2="60"/><line class="dl" x1="588" y1="258" x2="604" y2="258"/><text class="m" transform="translate(589,159) rotate(-90)" text-anchor="middle">9 in.</text>
+        <line class="dl" x1="24" y1="104" x2="24" y2="214"/><line class="dl" x1="18" y1="104" x2="30" y2="104"/><line class="dl" x1="18" y1="214" x2="30" y2="214"/><text class="m" transform="translate(17,159) rotate(-90)" text-anchor="middle">hole band 5 in.</text>
+      </svg>
+      <figcaption><b>1 · Side of a lapped joist pair, beside the beam.</b> Bore 1 in. holes in the middle 5 in. only, two staggered rows, 3 in. apart. Up to 3 cables per hole. Bore both plies of the lap in line. A hole may be up to 3 in. (⅓ of the depth, R502.8.1), but small holes leave the most wood. Keep holes 2 in. clear of the beam bearing.</figcaption>
+    </figure>
+    <figure class="jfig">
+      <svg class="jx" viewBox="0 0 640 412" role="img" aria-label="Plan at the center beam: west joists and east joists overlap side by side, the trunk of cables crosses them through bored holes west of the beam, and a lateral turns east along a joist bay without boring" id="jplan"></svg>
+      <figcaption><b>2 · Plan at the center beam, north up.</b> The trunk runs north–south through the lap, on the west side of the beam. Where a circuit leaves the trunk, its cable turns east or west and runs along a joist bay, so it needs no boring.</figcaption>
+    </figure>
+    <figure class="jfig">
+      <svg class="jx" viewBox="0 0 640 300" role="img" aria-label="Section across the joists: the trunk passes through holes at mid-depth; a lateral runs along a bay stapled to the joist side at least 1¼ inches above the bottom; under the open basement small cables may run on a running board and large cables may be stapled to the bottom edges" id="jsect"></svg>
+      <figcaption><b>3 · Section across the joists, looking east.</b> Cables along a joist: staple to the side, 1¼ in. or more above the bottom edge (300.4(D)), within 12 in. of each box and every 4½ ft (334.30). Cables across joists in the open basement may instead go on a running board. Cables 6/2, 8/3 and larger may be stapled to the bottom edges (334.15(C)).</figcaption>
+    </figure>
+    <figure class="jfig">
+      <svg class="jx" viewBox="0 0 640 300" role="img" aria-label="Bar chart of the number of cables crossing each joist pair along the trunk, from the north wall to the south wall" id="jchart"></svg>
+      <figcaption><b>4 · Cables through each joist along the trunk.</b> An estimate from this plan: each circuit is counted from the subpanel to its farthest device along the trunk. Holes needed = cables ÷ 3, rounded up. Hover a bar for the numbers.</figcaption>
+      <details class="jtab"><summary>Show as a table</summary><table id="jtable"><thead><tr><th>Joist pair, from the north wall</th><th>Cables</th><th>1 in. holes</th></tr></thead><tbody></tbody></table></details>
+    </figure>
+  </div>
+  <ul class="jnotes">
+    <li><b>Do not seal the trunk holes.</b> More than 2 NM cables through one hole that is caulked, foamed or insulated must be derated (334.80). The open joist holes here need none.</li>
+    <li><b>Sealed holes:</b> through the rim joist to the outside or to the AddOn, run 2 cables per hole and seal around them.</li>
+    <li><b>Never notch</b> the joists for cable. Bore only, with the holes inside the 5 in. band.</li>
+    <li><b>Laterals in finished rooms</b> (Rooms A, B, C, the bath and the hall) run inside the bays above the drywall. Under the open basement they can run the same way, or across the joists on a running board.</li>
+  </ul>
+</section>
+
 <section class="sheet sched">
   <header><h2>Subpanel schedule — basement, 150 A, 40 spaces</h2><span class="hint">Click a row to highlight it on the plans</span></header>
   <div class="scroll" style="padding:0 8px 8px">
@@ -183,7 +237,7 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
       <li class="warn">Living room, south end (210.52(A)): with the south-wall receptacles and the southwest one removed, the whole south wall is more than 6 ft along the floor from any receptacle (nearest: the west wall, about 8 ft from the corner). Code wants one within 6 ft of every point on a wall 2 ft or wider, so plan on at least one on the south wall.</li>
       <li><b>Basement rooms A, B, C, the bath and the utility room</b> come from <code>Basement/build_basement_framing.py</code>. The furnace and water heater (generic gas units, against the chimney) come from <code>Basement/place_utility.py</code>. <b>Not modeled:</b> main-floor windows and basement stairs.</li>
       <li><b>Code checks used (2023 NEC / MI):</b> 210.52 receptacle spacing (6 ft walls, 24 in. counters, bath within 3 ft of the basin, outdoor, laundry, basement, halls of 10 ft or more). 210.8 GFCI covers all kitchen, basement, laundry, bath and outdoor receptacles. 210.12 AFCI covers living areas. 210.70 switched lighting. R314/R315 smoke and CO alarms, interconnected.</li>
-      <li><b>Routing:</b> runs east–west go along the joist bays with no boring. Only the north–south trunk is bored through the lapped joists over the beam. Keep 2–3 cables per hole. The AddOn has no basement: those circuits pass through the east rim joist into the AddOn floor framing.</li>
+      <li><b>Routing:</b> runs east–west go along the joist bays with no boring. Only the north–south trunk is bored, through the lapped joists just west of the beam. Keep up to 3 cables per hole. Sheet E4 shows the hole layout and the count per joist. The AddOn has no basement: those circuits pass through the east rim joist into the AddOn floor framing.</li>
     </ul>
   </div>
 </section>
@@ -580,7 +634,89 @@ if(PRE_ADDON){document.title='Electrical plan — before the addition';
  document.querySelector('.plansheet header h2').textContent='E1 — Main floor (before the addition)';
  document.querySelector('.plansheet header span').textContent='North up (world −X). The east wall is closed until the AddOn is built. Finished floor Z 2604.';
  document.querySelector('.notes ul').insertAdjacentHTML('afterbegin','<li class="warn"><b>Before the addition.</b> Circuits '+FUTURE.join(', ')+' are roughed in only: each home run ends in a labeled J-box at the east rim joist (sheet E2), with its breaker space reserved and the breaker added with the addition. Leave the J-boxes accessible (314.29). The kitchen-end switch, receptacles and light by the mudroom wall go in with the addition. Circuits 20, 26 and 27 extend into the AddOn later from their nearest devices.</li>')}
-drawMain();drawBase();drawRiser();drawSched();drawFigs();
+
+/* ---------- E4 joist details ---------- */
+function drawJoists(){
+ // 1: holes, two staggered rows in the 5 in. band, cables shown as dots
+ let h='';const s=22,x0=40;
+ const hole=(xi,yi)=>{const cx=x0+xi*s,cy=60+yi*s;let g=`<circle class="hole" cx="${cx}" cy="${cy}" r="${s/2}"/>`;
+  for(const[dx,dy]of[[-4,-3],[4,-3],[0,4]])g+=`<circle class="cab" cx="${cx+dx}" cy="${cy+dy}" r="3"/>`;return g};
+ [2,5,8,11,14].forEach(i=>h+=hole(i,3.5));[3.5,6.5,9.5,12.5].forEach(i=>h+=hole(i,5.5));
+ h+=`<line class="dl" x1="${x0+3.5*s}" y1="${60+6.5*s}" x2="${x0+6.5*s}" y2="${60+6.5*s}"/><text class="m" x="${x0+8*s}" y="${60+6.5*s+4}">3 in. apart</text>`;
+ h+=`<text x="${x0+1.4*s}" y="${60+2.6*s}" class="m">1 in. holes, up to 3 cables each</text>`;
+ document.getElementById('jholes').innerHTML=h;
+
+ // 2: plan at the beam. screen x = world Y (east right), screen y = world X (north up)
+ const k=0.36,Y0=3700,sx=Y=>60+(Y-Y0)*k,P=[];let p='';
+ const pairs=[40,186,332];
+ p+=`<rect class="beamp" x="${sx(4378)}" y="20" width="${134*k}" height="370"/><text class="m" x="${sx(4445)}" y="406" text-anchor="middle">beam below</text>`;
+ for(const y of pairs){p+=`<rect class="wood" x="${sx(Y0)-40}" y="${y}" width="${sx(4915)-sx(Y0)+40}" height="${38.1*k*1.8}"/>`;
+  p+=`<rect class="wood" x="${sx(3975)}" y="${y+38.1*k*1.8}" width="${sx(5160)-sx(3975)}" height="${38.1*k*1.8}"/>`}
+ const jt=38.1*k*1.8*2;
+ p+=`<text x="${sx(3760)}" y="${pairs[0]-8}" class="m">west joist</text><text x="${sx(4950)}" y="${pairs[0]+jt+16}" class="m">east joist</text>`;
+ p+=`<line class="dl" x1="${sx(3975)}" y1="${pairs[1]-22}" x2="${sx(4915)}" y2="${pairs[1]-22}"/><line class="dl" x1="${sx(3975)}" y1="${pairs[1]-28}" x2="${sx(3975)}" y2="${pairs[1]-16}"/><line class="dl" x1="${sx(4915)}" y1="${pairs[1]-28}" x2="${sx(4915)}" y2="${pairs[1]-16}"/><text class="m" x="${sx(4720)}" y="${pairs[1]-28}" text-anchor="middle">lap 37 in.</text>`;
+ const tY=[4120,4175,4230];
+ for(const Y of tY){p+=`<line class="cabl" x1="${sx(Y)}" y1="14" x2="${sx(Y)}" y2="${Y===4230?pairs[1]+jt+40:392}"/>`;
+  for(const y of pairs)p+=`<circle class="hole" cx="${sx(Y)}" cy="${y+jt/2}" r="5"/>`}
+ // lateral: leaves the trunk between pairs 1 and 2 and runs east along the bay
+ const ly=pairs[1]+jt+40,lyy=pairs[1]+jt+10;
+ p+=`<path class="cabl" d="M${sx(4230)},${ly}Q${sx(4230)},${lyy} ${sx(4330)},${lyy}L${sx(5150)},${lyy}"/>`;
+ for(const Y of[4700,5000])p+=`<path class="staple" d="M${sx(Y)-6},${lyy+6}L${sx(Y)-6},${lyy-6}L${sx(Y)+6},${lyy-6}L${sx(Y)+6},${lyy+6}" transform="rotate(180 ${sx(Y)} ${lyy})"/>`;
+ p+=`<text class="tag" x="${sx(4175)}" y="12" text-anchor="middle">trunk</text>`;
+ p+=`<text x="${sx(3710)}" y="${pairs[1]+jt+64}" class="m">holes through both plies,</text><text x="${sx(3710)}" y="${pairs[1]+jt+80}" class="m">west of the beam</text>`;
+ p+=`<text x="${sx(4600)}" y="${lyy+20}" class="m">lateral along the bay: no boring</text>`;
+ p+=`<text x="${sx(5150)}" y="${pairs[2]-8}" class="m" text-anchor="end">to a box ↗</text>`;
+ p+=`<g transform="translate(600,60)"><path d="M0,-22L8,4L0,-2L-8,4Z" style="fill:var(--ink)"/><text y="20" text-anchor="middle" style="font-weight:700">N</text></g>`;
+ document.getElementById('jplan').innerHTML=p;
+
+ // 3: section across the joists, looking east (screen x = world X, north left)
+ const q=8.5,J0=60,top=70,d=9*q;let t='';
+ t+=`<rect class="sub" x="20" y="${top-6}" width="600" height="6"/><text class="m" x="24" y="${top-12}">subfloor</text>`;
+ const jx=[0,1,2,3,4].map(i=>J0+i*16*q);
+ for(const x of jx)t+=`<rect class="wood" x="${x}" y="${top}" width="${3*q}" height="${d}"/>`;
+ t+=`<line class="dw" x1="20" y1="${top+d+3}" x2="${jx[2]+1.5*q}" y2="${top+d+3}"/><text class="m" x="24" y="${top+d+20}">finished room: drywall ceiling</text>`;
+ t+=`<text class="m" x="${jx[2]+3*q+8}" y="${top+d+20}">open basement: no ceiling</text>`;
+ // trunk through mid-depth holes
+ t+=`<line class="cabl" x1="20" y1="${top+d/2}" x2="620" y2="${top+d/2}"/>`;for(const x of jx)t+=`<circle class="hole" cx="${x+1.5*q}" cy="${top+d/2}" r="${q/2+1}"/><circle class="cab" cx="${x+1.5*q}" cy="${top+d/2}" r="3"/>`;
+ t+=`<text class="tag" x="${jx[1]+3*q+8}" y="${top+d/2-8}">trunk</text>`;
+ // lateral seen end-on in a bay, stapled 1¼ in. above the bottom
+ const lx=jx[0]+3*q+5,ly2=top+d-1.25*q-5;
+ t+=`<circle class="cab" cx="${lx}" cy="${ly2}" r="4.5"/><path class="staple" d="M${lx-7},${ly2-7}L${lx+7},${ly2-7}"/><line class="dl" x1="${lx+14}" y1="${ly2+5}" x2="${lx+14}" y2="${top+d}"/><text class="m" x="${lx+12}" y="${ly2+4}">lateral</text>`;
+ // running board under the open bays
+ const rb=top+d+40;
+ t+=`<rect class="wood" x="${jx[2]}" y="${rb-6}" width="${jx[4]+3*q-jx[2]}" height="6"/>`;
+ for(const x of jx.slice(2))t+=`<line class="dl" x1="${x+1.5*q}" y1="${top+d}" x2="${x+1.5*q}" y2="${rb-6}" style="stroke-dasharray:2 3"/>`;
+ t+=`<line class="cabl" x1="${jx[2]}" y1="${rb+3}" x2="${jx[4]+3*q}" y2="${rb+3}"/><line class="cabl" x1="${jx[2]}" y1="${rb+9}" x2="${jx[4]+3*q}" y2="${rb+9}"/>`;
+ t+=`<text class="m" x="${jx[2]}" y="${rb+28}">or: small cables on a running board</text>`;
+ // large cable stapled to bottom edges
+ const bb=rb+56;
+ t+=`<line class="cabl" x1="${jx[2]}" y1="${bb}" x2="${jx[4]+3*q}" y2="${bb}" style="stroke-width:5"/>`;
+ t+=`<text class="m" x="${jx[2]}" y="${bb+20}">large cables: stapled to the bottom edges</text>`;
+ t+=`<line class="dl" x1="${jx[0]}" y1="${top-26}" x2="${jx[1]}" y2="${top-26}"/><line class="dl" x1="${jx[0]}" y1="${top-32}" x2="${jx[0]}" y2="${top-20}"/><line class="dl" x1="${jx[1]}" y1="${top-32}" x2="${jx[1]}" y2="${top-20}"/><text class="m" x="${(jx[0]+jx[1])/2}" y="${top-32}" text-anchor="middle">16 in. o.c.</text>`;
+ document.getElementById('jsect').innerHTML=t;
+
+ // 4: cables crossing each joist pair along the trunk (world X)
+ const KIT=[2,4,6,8,10,12,14],xs=[];for(let i=0;i<41;i++)xs.push(355.6+406.4*i+38.1);
+ const span={};
+ for(const[dv]of allDev){const c=dv[5];if(!c)continue;let X=dv[2];if(dv[3]>7925)X=KIT.includes(c)?13300:8800;
+  const sp=span[c]||(span[c]=[SP[0],SP[0]]);sp[0]=Math.min(sp[0],X);sp[1]=Math.max(sp[1],X)}
+ const n=xs.map(x=>Object.values(span).filter(([a,b])=>x>a&&x<b).length);
+ const W=640,H=300,L=44,Rr=10,Tp=24,B=246,mx=Math.max(10,Math.ceil(Math.max(...n)/10)*10);
+ const X2=x=>L+x/17043*(W-L-Rr),Y2=v=>B-v/mx*(B-Tp);let c='';
+ for(let v=0;v<=mx;v+=10)c+=`<line class="grid" x1="${L}" y1="${Y2(v)}" x2="${W-Rr}" y2="${Y2(v)}"/><text class="m" x="${L-8}" y="${Y2(v)+4}" text-anchor="end">${v}</text>`;
+ const bw=406.4/17043*(W-L-Rr)-2,im=n.indexOf(Math.max(...n));
+ xs.forEach((x,i)=>{if(!n[i])return;const x1=X2(x)-bw/2,y1=Y2(n[i]),r=Math.min(4,bw/2,B-y1);
+  c+=`<g class="jb"><title>Joist pair at ${fi(x)} from the north wall: ${n[i]} cables, ${Math.ceil(n[i]/3)} holes of 1 in.</title><rect x="${x1-1}" y="${Tp}" width="${bw+2}" height="${B-Tp}" class="hit"/><path class="jbar" d="M${x1},${B}V${y1+r}Q${x1},${y1} ${x1+r},${y1}H${x1+bw-r}Q${x1+bw},${y1} ${x1+bw},${y1+r}V${B}Z"/></g>`});
+ c+=`<text class="tag" x="${X2(xs[im])}" y="${Y2(n[im])-8}" text-anchor="middle">${n[im]}</text>`;
+ c+=`<line class="axis" x1="${L}" y1="${B}" x2="${W-Rr}" y2="${B}"/>`;
+ for(let f=0;f<=55;f+=10)c+=`<text class="m" x="${X2(f*304.8)}" y="${B+16}" text-anchor="middle">${f} ft</text>`;
+ c+=`<line class="spm" x1="${X2(SP[0])}" y1="${Tp-6}" x2="${X2(SP[0])}" y2="${B}"/><text class="tag" x="${X2(SP[0])+5}" y="${Tp+4}">subpanel</text>`;
+ c+=`<text class="m" x="${L}" y="${B+36}">north wall</text><text class="m" x="${W-Rr}" y="${B+36}" text-anchor="end">south wall</text><text class="m" x="${L}" y="${Tp-10}">cables per joist</text>`;
+ document.getElementById('jchart').innerHTML=c;
+ document.querySelector('#jtable tbody').innerHTML=xs.map((x,i)=>n[i]?`<tr><td>${i+1} — ${fi(x)}</td><td class="n">${n[i]}</td><td class="n">${Math.ceil(n[i]/3)}</td></tr>`:'').join('');
+}
+
+drawMain();drawBase();drawRiser();drawSched();drawFigs();drawJoists();
 document.getElementById('pick').addEventListener('change',e=>select(e.target.value));
 document.addEventListener('click',e=>{const d=e.target.closest('.dev[data-c]');if(d&&d.closest('#main,#base')){const c=d.dataset.c;select(document.getElementById('pick').value===c?'':c);return}
  const r=e.target.closest('#sched tbody tr');if(r&&r.dataset.c){select(document.getElementById('pick').value===r.dataset.c?'':r.dataset.c);document.getElementById('main').scrollIntoView({behavior:'smooth',block:'start'})}});
