@@ -422,14 +422,14 @@ const GE=[ // [from,to,points,rise mm]
  ['D','gr',[[15150,7250],[15150,11156]],1000],['D','gd',[[15150,7250],[16348,7250],[16348,7700]],1500]];
 // drains and vents (from the model)
 const DW=[
- {lv:'b',n:'3 in. building drain',sz:3,p:[[4892,7449],[8574,7449]],t:'under the joists, Z ≈ 2240; modeled level'},
+ {lv:'b',n:'3 in. building drain',sz:3,p:[[4892,7449],[8574,7449]],t:'under the joists, falling ⅛ in./ft both ways to the sewer drop: Z ≈ 2226 at the north cleanout, Z ≈ 2210 at the drop'},
  {lv:'b',n:'4 in. building sewer',sz:4,p:[[6706,7029],[6706,7925]],t:'Z 1615 at the centerline, 59 in. above the slab; leaves through the east wall'},
- {lv:'m',n:'Master lavatory branch, 2 in.',sz:2,p:[[4980,6388],[4980,7449]]},
- {lv:'m',n:'Master WC branch, 3 in.',sz:3,p:[[5869,6785],[5869,7449]]},
- {lv:'m',n:'Hall lavatory and tub branch, 2 in.',sz:2,p:[[6159,4254],[6159,6800],[6210,6870],[6210,7449]]},
- {lv:'m',n:'Hall tub arm',sz:2,p:[[6295,5962],[6295,6740],[6210,6870]]},
+ {lv:'m',n:'Master lavatory branch, 2 in.',sz:2,p:[[4980,6388],[4980,7449]],t:'falls ¼ in./ft, drops beside the basement wall and enters the top of the building drain through a 3×2 long-turn tee; bore the basement wall top plate for the drop'},
+ {lv:'m',n:'Master WC branch, 3 in.',sz:3,p:[[5869,6785],[5869,7449]],t:'falls ⅛ in./ft from the closet bend; drops beside the building drain and enters from the side through a 3×3 long-turn tee-wye'},
+ {lv:'m',n:'Hall lavatory and tub branch, 2 in.',sz:2,p:[[6159,4254],[6159,6800],[6210,6870],[6210,7449]],t:'falls ¼ in./ft; drops beside the building drain and enters from the side through a 3×2 long-turn tee'},
+ {lv:'m',n:'Hall tub arm',sz:2,p:[[6295,5962],[6295,6740],[6210,6870]],t:'falls ¼ in./ft into the wye on the lavatory line (it ran uphill before)'},
  {lv:'b',n:'Main vent stack base, 3 in.',sz:3,p:[[6470,6620],[6470,7250],[6640,7449]]},
- {lv:'m',n:'Hall WC branch, 3 in.',sz:3,p:[[7099,6070],[7099,7449]]},
+ {lv:'m',n:'Hall WC branch, 3 in.',sz:3,p:[[7099,6070],[7099,7449]],t:'falls ⅛ in./ft; below the joists it jogs 3½ in. south with two 45s, then enters the side of the building drain through a 3×3 long-turn tee-wye'},
  {lv:'m',n:'Master shower: 48 in. linear drain along the south wall',sz:1.5,p:[[7440,6515],[7440,7735]],t:'floor slopes one way, toward the south wall'},
  {lv:'m',n:'Master shower: 2 in. P-trap and arm west to the vent tee under the wet wall',sz:2,p:[[7440,6765],[7440,6385]]},
  {lv:'b',n:'Master shower drain, 2 in.: down below the joists, then east to the 3 in. building drain',sz:2,p:[[7440,6385],[7440,7446]],t:'joins through a 3×2 long-turn tee (combination wye)'},
@@ -437,17 +437,17 @@ const DW=[
  {lv:'b',n:'Laundry sink drain, 2 in., on the slab',sz:2,p:[[14977,7440],[14977,7711],[7315,7711],[7315,7112]],t:'falls 7½ in. over 25 ft to the sump pit; vent tee at the wall'},
  {lv:'b',n:'Clothes washer: 2 in. standpipe in the washer box, trap, arm north to the laundry vent tee (new)',sz:2,nw:1,p:[[15637,7700],[15637,7711],[14977,7711]],t:'about 2 ft of arm; the standpipe rises 18–42 in. above its trap'},
  {lv:'a',n:'Kitchen sink: P-trap and 2 in. trap arm south through the base cabinets to the vent tee in the wall (model)',sz:2,p:[[13571,13728],[14684,13726],[14684,14005]],t:'about 3½ ft of arm (8 ft allowed for 2 in.); drill the cabinet side panels'},
- {lv:'a',n:'AddOn kitchen drain, 2 in.: down the wall from the tee, north along the rim through 4 joists, then west in the AddOn floor, through the rim, and a 90 down into the building drain',sz:2,p:[[14684,14005],[13170,14005],[13170,7660],[13150,7446]],t:'in the floor framing at Z 2495 (model); drops into a 3×2 long-turn tee on the extended building drain'},
- {lv:'b',n:'3 in. building drain extension (new)',sz:3,nw:1,p:[[8574,7449],[13283,7449]],t:'under the joists, from the old south end (the tee and cleanout there are removed) to a 3×2 long-turn tee under the kitchen run and a cleanout just past it: about 14½ ft more, 20½ ft from the sewer drop, falling 2⅝ in. at ⅛ in./ft'},
+ {lv:'a',n:'AddOn kitchen drain: 2 in. down the wall from the tee and north along the rim, then a 3×2 increaser and 3 in. west in the AddOn floor, through the rim, and a 60° bend down into a rolled wye on the building drain',sz:2,p:[[14684,14005],[13168,14005]],t:'2 in. at ¼ in./ft, 3 in. at ⅛ in./ft; the holes are in the middle third of the joists (centers Z 2499 to 2473)'},
+{lv:'a',n:'AddOn kitchen drain, 3 in. (in the floor, then under the main floor)',sz:3,p:[[13168,13869],[13168,7581],[12862,7449]],t:'falls ⅛ in./ft; a 60° bend under the main floor turns it into a 3×3 wye on the building drain, rolled up 45°'},
+ {lv:'b',n:'3 in. building drain extension (new)',sz:3,nw:1,p:[[8574,7449],[13180,7449]],t:'under the joists, from the old south end (the tee and cleanout there are removed) to a 3×3 wye under the kitchen run and a cleanout just past it: about 20 ft from the sewer drop, falling ⅛ in./ft (2½ in. in all; Z ≈ 2275 at the south cleanout). Move one stud in the utility room south wall 1 in. east so the drain passes'},
 ];
 const VENTS=[[4980,6388,'2 in. master lavatory vent, in the wall behind the sink','sm'],[6159,4254,'2 in. hall lavatory vent, in the wall behind the sink','sm'],[7440,6385,'2 in. master shower vent, in the wet wall','sm'],[6470,6620,'3 in. main vent stack, in the northwest corner of the master shower. The model has it at X 6549, Y 6513: move it there in the CAD'],[14684,14005,'2 in. kitchen sink vent, rising straight up from the tee in the first stud bay south of the window (model)','sm'],[14977,7711,'Laundry vent: an air admittance valve on a riser at the wall, 4 in. or more above the arm, serving the laundry sink and the washer','aav']];
-const COS=[[4892,7449,'cleanout, north end of the building drain'],[13283,7449,'cleanout, new south end of the building drain, just past the kitchen tee'],[6706,7029,'cleanout on the sewer']];
+const COS=[[4891,7449,'cleanout, north end of the building drain'],[13180,7449,'cleanout, new south end of the building drain, just past the kitchen wye'],[6706,7029,'cleanout on the sewer']];
 const FUT=[[[5250,5500],[5250,7000],[6950,7000],[6950,7450]],[[5372,6300],[5250,6300]],[[5868,7350],[5868,7000]]];
 
 /* ===================== fixes ===================== */
 const ISS=[
  {k:4,t:'Sump pit: keep it; check the lid, vent and check valve',b:'Decided: keep the existing pit and pump. The 4 in. sewer leaves the east wall 59 in. above the slab, so nothing on the slab drains by gravity. The floor drain and the laundry drain go into the existing sump pit, and its pump lifts them up the 2 in. pipe into the shower drop and the building drain. Keep it. Because the pit takes laundry waste, code treats it as a sewage sump (MRC P3007): it needs a gas-tight lid, a vent, and a check valve and a full-open valve on the discharge. Check what is there now. If the lid is open or loose, fit a sealed basin lid with a vent and a discharge grommet. The future basement bath would need a sewage ejector, planned with that bath.',at:[['b',7850,6750],['b',6706,8550]]},
- {k:6,t:'Slope the drains',b:'The building drain and branches are modeled level. Install 3 in. and larger at ⅛ in./ft and smaller at ¼ in./ft (MPC Table 704.1). The 3 in. drain runs about 6 ft north of its drop and, now extended, 20½ ft south, so the south end sits 2⅝ in. higher than the drop.',at:[['b',8330,7120]]},
  {k:7,t:'Combustion air for the utility room',b:'',at:[['b',8200,6150]],calc:'air'},
  {k:8,t:'Chimney liner',b:'The furnace and water heater vents run into the masonry chimney. A masonry chimney serving gas appliances needs a listed liner sized for them (MRC Chapter 24, venting). If the furnace becomes a 90 % unit vented in PVC, the water heater is left alone in the chimney. It then needs a liner sized for it alone, or a power-vent heater.',at:[['b',10700,4500]]},
 
@@ -610,17 +610,17 @@ function drawSec(){let s='';const z=v=>-v,L=(a,c,w,extra='')=>`<path class="${c}
  s+=`<rect class="fix" x="14685" y="${z(950)}" width="584" height="850"/><text class="m" x="14977" y="${z(600)}" text-anchor="middle" style="font-size:140px">laundry sink</text>`;
  // drains
  const g=c=>`<g class="L-w">${c}</g>`;
- s+=g(tip('3 in. building drain, modeled level at Z ≈ 2240')+L([[4892,2240],[8574,2240]],'pw',70));
- s+=g(tip('New: 3 in. building drain extended south to the kitchen drop')+L([[8574,2240],[13283,2240]],'pw',70,'stroke-opacity=".5"'));
- s+=g(tip('Drop to the sewer')+L([[6706,2240],[6706,1615]],'pw',70));
+ s+=g(tip('3 in. building drain, falling ⅛ in./ft to the sewer drop')+L([[4892,2226],[6426,2210],[6985,2210],[8574,2227]],'pw',70));
+ s+=g(tip('New: 3 in. building drain extended south to the kitchen drop')+L([[8574,2227],[13180,2275]],'pw',70,'stroke-opacity=".5"'));
+ s+=g(tip('Drop to the sewer')+L([[6706,2210],[6706,1615]],'pw',70));
  s+=g(tip('4 in. sewer, seen end-on, leaving through the east wall')+`<circle cx="6706" cy="${z(1615)}" r="57" style="fill:var(--waste)"/>`);
  s+=g(tip('Old shower drop, capped at the top; the sump discharge still uses it')+L([[6705,2350],[6705,1810]],'pw',40));
  s+=g(tip('Master shower: linear drain, P-trap, then down into the 3 in. building drain')+L([[7440,2604],[7440,2240]],'pw',40));
  s+=`<g class="L-v">${tip('2 in. shower vent, up the wet wall')}`+L([[7440,2480],[7440,5300]],'pw',36,'stroke-dasharray="110 70"')+`</g>`;
  s+=g(tip('Sump pump discharge: from the pit up into the shower drop')+L([[6745,1960],[7247,1960],[7247,102],[7247,-200]],'pw',40));
  s+=g(tip('Laundry drain on the slab, to the sump pit')+L([[14977,450],[7315,400],[7315,102],[7315,-200]],'pw',40));
- s+=g(tip('AddOn kitchen run: through the rim in the floor framing, then a 90 down into a long-turn tee on the extended building drain')+L([[13150,2495],[13150,2290]],'pw',40));
- for(const X of[4980,5869,6159,7099])s+=g(L([[X,2604],[X,2240]],'pw',X===5869||X===7099?60:40));
+ s+=g(tip('AddOn kitchen run, 3 in.: through the rim in the floor framing, then a 60° bend down into a rolled wye on the extended building drain')+L([[13400,2470],[13168,2407],[12862,2272]],'pw',60));
+ for(const[X,Zb]of[[4980,2224],[5869,2216],[6159,2212],[7099,2212]])s+=g(L([[X,2604],[X,Zb]],'pw',X===5869||X===7099?60:40));
  // vents
  for(const[X,Z0,Z1]of[[4980,2604,5239],[6159,2604,5308],[6470,2240,5900]])s+=`<g class="L-v">${tip('Vent up through the roof')}`+L([[X,Z0],[X,Z1]],'pw',X===6470?60:36,'stroke-dasharray="110 70"')+`</g>`;
  // dimension: sewer height
@@ -629,7 +629,7 @@ function drawSec(){let s='';const z=v=>-v,L=(a,c,w,extra='')=>`<path class="${c}
  s+=`<text x="3350" y="${z(2240)+80}" style="fill:var(--waste);font-weight:700" text-anchor="end">building drain</text>`;
  s+=`<text x="5500" y="${z(1615)+70}" style="fill:var(--waste);font-weight:700" text-anchor="end">sewer out the east wall</text>`;
  s+=`<text x="11400" y="${z(700)}" style="fill:var(--waste);font-weight:700">laundry drain, on the slab</text>`;
- s+=`<text x="13050" y="${z(2240)-110}" style="fill:var(--waste);font-weight:700" text-anchor="end">kitchen run drops in</text><text x="11000" y="${z(2240)+200}" style="fill:var(--waste);font-weight:700" text-anchor="middle">3 in. extension (new)</text>`;
+ s+=`<text x="12750" y="${z(2240)-110}" style="fill:var(--waste);font-weight:700" text-anchor="end">kitchen run drops in</text><text x="11000" y="${z(2240)+200}" style="fill:var(--waste);font-weight:700" text-anchor="middle">3 in. extension (new)</text>`;
  s+=`<g class="L-w">${tip('Existing sump pit and pump, below the slab')}<rect x="7050" y="${z(102)}" width="460" height="560" style="fill:none;stroke:var(--waste);stroke-width:20"/><rect x="7180" y="${z(-250)}" width="200" height="180" rx="30" style="fill:var(--waste);stroke:none"/></g>`;
  s+=`<text x="7600" y="${z(-200)}" class="m">sump pit and pump (existing): lifts the floor drain and laundry to the building drain</text>`;
  s+=`<text x="6650" y="${z(5600)}" style="fill:var(--waste)" text-anchor="start">3 in. main vent</text><text x="4900" y="${z(5450)}" style="fill:var(--waste)" text-anchor="end">lav vents</text>`;

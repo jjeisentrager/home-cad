@@ -111,7 +111,12 @@ def bx(ax, a0, a1, p0, z0, z1):
     return Part.makeBox(T, a1 - a0, z1 - z0, App.Vector(p0, a0, SLAB + z0))
 
 
-def wall(ax, a0, a1, p0, doors):
+# Stud bays kept clear for pipes crossing a wall: wall -> [(a0, a1)] along its axis.
+# The 3 in. building drain crosses the utility room's south wall at Y 7402-7491.
+PIPE_CLEAR = {"Util_SouthWall": [(7396.0, 7497.0)]}
+
+
+def wall(ax, a0, a1, p0, doors, name=""):
     s = []
     top0 = WALL_H - PLATE_T
     s.append(bx(ax, a0, a1, p0, top0, WALL_H))                 # top plate
@@ -138,6 +143,9 @@ def wall(ax, a0, a1, p0, doors):
     for q in pos:
         if any(k0 < q + STUD_W and q < k1 for k0, k1 in keep):
             continue
+        for c0, c1 in PIPE_CLEAR.get(name, []):
+            if c0 < q + STUD_W and q < c1:
+                q = c1                       # slide the stud just past the pipe
         s.append(bx(ax, q, q + STUD_W, p0, PLATE_T, top0))
     return Part.makeCompound(s)
 
@@ -146,7 +154,7 @@ doc = App.newDocument("BasementFraming")
 walls, doors = [], []
 for name, ax, a0, a1, p0, door in WALLS:
     o = doc.addObject("Part::Feature", name)
-    o.Shape = wall(ax, a0, a1, p0, door)
+    o.Shape = wall(ax, a0, a1, p0, door, name)
     walls.append(o)
 
 # door slabs, swung 90 deg open into each room.

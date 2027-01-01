@@ -1,0 +1,83 @@
+3x3 wye branch seat (local): Vector (81.83436533647861, 0.0, 197.56563466352134)
+north arm: hall combo d-seat X 6314.4 Z 2212.0; north WC TY d-seat X 5997.0 Z 2215.5; master combo d-seat X 5132.7 Z 2224.3; end CO X 4891.4
+hall: tub elbow dz -25.4, wye dz -26.5 (branch seat Z 2468.5), lav elbow dz 3.3, top 90 Z 2463.8, drop 98 mm
+NorthWC: TY branch Z 2215.5, top 90 Z 2456.8, closet h-seat Z 2470.0, fall over 262 mm = 13.2 mm
+master lav: top elbow h-seat Z 2504.3, Elbow015 dz 100.3, vertical to the tee 205 mm
+HallWC jog: 45 corners X 7185.8 / 7099.5 (WC line X 7099.5)
+HallWC: TY branch Z 2211.8, top 90 Z 2453.1, closet h-seat Z 2475.0, fall over 975 mm = 21.9 mm
+hall WC TY d-seat X 7058.8; shower combo d-seat X 7287.6 (close nipple 38.3); shower elbow dz 21.4
+kitchen wye d-seat X 12862.0 Z 2272.5; branch nipple 94.7 mm; 60 corner (13168.0, 7581.0, 2407.0); 60 +Y seat Y 7639.7; end CO X 13179.5
+kitchen floor run at AddOn joist X 14474: centre Z 2498.7 (hole zone 2445-2508)
+kitchen floor run at AddOn joist X 14067: centre Z 2490.3 (hole zone 2445-2508)
+kitchen floor run at AddOn joist X 13661: centre Z 2481.8 (hole zone 2445-2508)
+kitchen floor run at AddOn joist X 13254: centre Z 2473.4 (hole zone 2445-2508)
+kitchen: arm elbow dz -15.8, wall tee dz -18.4, floor elbow Z 2501.5, increaser Z 2471.9, 3in at Y 7988 Z 2410.6
+
+PIPE SLOPES (required: 2in 1/4 in/ft = 2.08 %, 3in+ 1/8 in/ft = 1.04 %)
+  BldgDrainN1            3 in. L    112  slope  1.81 %  ok
+  BldgDrainN2            3 in. L    152  slope  2.26 %  ok
+  BldgDrainN3            3 in. L    674  slope  1.32 %  ok
+  BldgDrainNEndNipple    3 in. L     76  slope  1.04 %  ok
+  Straight011            2 in. L    406  slope  2.08 %  ok
+  Straight012            2 in. L   2438  slope  2.08 %  ok
+  Straight013            2 in. vertical  L 301
+  HallDropNipple         2 in. L     51  slope  2.08 %  ok
+  Straight010            2 in. L    175  slope  2.08 %  ok
+  HallDrop               2 in. vertical  L 98
+  NorthWCRun             3 in. L    261  slope  5.06 %  ok
+  MasterLavRun           2 in. L    863  slope  2.08 %  ok
+  Straight017            2 in. vertical  L 205
+  WyeRunS                3 in. L     74  slope  2.39 %  ok
+  HallWCRun2             3 in. L     76  slope  1.04 %  ok
+  HallWCRun1             3 in. L    724  slope  2.92 %  ok
+  ShowerCloseNipple      3 in. L     38  slope  5.88 %  ok
+  ShowerRun              2 in. L    833  slope  2.08 %  ok
+  ShowerDrop             2 in. vertical  L 156
+  ShowerArm              2 in. L     50  slope  2.08 %  ok
+  ShowerVent             2 in. vertical  L 2748
+  KitchenWyeNipple       3 in. L     82  slope 57.74 %  ok
+  BldgDrainS1            3 in. L    917  slope  1.14 %  ok
+  BldgDrainS2            3 in. L   4492  slope  1.07 %  ok
+  BldgDrainSEndNipple    3 in. L     76  slope  1.04 %  ok
+  Straight               4 in. L    305  slope  1.04 %  ok
+  KitchenTrapArm         2 in. L    757  slope  2.08 %  ok
+  KitchenArmToWall       2 in. L    127  slope  2.08 %  ok
+  KitchenVentRiser       2 in. vertical  L 2030
+  KitchenRun3            3 in. L   6229  slope  1.04 %  ok
+  KitchenRunJoin         2 in. L     60  slope  2.08 %  ok
+  KitchenFloorRun        2 in. L   1364  slope  2.08 %  ok
+  KitchenWallDrop        2 in. vertical  L 433
+pipes below the required slope: 0
+joint removed (A): Joint ['SanitaryTee2', '?Edge1', '?Edge1', 'Straight', 'Edge3', 'Edge3']
+joint removed (A): Joint016 ['SanitaryTee004', 'Edge13', 'Edge13', 'Elbow003', '?Edge10', '?Edge10']
+joint removed (A): Joint017 ['Elbow004', 'Edge11', 'Edge11', 'SanitaryTee004', 'Edge33', 'Edge33']
+joint removed (A): Joint018 ['SanitaryTee005', 'Edge10', 'Edge10', 'Elbow002', '?Edge15', '?Edge15']
+joint removed (A): Joint019 ['Elbow005', 'Edge16', 'Edge16', 'SanitaryTee005', 'Edge32', 'Edge32']
+joint removed (A): Joint027 ['Elbow009', 'Edge11', 'Edge11', 'SanitaryTee006', 'Edge33', 'Edge33']
+joint removed (A): Joint029 ['Straight007', 'Edge3', 'Edge3', 'SanitaryTee005', 'Edge13', 'Edge13']
+joint removed (A): Joint030 ['SanitaryTee006', 'Edge1', 'Edge1', 'Straight007', 'Edge2', 'Edge2']
+joint removed (A): Joint031 ['Straight008', 'Edge3', 'Edge3', 'Elbow009', 'Edge4', 'Edge4']
+joint removed (A): Joint032 ['Elbow010', 'Edge3', 'Edge3', 'Straight008', 'Edge2', 'Edge2']
+joint removed (A): Joint033 ['Straight009', 'Edge3', 'Edge3', 'Elbow004', 'Edge4', 'Edge4']
+joint removed (A): Joint034 ['Straight009', 'Edge2', 'Edge2', 'Elbow011', 'Edge3', 'Edge3']
+joint removed (A): Joint035 ['Straight010', 'Edge2', 'Edge2', 'Elbow005', 'Edge1', 'Edge1']
+joint removed (A): Joint036 ['Wye005', 'Edge8', 'Edge8', 'Straight010', 'Edge3', 'Edge3']
+joint removed (A): Joint037 ['Elbow012', 'Edge15', 'Edge15', 'Wye005', 'Edge23', 'Edge23']
+joint removed (A): Joint038 ['Elbow012', 'Edge2', 'Edge2', 'Straight011', 'Edge2', 'Edge2']
+joint removed (A): Joint039 ['Straight011', 'Edge3', 'Edge3', 'PTrap', 'Edge17', 'Edge17']
+joint removed (A): Joint040 ['Straight012', 'Edge2', 'Edge2', 'Wye005', 'Edge10', 'Edge10']
+joint removed (A): Joint041 ['Elbow013', 'Edge3', 'Edge3', 'Straight012', 'Edge3', 'Edge3']
+joint removed (A): Joint042 ['Straight013', 'Edge3', 'Edge3', 'Elbow013', 'Edge1', 'Edge1']
+joint removed (A): Joint043 ['SanitaryTee007', 'Edge1', 'Edge1', 'Straight013', 'Edge2', 'Edge2']
+joint removed (A): Joint046 ['Straight015', 'Edge2', 'Edge2', 'SanitaryTee006', 'Edge16', 'Edge16']
+joint removed (A): Joint047 ['SanitaryTee008', 'Edge1', 'Edge1', 'Straight015', 'Edge3', 'Edge3']
+joint removed (A): Joint048 ['Elbow014', 'Edge16', 'Edge16', 'SanitaryTee008', 'Edge32', 'Edge32']
+joint removed (A): Joint049 ['Straight016', 'Edge2', 'Edge2', 'Elbow014', 'Edge1', 'Edge1']
+joint removed (A): Joint050 ['Elbow015', 'Edge11', 'Edge11', 'Straight016', 'Edge3', 'Edge3']
+joint removed (A): Joint051 ['Straight017', 'Edge2', 'Edge2', 'Elbow015', 'Edge3', 'Edge3']
+joint removed (A): Joint052 ['SanitaryTee009', 'Edge13', 'Edge13', 'Straight017', 'Edge3', 'Edge3']
+joint removed (A): Joint055 ['CleanoutCap001', 'Edge10', 'Edge10', 'SanitaryTee008', 'Edge13', 'Edge13']
+joint removed (A): Joint057 ['Straight019', 'Edge3', 'Edge3', 'SanitaryTee004', 'Edge16', 'Edge16']
+DrainAssembly: removed 23, baked 50
+DrainAddOn: removed 1, baked 12
+SAVED
