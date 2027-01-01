@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heating plan</title>
+<meta name="claude:search" content="Residential hydronic radiant floor heating drawings: heated zones and loop layouts on the main floor, the radiant manifold and leaders in the basement, a hookup schematic for the heat source, mixing valve, circulator and manifold, sizing of loops and heat output, the heat-source decision, and joist-bay details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e3e6e8,#141618);--ink:light-dark(#121416,#e8eaec);--sheet:light-dark(#ffffff,#1e2124);--mute:light-dark(#626a72,#9aa2aa);--line:light-dark(#cfd4d9,#363b40);--fix:light-dark(#eef1f3,#282c30);
+ --acc:light-dark(#1757c2,#6ea0ff);--waste:light-dark(#5a4128,#d6b48a);--cold:light-dark(#1757c2,#6ea0ff);--hot:light-dark(#c8371e,#ff6a4d);--rad:light-dark(#8a2fb0,#d08cf0);--gas:light-dark(#9a6a00,#e8b94a);--fixc:light-dark(#121416,#e8eaec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--acc)}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;max-width:74ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 22px}
+.figs div{font-size:14px;color:var(--mute)}
+.figs b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}
+.figs .a b{color:var(--hot)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[data-z][aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+button[data-l][aria-pressed=false]{opacity:.5;text-decoration:line-through}
+button i{display:inline-block;width:22px;height:0;border-top:4px solid currentColor}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;margin:0 0 20px}
+.sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 16px 6px;border-bottom:1px solid var(--line)}
+.sheet header h2{font-size:20px;margin:0}.sheet header span{color:var(--mute);font-size:14px}
+.sheet .scroll{padding:8px}
+.sheet svg.plan{display:block;height:auto}
+.row{display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);gap:20px;align-items:start}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr)}}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;padding:12px 16px 16px;font-size:14px}
+.legend div{display:flex;align-items:center;gap:8px}.legend svg{width:40px;height:34px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:10px;border:1.5px solid currentColor;white-space:nowrap}
+.st.ok{color:var(--mute)}.st.fix{color:var(--hot)}.st.add{color:var(--acc)}.st.future{color:var(--mute);border-style:dashed}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px}
+.cols ul{margin:0;padding-left:18px}.cols li{margin:0 0 6px}
+section{margin:0 0 28px}
+/* fixes */
+.fixes{list-style:none;margin:0;padding:12px 16px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 28px}
+.fixes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;margin:0 0 12px;font-size:15px}
+.fixes .k{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--sheet);font-weight:700;display:grid;place-items:center;font-size:15px}
+.fixes b{display:block}
+.fixes .d .k{background:none;color:var(--ink);border:2px solid var(--ink)}
+/* svg plan */
+.wall{fill:var(--ink)}
+.gap{fill:var(--sheet)}
+.door{fill:none;stroke:var(--ink);stroke-width:14}
+.win{fill:var(--sheet);stroke:var(--ink);stroke-width:12}
+.fix{fill:var(--fix);stroke:var(--mute);stroke-width:14}
+.fixt{fill:var(--mute);font-size:150px;text-anchor:middle;dominant-baseline:middle}
+.beam{fill:none;stroke:var(--mute);stroke-width:18;stroke-dasharray:120 80}
+.chim{fill:var(--fix);stroke:var(--ink);stroke-width:20}
+.hatch{stroke:var(--mute);stroke-width:10}
+.room,.ann,.lc,.lh,.lr,.lg,.lw,.dim{paint-order:stroke;stroke:var(--sheet);stroke-width:36px;stroke-linejoin:round}
+.room{fill:var(--ink);font-size:290px;font-weight:700;text-anchor:middle;opacity:.85}
+.dim{fill:var(--mute);font-size:180px;text-anchor:middle}
+.dl{stroke:var(--mute);stroke-width:12;fill:none}
+.ann{fill:var(--mute);font-size:160px}
+.sof{fill:none;stroke:var(--mute);stroke-width:14;stroke-dasharray:90 60}
+.pw{fill:none;stroke:var(--waste);stroke-linecap:round;stroke-linejoin:round}
+.pfut{fill:none;stroke:var(--waste);stroke-width:40;stroke-dasharray:110 80;opacity:.7}
+.pc{fill:none;stroke:var(--cold);stroke-width:30;stroke-linejoin:round}
+.ph{fill:none;stroke:var(--hot);stroke-width:30;stroke-dasharray:150 55;stroke-linejoin:round}
+.pr{fill:none;stroke:var(--rad);stroke-width:30;stroke-dasharray:40 40;stroke-linejoin:round}
+.pg{fill:none;stroke:var(--gas);stroke-width:40;stroke-dasharray:220 70 40 70;stroke-linejoin:round}
+.rz{fill:color-mix(in srgb,var(--rad) 14%,transparent);stroke:var(--rad);stroke-width:16;stroke-dasharray:60 40}
+.lc{fill:var(--cold);font-size:150px;font-weight:700}.lh{fill:var(--hot);font-size:150px;font-weight:700}.lr{fill:var(--rad);font-size:150px;font-weight:700}.lg{fill:var(--gas);font-size:150px;font-weight:700}.lw{fill:var(--waste);font-size:150px;font-weight:700}
+.sym circle,.sym rect,.sym path{fill:var(--sheet);stroke:var(--ink);stroke-width:20}
+.sym text{fill:var(--ink);font-size:130px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+.sym .wd{fill:var(--waste);stroke:none}.sym .vs{stroke:var(--waste);stroke-width:10}.sym .vr{stroke:var(--waste);stroke-dasharray:50 30;stroke-width:24}.sym .vt{fill:var(--waste)}
+.sym .co{stroke:var(--waste)}.sym .gt{fill:var(--gas)}.sym .gp{stroke:var(--gas);stroke-width:24}
+.sym .mc{stroke:var(--cold);stroke-width:26}.sym .mh{stroke:var(--hot);stroke-width:26}.sym .mr{stroke:var(--rad);stroke-width:26}
+.sym .sc{stroke:var(--cold)}.sym .sh{stroke:var(--hot)}
+.iss circle{fill:var(--ink)}.iss text{fill:var(--sheet);font-size:190px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,body.off-g .L-g,body.off-i .L-i{display:none}
+/* section + details (px units) */
+.sec text{font-size:200px;fill:var(--ink)}.sec text.m{fill:var(--mute)}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:8px 24px;padding:12px 16px 4px}
+.jfig{margin:0}.jfig svg{display:block;width:100%;height:auto}
+.jfig figcaption{font-size:14px;color:var(--mute);margin:4px 0 12px}.jfig figcaption b{color:var(--ink)}
+.jx text{font-size:13px;fill:var(--ink)}.jx text.m{fill:var(--mute)}.jx text.t{font-weight:700}
+.jx .wood{fill:var(--fix);stroke:var(--ink);stroke-width:1.3}.jx .sub{fill:var(--line);stroke:var(--ink);stroke-width:1}
+.jx .hole{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}.jx .dl{stroke:var(--mute);stroke-width:1}
+.jx .c{fill:var(--cold)}.jx .h{fill:var(--hot)}.jx .r{fill:var(--rad)}.jx .g{fill:var(--gas)}.jx .w{fill:var(--waste)}
+.jx .ins{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}.jx .strap{fill:none;stroke:var(--ink);stroke-width:1.5}
+.jx .plate{fill:var(--mute)}.jx .no{stroke:var(--hot);stroke-width:3}
+.jnotes{margin:0 0 4px;padding:4px 16px 16px 36px;font-size:15px}.jnotes li{margin:4px 0}
+.mf text{font-size:14px;fill:var(--ink)}.mf text.m{fill:var(--mute)}.mf text.t{font-weight:700}
+.mf .cu{fill:light-dark(#b8733a,#d9955c);stroke:var(--ink);stroke-width:1}.mf .pc{stroke-width:4;fill:none}.mf .ph{stroke-width:4;fill:none;stroke-dasharray:14 5}
+.mf .n{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5}.mf .bx{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5}.mf .dash{stroke-dasharray:5 4}
+.mf .vl{stroke:var(--ink);stroke-width:1.5}.mf .dl{stroke:var(--mute);stroke-width:1;fill:none}
+/* sizing */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:0 28px;padding:12px 16px 8px}
+.card{margin:0 0 18px}
+.meter{margin:8px 0 12px}
+.meter .t{display:flex;justify-content:space-between;gap:12px;font-size:14px}.meter .t span{color:var(--mute);font-variant-numeric:tabular-nums}
+.meter .tr{height:12px;background:var(--fix);border-radius:6px;overflow:hidden;margin-top:3px}
+.meter .tr div{height:100%;background:var(--waste);border-radius:6px 0 0 6px}
+.meter.over .tr div{background:var(--hot)}
+.big{font-size:30px;font-weight:700;line-height:1.1}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@page{size:letter portrait;margin:0.4in}
+@media print{
+ :root,:root[data-theme]{color-scheme:light}
+ body{background:#fff;font-size:11pt;line-height:1.4}
+ main{max-width:none;padding:0}
+ .bar{display:none}
+ h1{font-size:22pt}.lede{font-size:11pt}.figs{margin:8px 0 10px}.figs b{font-size:18pt}
+ .sheet{border:1px solid #999;border-radius:0;margin:0 0 12px;break-inside:avoid}
+ .scroll{overflow:visible}
+ .plansheet{break-before:page}
+ #main,#base{display:block;width:auto!important;max-width:100%;height:8.9in;margin:0 auto}
+ .row{display:block}.row>div:last-child{break-before:page}
+ .legend{font-size:9pt;grid-template-columns:repeat(3,1fr)}
+ #hooksheet,#joists,#sizing{break-before:page}
+ .jgrid,.cards{grid-template-columns:1fr 1fr}.jfig,.card{break-inside:avoid}
+ #schedsec{break-inside:auto}thead{display:table-header-group}tr{break-inside:avoid}
+ .stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:4px 6px}.stack td::before{content:none}
+ table{font-size:9pt}
+ .cols{display:block}.cols li{break-inside:avoid}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Heating plan: radiant floors in the two baths and the AddOn</h1>
+<p class="lede">Warm water runs in closed PEX loops under three floors: the master bath, the hall bath and the AddOn. The loops start and end at a radiant manifold on the east wall of the utility room, beside the water manifold. Their supply and return pairs run in the same wet-wall joist holes as the water lines. What heats the water is not decided yet (decision 1). This is heating only: the water, drains and gas are in the <a href="https://claude.ai/artifact/4orBbTrndznwqCo3e52p2d">plumbing plan</a>, and the power in the <a href="https://claude.ai/artifact/9djyzcHAJgg4qayfHRSbkf">electrical plan</a>.</p>
+<div class="figs" id="figs"></div>
+
+<section class="sheet">
+  <header><h2>Decide or do before rough-in</h2><span>Numbers match the markers on the plans</span></header>
+  <ol class="fixes" id="fixlist"></ol>
+</section>
+
+<div class="bar" role="toolbar" aria-label="Plan layers and zoom">
+  <span class="note">Show</span>
+  <button type="button" data-l="r" aria-pressed="true"><i style="color:var(--rad);border-top-style:dotted"></i>Loops and leaders</button>
+  <button type="button" data-l="c" aria-pressed="true"><i style="color:var(--mute)"></i>Water manifold (context)</button>
+  <button type="button" data-l="i" aria-pressed="true"><i style="color:var(--ink);border-top-style:double;border-top-width:5px"></i>Decisions</button>
+  <span class="note" style="margin-left:auto">Zoom</span>
+  <button type="button" data-z="1" aria-pressed="true">1×</button>
+  <button type="button" data-z="1.6" aria-pressed="false">1.6×</button>
+  <button type="button" data-z="2.4" aria-pressed="false">2.4×</button>
+</div>
+
+<div class="sheet plansheet">
+  <header><h2>H1 — Main floor and AddOn</h2><span>North up (world −X). Heated zones and the loop layout, 8 in. on center. The bath loops run in the joist bays under the floor; the AddOn loops are drawn where they go, above or below the subfloor (decision 3).</span></header>
+  <div class="scroll"><svg class="plan" id="main" role="img" aria-label="Main floor and AddOn heating plan: three heated zones with serpentine radiant loops and the leaders that come up from the basement"></svg></div>
+</div>
+
+<div class="row">
+  <div class="sheet plansheet">
+    <header><h2>H2 — Basement</h2><span>The radiant manifold, the heat source spot, and the leaders in the wet-wall joists.</span></header>
+    <div class="scroll"><svg class="plan" id="base" role="img" aria-label="Basement heating plan: the radiant manifold on the utility-room east wall, a space for the heat source, the supply and return leaders north along the wet wall to the baths, and the AddOn leaders east through the rim"></svg></div>
+  </div>
+  <div>
+    <div class="sheet">
+      <header><h2>Loops</h2><span>Computed from the zones</span></header>
+      <div class="scroll" style="padding:0 8px 8px"><table id="loops"><thead><tr><th>Loop</th><th>Zone</th><th>Tubing</th><th>Leader</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" style="padding:0 16px 12px" id="loopnote"></p>
+    </div>
+    <div class="sheet">
+      <header><h2>Symbols</h2></header>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</div>
+
+<section class="sheet" id="hooksheet">
+  <header><h2>H3 — Radiant manifold hookup</h2><span>Utility-room east wall, seen from the room. Schematic, not to scale.</span></header>
+  <div class="scroll" style="padding:8px 16px"><svg class="jx mf" id="hk" viewBox="0 0 1260 600" role="img" aria-label="Hookup: the heat source feeds an air separator, expansion tank and circulator, then a thermostatic mixing valve set near 110 degrees, then the supply manifold with a flow meter per loop; the loops come back to the return manifold with a balancing valve and actuator per loop; a fill line from the cold water passes a backflow preventer and a fill valve"></svg></div>
+  <ul class="jnotes" id="hknotes">
+    <li><b>Closed loop.</b> This water never mixes with the drinking water. The only tie is the fill line, and it has a backflow preventer so loop water can't get back into the house supply.</li>
+    <li><b>Mixing valve.</b> Whatever the heat source makes, the floors get water near 110 °F, so a tile floor stays under about 85 °F at the surface. The return side of the mixing valve blends cooled loop water back in.</li>
+    <li><b>Zones.</b> Each bath and the AddOn gets its own thermostat with a floor sensor. The thermostats drive actuators on the return manifold through a zone controller, which also starts the circulator. The controller and circulator need a 120 V circuit (decision 2).</li>
+    <li><b>Balancing.</b> Loops of different length get different flows. Set each balancing valve so the flow meters read about what the loop table asks for, with the longest loop fully open.</li>
+    <li><b>Fill and purge.</b> Fill each loop in turn through the purge valves until the water runs clear of air. Leave the system at about 12–15 psi cold.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="joists">
+  <header><h2>H4 — Under a heated bathroom floor</h2><span>Joists 1½ × 9 in. at 16 in. on center, running east–west, from the model</span></header>
+  <div class="jgrid">
+    <figure class="jfig" style="max-width:640px">
+      <svg class="jx" viewBox="0 0 640 340" role="img" aria-label="Section across a bathroom floor: radiant PEX in aluminum plates under the subfloor, insulation below, a branch drain in the next bay, and the lateral from the wet wall in a third bay">
+        <rect class="sub" x="20" y="40" width="600" height="14"/><text class="m" x="24" y="34">subfloor and tile</text>
+        <g id="radjoists"></g>
+        <text class="t" x="70" y="200" style="fill:var(--rad)">radiant bay</text><text class="m" x="70" y="216">plates and loops, R-19 below</text>
+        <text class="t" x="262" y="200" style="fill:var(--waste)">drain bay</text><text class="m" x="262" y="216">2 in. branch, ¼ in./ft</text>
+        <text class="t" x="454" y="200">supply bay</text><text class="m" x="454" y="216">splitter lines, clipped</text>
+      </svg>
+      <figcaption><b>Across a heated bathroom floor.</b> Under the baths, give each joist bay one job. Radiant bays get tubes in aluminum plates under the subfloor and insulation below, and nothing else runs in them. Branch drains and water lines use the other bays. Bays don't need boring: they run east–west, the same way as the joists.</figcaption>
+    </figure>
+  </div>
+  <ul class="jnotes" id="jnotes"></ul>
+</section>
+
+<section class="sheet" id="sizing">
+  <header><h2>Sizing</h2><span>Computed on this page from the zones</span></header>
+  <div class="cards">
+    <div class="card"><h3>Heat and tubing</h3><div id="rad"></div></div>
+    <div class="card"><h3>Heat source</h3><div id="src"></div></div>
+  </div>
+</section>
+
+<section class="sheet" style="padding:16px">
+  <h2>Where the drawing is sure and where it guesses</h2>
+  <div class="cols" style="margin-top:10px">
+    <ul>
+      <li><b>From the model:</b> walls, fixtures, the joists, the furnace, the water heater and the chimney.</li>
+      <li><b>Your decisions:</b> radiant floors in the master bath, the hall bath and the AddOn; a manifold on the utility-room east wall; the leaders in the east-wall joists with the water lines.</li>
+    </ul>
+    <ul>
+      <li><b>Placed by this plan:</b> the heated areas, the loop layouts, the manifold spot and the heat-source spot. The loops are a layout guide; the installer lays them out for the real joists and fixtures.</li>
+      <li><b>Assumed:</b> 25 Btu/h per ft² of floor and about 1.5 ft of tubing per ft² at 8 in. on center. Do a room-by-room heat loss before buying anything (decision 4). Check the system with the inspector under the Michigan Residential Code's hydronic chapter (MRC Chapter 21).</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const IN=25.4,FT=304.8;
+const fi=mm=>{let t=Math.round(mm/IN),f=Math.floor(t/12),i=t-f*12;return f+"'-"+i+'"'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=(X,a,b,t,e=0)=>[X-t/2,X+t/2,a-e,b+e], H=(Y,a,b,t,e=0)=>[a-e,b+e,Y-t/2,Y+t/2];
+const MW=[
+ V(51,0,7925,102),V(16993,0,7925,102),H(51,0,17043,102),
+ H(7874,0,1019,102),H(7874,3007,7348,102),H(7874,15314,17043,102),
+ ...[[4051,3226,4216],[4051,4293,6350],[4051,6426,7823],[4966,4293,6350],[6591,5563,6350],[6845,102,3150],[7531,4293,6350],[7531,6426,7823],[9284,102,178],[9284,2007,4216],[15304,5994,7823]].map(w=>V(w[0],w[1],w[2],76,38)),
+ ...[[3188,102,4013],[3188,4089,6807],[4254,4089,4928],[4254,5004,7493],[4254,9322,14326],[6388,4089,4928],[6388,5004,6553],[6388,6629,7493]].map(w=>H(w[0],w[1],w[2],76,38)),
+ // AddOn (3.5in walls)
+ [7348,7437,7925,14122],[15224,15313,7925,14122],[7348,10189,14033,14122],[12158,15313,14033,14122]
+];
+// doors: hinge [X,Y] on wall centre, wall runs along 'x'|'y', width, dir along (+-1), swing side (+-1), wall t
+const DOORS=[
+ {h:[5917,3188],a:'x',w:813,d:-1,s:-1,t:76},  // bedroom 2 (moved ~a door width off the south wall)
+ {h:[4051,3340],a:'y',w:762,d:1,s:-1,t:76},   // master
+ {h:[4051,7721],a:'y',w:711,d:-1,s:1,t:76},   // master bath, 28in (near the outside wall, parks on it)
+ {h:[7391,4254],a:'x',w:762,d:-1,s:1,t:76},   // hall bath
+ {h:[7600,51],a:'x',w:915,d:1,s:-1,t:102},    // front door (in the model), opens out
+ {h:[16993,7415],a:'y',w:815,d:-1,s:-1,t:102} // door to garage (assumed)
+];
+// bifold closet doors [a0,a1, wall coord, wall runs along, t, fold side +-1]
+const BIFOLDS=[[4394,6248,4051,'y',76,-1]];
+// lowered ceiling (soffit) over the bath counters [X0,X1,Y0,Y1]
+const SOFFITS=[[4089,5183,6426,7036],[5004,6579,4293,4902]];
+const SLIDERS=[[1019,3007,7874,'x',102],[10189,12158,14078,'x',89]];
+// windows [a0,a1, wall coord, along, t]
+const WINS=[[12982,14341,14078,'x',89],[8360,9719,14078,'x',89],[11740,13099,15268,'y',89],[12093,13452,7392,'y',89]];
+// fixtures [X0,X1,Y0,Y1,label]
+const FIX=[
+ [14547,15223,6064,8171,''],[14547,15223,9087,10774,''],[14547,15223,11538,13360,''],[12070,15223,13360,14004,''],
+ [14208,15191,8173,9087,'REF'],[14458,15207,10774,11538,'RANGE'],[13149,13991,13406,13970,'SINK'],[12505,13115,13374,14000,'DW'],
+ [12063,13452,9473,12123,'ISLAND'],[5021,6545,5579,6345,'TUB'],[5004,6579,4293,4851,'VANITY'],[4089,5183,6426,6985,'VANITY'],[5183,5488,6426,7036,'TOWEL'],[6274,7493,6426,7823,''],[5628,6110,6433,7180,'WC'],[6858,7340,5596,6343,'WC'],
+ [7445,7515,10529,11880,''],
+];
+const ROOMS=[
+ ['Bedroom 2',2300,1625,[102,6807,102,3150]],
+ ['Master bedroom',3000,4800,[102,4013,3226,7823]],
+ ['Hall',8150,3550,null],
+ ['Entry',8700,1900,null],
+ ['Closet',4560,5900,null,190],
+ ['Hall bath',7150,4900,null,210],
+ ['Master bath',6560,7420,null,180],
+ ['Great room',9600,6300,null],
+ ['Living room',12000,1900,[9322,16955,102,4216]],
+ ['Mudroom',16300,6050,null,250],
+ ['Family room (AddOn)',9800,10200,[7437,13900,7925,14033]],
+ ['Kitchen',13700,8200,null],
+];
+const R=(b,c)=>`<rect class="${c}" x="${b[2]}" y="${b[0]}" width="${b[3]-b[2]}" height="${b[1]-b[0]}"/>`;
+const T=(X,Y,s,c,extra='')=>`<text class="${c}" x="${Y}" y="${X}" ${extra}>${esc(s)}</text>`;
+function doorSvg(o){const[hx,hy]=o.h;let u=o.a==='x'?[o.d,0]:[0,o.d],v=o.a==='x'?[0,o.s]:[o.s,0];
+ const ex=hx+u[0]*o.w,ey=hy+u[1]*o.w,t=o.t/2+4;
+ const gap=o.a==='x'?[Math.min(hx,ex),Math.max(hx,ex),hy-t,hy+t]:[hx-t,hx+t,Math.min(hy,ey),Math.max(hy,ey)];
+ let pts=[];for(let i=0;i<=12;i++){const a=i/12*Math.PI/2;pts.push((hy+o.w*(Math.cos(a)*u[1]+Math.sin(a)*v[1]))+','+(hx+o.w*(Math.cos(a)*u[0]+Math.sin(a)*v[0])))}
+ return R(gap,'gap')+`<line class="door" x1="${hy}" y1="${hx}" x2="${hy+v[1]*o.w}" y2="${hx+v[0]*o.w}"/><polyline class="door" points="${pts.join(' ')}" style="stroke-width:8"/>`}
+function openSvg([a0,a1,c,al,t],kind){const b=al==='x'?[a0,a1,c-t/2-4,c+t/2+4]:[c-t/2-4,c+t/2+4,a0,a1];
+ let s=R(b,kind==='win'?'win':'gap');
+ const ln=(off)=>al==='x'?`<line class="door" x1="${c+off}" y1="${a0}" x2="${c+off}" y2="${a1}"/>`:`<line class="door" x1="${a0}" y1="${c+off}" x2="${a1}" y2="${c+off}"/>`;
+ if(kind==='win')s+=ln(0);else{s+=(al==='x'?`<line class="door" x1="${c-20}" y1="${a0}" x2="${c-20}" y2="${(a0+a1)/2+60}"/><line class="door" x1="${c+20}" y1="${(a0+a1)/2-60}" x2="${c+20}" y2="${a1}"/>`:'')}
+ return s}
+function bifoldSvg([a0,a1,c,al,t,sd]){const n=4,pw=(a1-a0)/n,k=170*sd;
+ let s=al==='y'?R([c-t/2-4,c+t/2+4,a0,a1],'gap'):R([a0,a1,c-t/2-4,c+t/2+4],'gap'),pts=[];
+ for(let i=0;i<=n;i++){const a=a0+i*pw,o=(i%2)?k:0;pts.push(al==='y'?(a+','+(c+o)):((c+o)+','+a))}
+ return s+`<polyline class="door" points="${pts.join(' ')}"/>`}
+function dimSvg(a0,a1,c,al,txt){ // dimension string; al 'x' = runs along world X
+ if(al==='x')return `<line class="dl" x1="${c}" y1="${a0}" x2="${c}" y2="${a1}"/><line class="dl" x1="${c-120}" y1="${a0}" x2="${c+120}" y2="${a0}"/><line class="dl" x1="${c-120}" y1="${a1}" x2="${c+120}" y2="${a1}"/><text class="dim" transform="translate(${c-90},${(a0+a1)/2}) rotate(-90)">${txt}</text>`;
+ return `<line class="dl" x1="${a0}" y1="${c}" x2="${a1}" y2="${c}"/><line class="dl" x1="${a0}" y1="${c-120}" x2="${a0}" y2="${c+120}"/><line class="dl" x1="${a1}" y1="${c-120}" x2="${a1}" y2="${c+120}"/><text class="dim" x="${(a0+a1)/2}" y="${c-90}">${txt}</text>`}
+function north(x,y){return `<g transform="translate(${x},${y})"><path d="M0,-520L180,120L0,0L-180,120Z" class="wall"/><text class="room" y="460" style="font-size:300px">N</text></g>`}
+function scale(x,y){let s='';for(let i=0;i<5;i++)s+=`<rect x="${x+i*609.6}" y="${y}" width="609.6" height="90" style="fill:${i%2?'var(--sheet)':'var(--ink)'};stroke:var(--ink);stroke-width:12"/>`;
+ return s+`<text class="dim" x="${x}" y="${y+300}">0</text><text class="dim" x="${x+3048}" y="${y+300}">10 ft</text>`}
+function chim(main){let s=R([9855,11659,4293,5080],'chim');for(let i=1;i<9;i++){const yy=9855+i*200;s+=`<line class="hatch" x1="4293" y1="${yy}" x2="5080" y2="${yy}"/>`}
+ s+=main?R([10021,11494,5080,5537],'fix')+T(10757,5320,'HEARTH','fixt'):R([10021,11494,3835,4293],'fix')+T(10757,4060,'HEARTH','fixt');
+ return s+T(10757,4686,'CHIMNEY','fixt','style="font-size:130px;fill:var(--ink)"')}
+
+const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5721.3,4635.7,4724.6],[6483.3,6940.5,4635.7,4724.6],[7804.1,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6667.5,6756.4,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
+
+/* ===================== data ===================== */
+const MF=[9300,7700],RM=[10150,7700],WW=7720,LANE=24;
+const ZONES=[
+ {id:'mb',n:'Master bath',dir:-1,turn:4400,to:[4400,6700],h:1,size:'¾',split:'in the master vanity',sp:[4400,6700]},
+ {id:'hb',n:'Hall bath',dir:-1,turn:5500,to:[5500,4600],h:1,size:'¾',split:'in the hall vanity',sp:[5500,4600]},
+ {id:'bb',n:'Basement bath (future, capped)',dir:-1,turn:5150,to:[5150,7350],h:1,size:'½',split:'capped at the wall for now',sp:null,future:1},
+ {id:'kt',n:'Kitchen (AddOn)',dir:1,turn:13450,to:[13450,13600],h:1,size:'¾',split:'in the sink base',sp:[13450,13600]},
+ {id:'ld',n:'Laundry',dir:1,turn:15300,to:[15300,7600],h:1,size:'¾',split:'in the wall by the washer box',sp:[15300,7600]},
+ {id:'ob',n:'Outdoor (front hose bibb)',dir:1,turn:12000,to:[12000,152],h:0,size:'½',split:'none: one fixture',sp:null},
+];
+const RZ=[ // radiant zones: heated rectangle, minus exclusions; lateral turn X
+ {id:'rm',n:'Master bath',area:[4089,6274,6426,7823],minus:[[4089,5183,6426,6985],[5183,5488,6426,7036]],turn:5600,to:[5600,7100],dir:-1},
+ {id:'rh',n:'Hall bath',area:[5004,7493,4293,6350],minus:[[5021,6545,5579,6345],[5004,6579,4293,4851]],turn:6900,to:[6900,5000],dir:-1},
+ {id:'ra',n:'AddOn',area:[7437,15224,7925,14033],minus:[[14547,15224,7925,14033],[12070,14547,13360,14033],[12063,13452,9473,12123]],turn:10150,to:[10150,8400],dir:0},
+];
+// lanes: north lines and south lines each start at the wall face
+function lanes(){const L=[];let n=0,s=0;
+ for(const z of ZONES){const k=z.dir<0?'n':'s';for(const t of z.h?['c','h']:['c']){L.push({z,t,lane:k==='n'?n++:s++})}}
+ for(const r of RZ.filter(r=>r.dir<0))for(const t of['rs','rr'])L.push({z:r,t,lane:n++,rad:1});
+ return L}
+const LN=lanes();
+const HS=[11000,7300]; // heat-source spot, beside the radiant manifold
+const ISS=[
+ {k:1,t:'Decide: what heats the water',d:1,b:'The furnace can\'t heat these loops. Choices: (a) a small wall-hung condensing boiler, the cleanest, vented in PVC; (b) the water heater through a plate heat exchanger, the cheapest, but then size the heater for both jobs; (c) an electric boiler, with no venting but a big 240 V circuit. Each needs the mixing valve and circulator on H3.',at:[['b',HS[0]+100,HS[1]-600]]},
+ {k:2,t:'Add the circuit to the electrical plan',b:'The circulator and zone controller need a 120 V circuit by the manifold, and the three thermostats need low-voltage wire from each room to the controller. An electric boiler needs its own 240 V circuit. The electrical plan has none of these yet.',at:[['b',RM[0]-450,RM[1]-1050]]},
+ {k:3,t:'Decide: AddOn loops above or below the subfloor',d:1,b:'The AddOn isn\'t built yet, so its loops can go in grooved panels on top of the subfloor, which heat faster and run cooler water, or under it in plates with heavy insulation like the baths.',at:[['m',11000,9000]]},
+ {k:4,t:'Do a heat loss before buying',b:'The 25 Btu/h per ft² here is a planning number. A room-by-room heat loss (ACCA Manual J) sets the water temperature, the loop spacing and the heat-source size. Bath floors often can\'t heat the whole room in the coldest weather, and the furnace covers the rest.',at:[]},
+];
+
+/* ===================== computations ===================== */
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const area=(r)=>{let a=(r.area[1]-r.area[0])*(r.area[3]-r.area[2]);for(const m of r.minus){const x0=Math.max(m[0],r.area[0]),x1=Math.min(m[1],r.area[1]),y0=Math.max(m[2],r.area[2]),y1=Math.min(m[3],r.area[3]);if(x1>x0&&y1>y0)a-=(x1-x0)*(y1-y0)}return a/(FT*FT)};
+const ZD=RZ.map(z=>{const a=area(z),lead=z.id==='ra'?40:30,tube=a*1.5+lead*2,n=Math.max(1,Math.ceil(tube/300));return{z,a,lead,tube,n,q:a*25}});
+
+/* ===================== drawing helpers ===================== */
+const P=a=>'M'+a.map(([X,Y])=>Y+','+X).join('L');
+const tip=s=>`<title>${esc(s)}</title>`;
+function laneY(l){return WW-l.lane*LANE}
+function linePath(l){const z=l.z,y=laneY(l),dx=l.t==='rr'?55:0,x0=RM[0]+(l.t==='rr'?60:-60);return [[x0,RM[1]],[x0,y],[z.turn+dx,y],[z.turn+dx,z.to[1]]]}
+function issSvg(level){let s='';for(const i of ISS)for(const[l,X,Y]of i.at)if(l===level)s+=`<g class="iss L-i">${tip(i.k+' · '+i.t)}<circle cx="${Y}" cy="${X}" r="190"/><text x="${Y}" y="${X}">${i.k}</text></g>`;return s}
+// serpentine loops: runs along Y (in the joist bays) 8 in. apart, skipping excluded areas
+function serp(z,x0,x1){const S=203,m=110,pts=[];let k=0;
+ for(let x=x0+m;x<=x1-m;x+=S){let ya=z.area[2]+m,yb=z.area[3]-m;
+  for(const e of z.minus)if(x>=e[0]-m&&x<=e[1]+m){if(e[2]<=ya+m&&e[3]>ya)ya=Math.max(ya,e[3]+m);else if(e[3]>=yb-m&&e[2]<yb)yb=Math.min(yb,e[2]-m)}
+  if(yb-ya<300)continue;pts.push(...(k++%2?[[x,yb],[x,ya]]:[[x,ya],[x,yb]]))}
+ return pts}
+function loopsSvg(){let s='';
+ for(const d of ZD){const z=d.z,b=z.area;let cut='';for(const m of z.minus)cut+=R(m,'gap').replace('class="gap"','style="fill:var(--sheet);opacity:.8"');
+  s+=`<g>${tip(`Heated floor — ${z.n}: about ${Math.round(d.a)} ft²`)}${R(b,'rz')}${cut}</g>`;
+  const w=(b[1]-b[0])/d.n;
+  for(let i=0;i<d.n;i++){const p=serp(z,b[0]+i*w,b[0]+(i+1)*w);if(!p.length)continue;
+   let lead=[];if(z.id==='ra'){const ex=RM[0]+(i-1)*140;lead=[[ex,7925],[ex,b[2]+80],[p[0][0],b[2]+80]]}else lead=[z.to];
+   s+=`<g class="L-r">${tip(`Loop ${z.n}${d.n>1?' '+(i+1):''}: about ${Math.round(d.tube/d.n/10)*10} ft of ½ in. PEX with oxygen barrier`)}<path class="pr" style="stroke-width:18;stroke-dasharray:none" d="${P([...lead,...p])}"/></g>`}}
+ return s}
+
+/* ===================== H1 main ===================== */
+function drawMain(){let s='';
+ s+=R([7348,15313,7925,14122],'fix').replace('class="fix"','class="fix" style="fill:none;stroke-dasharray:80 60"');
+ s+=loopsSvg();
+ s+=MW.map(w=>R(w,'wall')).join('');
+ s+=DOORS.map(doorSvg).join('')+SLIDERS.map(o=>openSvg(o,'slide')).join('')+WINS.map(o=>openSvg(o,'win')).join('');
+ s+=FIX.map(f=>R(f,'fix')+(f[4]?T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt',f[4]==='TOWEL'?'style="font-size:95px" transform="rotate(-90 '+((f[2]+f[3])/2)+' '+((f[0]+f[1])/2)+')"':''):'')).join('');
+ s+=BIFOLDS.map(bifoldSvg).join('')+T(7300,7330,'SHOWER','fixt')+chim(true);
+ for(const[n,X,Y,b,fs]of ROOMS)s+=T(X,Y,n,'room',fs?`style="font-size:${fs}px"`:'');
+ for(const l of LN.filter(l=>l.rad))s+=`<g class="L-r">${tip(`Radiant ${l.t==='rs'?'supply':'return'} — ${l.z.n}, from the manifold up the wet wall`)}<path class="pr" style="stroke-width:18" d="${P(linePath(l))}"/></g>`;
+ s+=`<g>${tip('Radiant manifold, in the basement below (H2 and H3)')}<rect x="${RM[1]-60}" y="${RM[0]-300}" width="132" height="600" style="fill:var(--sheet);stroke:var(--rad);stroke-width:16;stroke-dasharray:50 40"/></g>`+T(RM[0],RM[1]-150,'radiant manifold (basement)','lr','style="text-anchor:end;font-size:120px"');
+ for(const d of ZD)s+=T((d.z.area[0]+d.z.area[1])/2+(d.z.id==='ra'?-1400:0),d.z.id==='rh'?5300:d.z.id==='rm'?7150:11000,`${Math.round(d.a)} ft² · ${d.n} loop${d.n>1?'s':''}`,'lr','style="text-anchor:middle;font-size:'+(d.z.id==='ra'?200:120)+'px"');
+ s+=issSvg('m');
+ s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(15600,-150)+scale(10500,16600);
+ const el=document.getElementById('main');el.setAttribute('viewBox','-1100 -1000 16700 19700');el.innerHTML=s}
+
+/* ===================== H2 basement ===================== */
+function drawBase(){let s='';const t=152.4;
+ s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
+ s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'FURNACE','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
+ s+=chim(false);
+ s+=BW.map(w=>R(w,'wall')).join('');
+ s+=T(8000,5300,'Utility','room','style="font-size:240px"')+T(9500,2000,'Basement (open)','room')+T(14200,6900,'Laundry','room','style="font-size:200px;text-anchor:end"');
+ // water manifold for context
+ s+=`<g class="L-c">${tip('PEX water manifold (plumbing plan)')}<rect x="${MF[1]-60}" y="${MF[0]-380}" width="132" height="760" style="fill:var(--sheet);stroke:var(--mute);stroke-width:20"/></g>`+T(MF[0],MF[1]-130,'water manifold','ann','style="text-anchor:middle;font-size:120px" transform="rotate(-90 '+(MF[1]-130)+' '+MF[0]+')"');
+ // leaders
+ for(const l of LN.filter(l=>l.rad))s+=`<g class="L-r">${tip(`Radiant ${l.t==='rs'?'supply':'return'} — ${l.z.n}`)}<path class="pr" style="stroke-width:18" d="${P(linePath(l))}"/></g>`;
+ const ra=ZD.find(d=>d.z.id==='ra');for(let i=0;i<ra.n;i++){const ex=RM[0]+(i-1)*140;s+=`<g class="L-r">${tip(`AddOn loop ${i+1}: supply and return east through the rim`)}<path class="pr" d="${P([[ex,RM[1]+70],[ex,7925]])}"/></g>`}
+ // manifold and heat source
+ s+=`<g class="sym L-r">${tip('Radiant manifold: supply with a flow meter per loop, return with a balancing valve and actuator per loop')}<rect x="${RM[1]-60}" y="${RM[0]-300}" width="132" height="600"/><path class="mr" d="M${RM[1]},${RM[0]-250}L${RM[1]},${RM[0]+250}"/></g>`;
+ s+=`<g>${tip('Heat source spot: boiler, heat exchanger or electric boiler, with the mixing valve and circulator (decision 1)')}<rect x="${HS[1]-350}" y="${HS[0]-250}" width="600" height="500" style="fill:none;stroke:var(--rad);stroke-width:20;stroke-dasharray:70 50"/></g>`;
+ s+=T(RM[0]+400,RM[1]-100,'radiant manifold','lr','style="text-anchor:end;font-size:120px"')+T(HS[0]+420,HS[1]-50,'heat source','lr','style="text-anchor:middle;font-size:130px"');
+ s+=T(3300,WW-260,'wet wall: leaders in the joist holes with the water lines','lr','style="text-anchor:middle;font-size:120px" transform="rotate(-90 '+(WW-260)+' 3300)"');
+ s+=T(RM[0]-420,8050,'AddOn loops ↗','lr','style="font-size:130px;text-anchor:end" transform="rotate(-90 8050 '+(RM[0]-420)+')"');
+ s+=issSvg('b');
+ s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(8650,-150)+scale(500,17500);
+ const el=document.getElementById('base');el.setAttribute('viewBox','-1100 -1000 10150 19200');el.innerHTML=s}
+
+/* ===================== H3 hookup ===================== */
+function drawHook(){let s='';
+ const Lp=(pts,c,st='')=>`<path d="M${pts.map(p=>p.join(',')).join('L')}" style="fill:none;stroke:${c};stroke-width:4;${st}"/>`;
+ const tx=(x,y,t,c='',a='')=>`<text class="${c}" x="${x}" y="${y}" ${a}>${esc(t)}</text>`;
+ const box=(x,y,w,h,t,d='')=>`<rect class="bx${d?' dash':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`+tx(x+w/2,y+h/2+5,t,'t','text-anchor="middle"');
+ const valve=(x,y)=>`<path class="vl" d="M${x-9},${y-7}L${x+9},${y+7}L${x+9},${y-7}L${x-9},${y+7}Z" style="fill:var(--sheet)"/>`;
+ const H='var(--hot)',Rt='var(--rad)',C='var(--cold)';
+ s+=`<rect x="10" y="20" width="1240" height="40" style="fill:var(--fix);stroke:var(--line)"/>`+tx(20,14,'joists: bath leaders go north along the wet wall, AddOn leaders east through the rim','m');
+ s+=`<line x1="10" y1="580" x2="1250" y2="580" style="stroke:var(--ink);stroke-width:3"/>`+tx(1250,596,'slab','m','text-anchor="end"');
+ // heat source
+ s+=box(30,300,170,200,'heat source','d')+tx(115,430,'boiler, heat exchanger,','m','text-anchor="middle"')+tx(115,448,'or electric (decision 1)','m','text-anchor="middle"');
+ // supply path: source -> air separator -> circulator -> mixing valve -> supply manifold
+ s+=Lp([[200,340],[300,340]],H)+box(300,320,70,40,'air sep.')+Lp([[370,340],[440,340]],H);
+ s+=`<circle cx="470" cy="340" r="26" class="bx"/><path d="M458,328L486,340L458,352Z" style="fill:var(--ink)"/>`+tx(470,390,'circulator','m','text-anchor="middle"');
+ s+=Lp([[496,340],[580,340]],H)+box(580,316,90,48,'mixing')+tx(625,300,'≈110 °F to the floors','m','text-anchor="middle"');
+ s+=Lp([[670,340],[760,340],[760,230]],Rt);
+ // expansion tank and relief on the supply
+ s+=Lp([[335,320],[335,270]],'var(--ink)','stroke-width:1.5')+`<ellipse class="bx" cx="335" cy="245" rx="26" ry="24"/>`+tx(335,205,'expansion tank','m','text-anchor="middle"');
+ s+=tx(115,290,'relief valve, 30 psi','m','text-anchor="middle"');
+ // manifolds: supply on top, return below
+ const nL=sum(ZD,d=>d.n);const xs=[...Array(nL).keys()].map(i=>820+i*70);
+ s+=`<rect class="cu" x="745" y="221" width="${nL*70+60}" height="18" rx="4" style="fill:var(--rad);opacity:.85"/>`+tx(735,200,'supply manifold: flow meter per loop','t','text-anchor="end"');
+ s+=`<rect class="cu" x="745" y="431" width="${nL*70+60}" height="18" rx="4" style="fill:var(--rad);opacity:.55"/>`+tx(745,478,'return manifold: balancing valve and actuator per loop','t');
+ let k=0;for(const d of ZD)for(let i=0;i<d.n;i++){const x=xs[k++],nm=d.z.n+(d.n>1?' '+(i+1):'');
+  s+=Lp([[x,221],[x,60]],Rt)+`<rect class="bx" x="${x-7}" y="180" width="14" height="28"/>`;
+  s+=Lp([[x+22,431],[x+22,60]],Rt,'stroke-dasharray:6 4')+valve(x+22,405)+`<rect class="bx" x="${x+15}" y="372" width="14" height="14"/>`;
+  s+=`<text transform="translate(${x+14},170) rotate(-90)" style="font-size:13px">${esc(nm)}</text>`}
+ s+=tx(1150,380,'actuator','m')+tx(1130,195,'flow meter','m');
+ // return to the mixing valve and source
+ s+=Lp([[745,440],[625,440],[625,364]],Rt,'stroke-dasharray:6 4')+Lp([[625,440],[200,440]],Rt,'stroke-dasharray:6 4')+tx(420,432,'return','m','text-anchor="middle"');
+ // purge valves
+ s+=valve(745+nL*70+60+14,230)+valve(745+nL*70+60+14,440)+tx(745+nL*70+60+28,235,'purge','m')+tx(745+nL*70+60+28,445,'purge','m');
+ // fill line
+ s+=Lp([[20,540],[470,540],[470,440]],C)+valve(120,540)+box(170,522,120,36,'backflow prev.')+box(330,522,90,36,'fill valve')+tx(20,566,'cold from the water service','m')+tx(375,574,'set ≈12 psi','m','text-anchor="middle"');
+ document.getElementById('hk').innerHTML=s}
+
+/* ===================== details, sizing, lists ===================== */
+function drawJoists(){let b='';for(let i=0;i<4;i++){b+=`<rect class="wood" x="${40+i*192}" y="54" width="18" height="108"/>`}
+ b+=`<rect class="plate" x="62" y="54" width="170" height="3"/>`;for(const x of[100,150,200])b+=`<circle class="r" cx="${x}" cy="60" r="5"/>`;b+=`<rect class="ins" x="62" y="100" width="170" height="60"/><text class="m" x="147" y="135" text-anchor="middle">insulation</text>`;
+ b+=`<circle class="w" cx="340" cy="118" r="14"/>`;
+ b+=`<circle class="c" cx="520" cy="70" r="6"/><circle class="h" cx="540" cy="70" r="6"/><circle class="c" cx="560" cy="70" r="6"/>`;
+ document.getElementById('radjoists').innerHTML=b;
+ document.getElementById('jnotes').innerHTML=[
+  '<b>Tubing</b> is ½ in. PEX with an oxygen barrier (PEX-AL-PEX, or PEX-A with EVOH). Without the barrier, oxygen gets in and rusts the iron parts of the system.',
+  '<b>Loops</b> stay under about 300 ft each, leaders included, and about the same length, so they balance. Run two passes per joist bay, 8 in. apart, in aluminum plates under the subfloor.',
+  '<b>Insulate below</b> every heated bay (R-19 here), or the heat goes down into the basement ceiling.',
+  '<b>Keep clear</b> of the toilet flanges, the tub and shower drains and the vanity drains: the bays with drains stay unheated (H4 figure).',
+  '<b>Pressure-test</b> the loops with air or water before the plates and insulation go on, and leave them under pressure while the floor is finished, so a nail through a tube shows up.',
+ ].map(t=>`<li>${t}</li>`).join('')}
+function drawSizing(){
+ let r=`<table><thead><tr><th>Zone</th><th>Heated ft²</th><th>Tubing at 8 in.</th><th>Loops</th><th>Heat, Btu/h</th></tr></thead><tbody>`;
+ for(const d of ZD)r+=`<tr><td>${d.z.n}</td><td class="n">${Math.round(d.a)}</td><td class="n">${Math.round(d.tube/10)*10} ft</td><td class="n">${d.n}</td><td class="n">${Math.round(d.q/100)*100}</td></tr>`;
+ const tot=sum(ZD,d=>d.q),lp=sum(ZD,d=>d.n),tu=sum(ZD,d=>d.tube);
+ r+=`</tbody></table><p class="note">About ${Math.round(tot/1000)}k Btu/h at 25 Btu/h per ft², with ${lp} loops and ${Math.round(tu/50)*50} ft of ½ in. tubing, leaders included. The master-bath shower floor is left out; it can be added. The baths are heated from below with plates in the joist bays.</p>`;
+ document.getElementById('rad').innerHTML=r;
+ const gpmF=tot/(500*20);
+ document.getElementById('src').innerHTML=`<div class="big">${Math.round(tot/1000)}k Btu/h</div><p class="note" style="margin:2px 0 10px">floor load, about ${gpmF.toFixed(1)} gpm at a 20 °F drop</p><p>That is small next to any boiler: the smallest wall-hung condensing boilers turn down to about this. A water heater through a heat exchanger also covers it, if the heater is sized for showers and heat together. An electric boiler this size draws about ${Math.round(tot/3.412/240)} A at 240 V (${(tot/3412).toFixed(1)} kW).</p>`}
+function drawLists(){
+ const rows=[];for(const d of ZD){const l=d.z.id==='ra'?'east through the rim':'north along the wet wall';for(let i=0;i<d.n;i++)rows.push(`<tr><td class="n">${rows.length+1}</td><td>${esc(d.z.n)}</td><td class="n">${Math.round(d.tube/d.n/10)*10} ft</td><td>${l}</td></tr>`)}
+ document.querySelector('#loops tbody').innerHTML=rows.join('');
+ document.getElementById('loopnote').textContent=`${rows.length} loops on one manifold. The two bath pairs take wet-wall lanes 7 to 10, just west of the 6 water lines that run north (plumbing plan). The AddOn loops leave east through the rim.`;
+ document.getElementById('figs').innerHTML=[['',RZ.length,'heated zones'],['',Math.round(sum(ZD,d=>d.a)),'ft² of heated floor'],['',sum(ZD,d=>d.n),'loops'],['',Math.round(sum(ZD,d=>d.tube)/50)*50+' ft','of ½ in. tubing'],['',Math.round(sum(ZD,d=>d.q)/1000)+'k','Btu/h at the floors'],['a',ISS.filter(i=>!i.d).length,'to do'],['',ISS.filter(i=>i.d).length,'to decide']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
+ document.getElementById('fixlist').innerHTML=ISS.map(i=>`<li class="${i.d?'d':''}"><span class="k">${i.k}</span><span><b>${esc(i.t)}</b>${esc(i.b)}</span></li>`).join('');
+ const sv=(inner,vb='-330 -280 660 560')=>`<svg viewBox="${vb}" class="plan">${inner}</svg>`,ln=(c,w='')=>`<path class="${c}" d="M-300,0L300,0" ${w}/>`;
+ document.getElementById('legend').innerHTML=[[`<rect class="rz" x="-280" y="-200" width="560" height="400"/>`,'Heated floor zone'],[ln('pr','style="stroke-width:30;stroke-dasharray:none"'),'Loop, ½ in. PEX, 8 in. on center'],[ln('pr'),'Leader, supply or return'],[`<g class="sym"><rect x="-66" y="-260" width="132" height="520"/><path class="mr" d="M0,-220L0,220"/></g>`,'Radiant manifold'],[`<rect x="-250" y="-200" width="500" height="400" style="fill:none;stroke:var(--rad);stroke-width:24;stroke-dasharray:70 50"/>`,'Heat source (to decide)'],[`<g class="iss"><circle cx="0" cy="0" r="190"/><text x="0" y="0">1</text></g>`,'Decision or to-do']].map(([g,t])=>`<div>${sv(g)}${esc(t)}</div>`).join('')}
+
+drawMain();drawBase();drawHook();drawJoists();drawSizing();drawLists();
+
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));document.body.classList.toggle('off-'+b.dataset.l,!on)}));
+const zb=[...document.querySelectorAll('[data-z]')];
+function zoom(z){for(const b of zb)b.setAttribute('aria-pressed',String(b.dataset.z===String(z)));for(const id of['main','base'])document.getElementById(id).style.width=(z*100)+'%'}
+zb.forEach(b=>b.addEventListener('click',()=>zoom(b.dataset.z)));zoom(1);
+}
+</script>
+</body>
+</html>
