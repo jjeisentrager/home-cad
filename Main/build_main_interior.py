@@ -26,7 +26,7 @@ bath counters and the master-bath towel closet.
   Soffit_*         lowered ceiling over each bath counter for the vanity lights:
                    84" AFF bottom, 24" deep, full counter length.
   Shower_*         master shower, 48" x 55" tiled, across the south end of the
-                   master bath over the existing shower drain stub; curb, glass
+                   master bath, linear drain along the south wall; curb, glass
                    panel + 24" glass door, valve and head on the south wall.
 
 Coordinates: world X/Y (mm); Z is Main-assembly local, where the subfloor top
@@ -148,8 +148,8 @@ items.append(("Soffit_Master", box(MC_X0, MC_X1, Y_WET_N, Y_WET_N + SOFFIT_D, SO
 items.append(("Soffit_Hall", box(X_HB_W, X_HB_W + 62 * IN, Y_HALL_S, Y_HALL_S + SOFFIT_D, SOFFIT_Z, CEIL), CEILC))
 
 # --- master shower: 48" x 55" tiled shower across the south end of the bath --
-# Built around the existing shower drain stub (S-trap inlet, DrainAssembly
-# "STrap") at world (6705, 6968). The curb starts 16" off the toilet
+# Linear drain along the south wall; its outlet and P-trap replace the old
+# S-trap stub that sat at world (6705, 6968). The curb starts 16" off the toilet
 # centreline (>= 15" side clearance). Entry from the walkway in front of the
 # toilet through a 24" glass door at the outside-wall end; fixed glass panel
 # behind it. Valve + head on the interior south wall (not the exterior wall).
@@ -159,14 +159,21 @@ SH_Y0 = Y_WET_N                 # wet wall face
 SH_Y1 = 7823.2                  # exterior wall inner face
 CURB_W, CURB_H = 4.0 * IN, 4.5 * IN
 TILE = 0.5 * IN
-DRAIN = (6705.0, 6968.0)
+DRAIN = (7440.0, 6765.0)        # linear-drain outlet (was the S-trap stub at 6705, 6968)
 GRAY = (0.80, 0.80, 0.78)
 GLASS = (0.75, 0.88, 0.92)
 CHROME = (0.70, 0.72, 0.75)
 cx = SH_X0 + CURB_W
 items.append(("Shower_Curb", box(SH_X0, cx, SH_Y0, SH_Y1, FLOOR, FLOOR + CURB_H), GRAY))
 items.append(("Shower_Floor", box(cx, SH_X1, SH_Y0, SH_Y1, FLOOR, FLOOR + 1.0 * IN), GRAY))
-items.append(("Shower_Drain", Part.makeCylinder(55.0, 3.0, App.Vector(DRAIN[0], DRAIN[1], FLOOR + 1.0 * IN)), CHROME))
+# linear drain along the south wall (48" x 2.5" channel, grate flush with the
+# tile), end outlet at (7440, 6765) over the P-trap in Drain/DrainAssembly
+# (master_shower_linear_drain.py). The floor slopes one way, toward this wall.
+LD_X, LD_W, LD_L = 7440.0, 2.5 * IN, 48 * IN
+LD_Y0 = (SH_Y0 + SH_Y1) / 2 - LD_L / 2
+items.append(("Shower_LinearDrain", Part.makeCompound([
+    box(LD_X - LD_W / 2, LD_X + LD_W / 2, LD_Y0, LD_Y0 + LD_L, FLOOR + 1.0 * IN, FLOOR + 1.0 * IN + 3.0),
+    Part.makeCylinder(30.0, 1.0 * IN, App.Vector(DRAIN[0], DRAIN[1], FLOOR))]), CHROME))
 TH = FLOOR + 84 * IN
 items.append(("Shower_Tile", Part.makeCompound([
     box(cx, SH_X1 - TILE, SH_Y0, SH_Y0 + TILE, FLOOR + 1.0 * IN, TH),        # wet wall
