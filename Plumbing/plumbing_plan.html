@@ -57,6 +57,7 @@ section{margin:0 0 28px}
 .fixes .k{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--sheet);font-weight:700;display:grid;place-items:center;font-size:15px}
 .fixes b{display:block}
 .fixes .d .k{background:none;color:var(--ink);border:2px solid var(--ink)}
+.fixes .tag{font-style:normal;font-weight:600;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-left:6px;white-space:nowrap}
 /* svg plan */
 .wall{fill:var(--ink)}
 .gap{fill:var(--sheet)}
@@ -230,7 +231,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 
 <section class="sheet" id="mfsheet">
   <header><h2>P5 — PEX manifold hookup</h2><span>Utility-room east wall, seen from the room. The ManaBloc, its lines and the joists are to scale; the heater and the service are schematic.</span></header>
-  <div class="scroll" style="padding:8px 16px"><svg class="jx mf" id="mf" viewBox="0 0 1260 800" role="img" aria-label="Manifold hookup, drawn as the wall will look: a vertical Viega ManaBloc on a plywood backer, with 8 hot ports and then one cold port down its left side and 9 cold ports down its right side. The room lines leave the sides, sweep up the wall into the joists and turn north or south. The heater's hot comes up through the joists and down into the top hot inlet; the 1 in. service comes into the bottom cold inlet, with a tee to the heater."></svg></div>
+  <div class="scroll" style="padding:8px 16px"><svg class="jx mf" id="mf" viewBox="0 0 1260 800" role="img" aria-label="Manifold hookup, drawn as the wall will look. The service comes from Room C (meter, main shutoff, PRV, expansion tank) through a water softener, then tees to the heater and enters the ManaBloc: a vertical Viega ManaBloc on a plywood backer, with 8 hot ports and then one cold port down its left side and 9 cold ports down its right side. The room lines leave the sides, sweep up the wall into the joists and turn north or south. The heater's hot comes up through the joists and down into the top hot inlet; the 1 in. service comes into the bottom cold inlet, with a tee to the heater."></svg></div>
   <div class="cards">
     <div class="card"><h3>Ports</h3><div class="scroll"><table id="ports"><thead><tr><th>Port</th><th>Line</th><th>Side</th><th>Adapter and line</th><th>Splitter</th></tr></thead><tbody></tbody></table></div><p class="note" id="portnote"></p></div>
     <div class="card"><h3>Parts</h3><div class="scroll"><table id="mfparts"><thead><tr><th>Part</th><th>Qty</th><th>Notes</th></tr></thead><tbody>
@@ -239,9 +240,10 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
       <tr><td>Hot supply adapter, ¾ in. PEX × 1 in. ManaBloc supply</td><td class="n">1</td><td>e.g. Viega 50141 (crimp) or 49414 (press).</td></tr>
       <tr><td>Cold supply adapter, 1 in.</td><td class="n">1</td><td>Bring the cold in at 1 in. (see the velocity note). Pick the 1 in. supply adapter Viega lists for this unit.</td></tr>
       <tr><td>½ × ¾ in. PEX couplings</td><td class="n">8</td><td>Right after the port adapter on each ¾ in. room line: master bath, hall bath, kitchen and laundry, hot and cold.</td></tr>
-      <tr><td>1 in. full-port ball valve</td><td class="n">1</td><td>Main shutoff, right after the meter (MRC P2903.9.1).</td></tr>
+      <tr><td>1 in. full-port ball valve</td><td class="n">1</td><td>Main shutoff in Room C, right after the meter (MRC P2903.9.1).</td></tr>
       <tr><td>Pressure-reducing valve, 1 in., ASSE 1003</td><td class="n">0–1</td><td>Only if the static pressure is over 80 psi (MRC P2903.3.1). Test at a hose bibb with a gauge first.</td></tr>
-      <tr><td>Thermal expansion tank, potable</td><td class="n">0–1</td><td>On the heater's cold inlet, if a PRV or a check valve makes the system closed (MRC P2903.4). Pre-charge it to the house pressure.</td></tr>
+      <tr><td>Thermal expansion tank, potable</td><td class="n">1</td><td>On the cold main in Room C, after the PRV (MRC P2903.4). Pre-charge it to the house pressure.</td></tr>
+      <tr><td>Water softener, 1 in. connections, with bypass valve</td><td class="n">1</td><td>In the utility room, ahead of the heater tee and the ManaBloc, so hot and cold are both softened. Drain it to the sump pit through an air gap. Size it from a hardness test and the household's use.</td></tr>
       <tr><td>¾ in. ball valves</td><td class="n">2</td><td>Heater cold inlet and hot outlet, so the heater can be serviced without draining the manifolds.</td></tr>
       <tr><td>Copper crimp rings, crimp tool, go/no-go gauge</td><td class="n">—</td><td>For crimp adapters and fittings (ASTM F1807). The tool and rings must match them. Gauge every ring. Use press tools instead if you pick press adapters.</td></tr>
       <tr><td>¾ in. plywood backer, 2 × 3 ft</td><td class="n">1</td><td>Painted, fastened to the wall. Mount the ManaBloc and clip the lines to it.</td></tr>
@@ -252,7 +254,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
     <li><b>Why ½ in. ports on ¾ in. lines.</b> ManaBloc ports are ½ in. The port and its valve are only a few inches long, so they cost little pressure. The ¾ in. line after the coupling is what keeps a 40–60 ft run from starving a shower.</li>
     <li><b>Cold supply size.</b> <span id="mfvel"></span></li>
     <li><b>Mounting.</b> Mount the ManaBloc upright on a plywood backer anchored to the east foundation wall, with its top 60 in. above the slab (Viega: 4–6 ft), between the furnace and the laundry lines. It stays open or behind an access panel: the valves must stay accessible, and Viega forbids covering it (MRC P2903.8).</li>
-    <li><b>Lines up.</b> Each line leaves its port sideways, sweeps up the backer and the wall, and turns north or south in the joists along the wet wall (P2 and the bundle table). Keep the bends no tighter than Viega's minimum (about 6 times the tube's outside diameter: 4 in. for ½ in., 5¼ in. for ¾ in.) or use bend supports, and clip the lines to the backer. The outer lines turn lower in the joists, so the only crossings are where the lines cross the middle. P5 spreads the runs in the joists out for clarity; the real holes are in figure 1 on P2.</li><li><b>Hot and cold supply.</b> The heater's hot comes up into the joists, over, and down into the hot inlet at the top. Viega wants at least 36 in. of tube between the heater and a ManaBloc mounted above it. The service comes into the cold inlet at the bottom; the top cold connection is capped (Viega cap 53601).</li>
+    <li><b>Lines up.</b> Each line leaves its port sideways, sweeps up the backer and the wall, and turns north or south in the joists along the wet wall (P2 and the bundle table). Keep the bends no tighter than Viega's minimum (about 6 times the tube's outside diameter: 4 in. for ½ in., 5¼ in. for ¾ in.) or use bend supports, and clip the lines to the backer. The outer lines turn lower in the joists, so the only crossings are where the lines cross the middle. P5 spreads the runs in the joists out for clarity; the real holes are in figure 1 on P2.</li><li><b>Hot and cold supply.</b> The heater's hot comes up into the joists, over, and down into the hot inlet at the top. Viega wants at least 36 in. of tube between the heater and a ManaBloc mounted above it. The service, from Room C through the softener, comes into the cold inlet at the bottom; the top cold connection is capped (Viega cap 53601).</li>
     <li><b>Before the walls close.</b> Test every line at the working pressure or higher with water (MRC P2503.7), with the valves open and the fixture stubs capped. Flush each line before the fixtures go on. Check each test and the PRV need with the inspector.</li>
     <li><b>Radiant heating.</b> Its manifold sits beside these, and its fill line tees off the cold service through a backflow preventer. See the <a href="https://claude.ai/artifact/CEf4ASVMph8y9J9cESZiCV">heating plan</a>.</li>
   </ul>
@@ -283,7 +285,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
       <li><b>Placed by this plan:</b> the manifold model (Viega ManaBloc 49615, P5; any valved PEX manifold with enough ports works), the manifold position along the wall, the routes from each splitter to its fixtures, the splitter spots, the radiant manifold, the washer box, the ice-maker box and the hose bibb. The 3 in. main vent stack is drawn in the northwest corner of the master shower; the model still has it at X 6549, Y 6513, so move it in the CAD.</li>
     </ul>
     <ul>
-      <li><b>Assumed, not modeled:</b> where the water service and the gas meter come in (both drawn on the west wall, the street side) and the appliance gas ratings (nameplates win). Also how the existing sewer leaves the house (fix 4).</li>
+      <li><b>Assumed, not modeled:</b> exactly where on the west wall the water service and the gas come in (the water meter, shutoff and expansion tank are in Room C; the spots are drawn where assumed) and the appliance gas ratings (nameplates win). Also how the existing sewer leaves the house (fix 4).</li>
       <li><b>Code:</b> the Michigan Residential Code governs this house. Section numbers quote it (MRC) or the Michigan Plumbing Code (MPC, <code>code/Michigan-Plumbing-Code-2021-reference.md</code>), whose sizing tables match. The gas sizing uses the MRC Schedule 40 table for under 2 psi and a 0.5 in. w.c. drop. Check every number with the inspector before the permit.</li>
     </ul>
   </div>
@@ -377,12 +379,12 @@ const FX=[
  {id:'hw',n:'Water closet',room:'Hall bath',lv:'m',d:[7099,6070],s:[6960,6300],c:1,h:0,dfu:3,trap:'built in',drain:'3 in. (model)',wsfu:2.2,vent:'wet vent of the bathroom group; confirm',st:'ok',z:'hb'},
  {id:'ml',n:'Lavatory',room:'Master bath',lv:'m',d:[4980,6660],s:[4880,6560],pd:[4980,6500],pc:[4770,6500],ph:[5190,6500],c:1,h:1,dfu:1,trap:'1¼ in.',drain:'2 in. (model)',wsfu:.7,vent:'2 in. up the wall (model)',st:'ok',z:'mb'},
  {id:'mw',n:'Water closet',room:'Master bath',lv:'m',d:[5869,6785],s:[5720,6480],c:1,h:0,dfu:3,trap:'built in',drain:'3 in. (model)',wsfu:2.2,vent:'wet vent of the bathroom group; confirm',st:'ok',z:'mb'},
- {id:'ms',n:'Shower',room:'Master bath',lv:'m',d:[7440,6765],s:[7540,7125],pc:[7560,6990],ph:[7560,7260],c:1,h:1,dfu:2,trap:'2 in. P-trap',drain:'48 in. linear drain along the south wall, end outlet',wsfu:1.4,vent:'2 in. in the wet wall',st:'fix',z:'mb',note:'Linear drain along the south wall replaces the S-trap (fix 2).'},
- {id:'ks',n:'Kitchen sink',room:'Kitchen (AddOn)',lv:'a',d:[13570,13688],s:[13570,13880],pc:[13250,13900],ph:[13850,13900],c:1,h:1,dfu:2,trap:'1½ in.',drain:'2 in. (model)',wsfu:1.4,vent:'1½ in. up the wall to the attic (model)',st:'fix',z:'kt',note:'Modeled with an S-trap (fix 1).'},
+ {id:'ms',n:'Shower',room:'Master bath',lv:'m',d:[7440,6765],s:[7540,7125],pc:[7560,6990],ph:[7560,7260],c:1,h:1,dfu:2,trap:'2 in. P-trap',drain:'48 in. linear drain along the south wall, end outlet',wsfu:1.4,vent:'2 in. in the wet wall',st:'ok',z:'mb',note:'Linear drain along the south wall replaces the S-trap (fix 2).'},
+ {id:'ks',n:'Kitchen sink',room:'Kitchen (AddOn)',lv:'a',d:[13570,13688],s:[13570,13880],pc:[13250,13900],ph:[13850,13900],c:1,h:1,dfu:2,trap:'1½ in. P-trap',drain:'2 in.',wsfu:1.4,vent:'1½ in. in the east wall north of the window, up to the attic',st:'ok',z:'kt',note:'P-trap and arm to the wall vent replace the modeled S-trap (fix 1).'},
  {id:'dw',n:'Dishwasher',room:'Kitchen (AddOn)',lv:'a',d:null,s:[12810,13880],c:0,h:1,dfu:0,trap:'—',drain:'high loop to the sink tailpiece (model)',wsfu:1.4,vent:'—',st:'ok',z:'kt',note:'Counted with the sink for DFU.'},
  {id:'rf',n:'Refrigerator ice and water',room:'Kitchen (AddOn)',lv:'a',d:null,s:[15130,8630],c:1,h:0,dfu:0,trap:'—',drain:'—',wsfu:0,vent:'—',st:'add',z:'kt',note:'Recessed ice-maker box with a quarter-turn stop.'},
- {id:'lt',n:'Laundry sink',room:'Laundry',lv:'b',d:[14977,7440],s:[14977,7690],pc:[14790,7740],ph:[15010,7740],c:1,h:1,dfu:2,trap:'1½ in.',drain:'2 in. on the slab (model)',wsfu:1.4,vent:'none modeled',st:'fix',z:'ld',note:'No vent (fix 5).'},
- {id:'cw',n:'Clothes washer',room:'Laundry',lv:'b',d:[15637,7700],s:[15637,7740],pc:[15520,7740],ph:[15770,7740],c:1,h:1,dfu:2,trap:'2 in.',drain:'2 in. standpipe in a washer box',wsfu:1.4,vent:'shared with the laundry sink',st:'add',z:'ld',note:'Washer box with hammer arrestors (fix 5).'},
+ {id:'lt',n:'Laundry sink',room:'Laundry',lv:'b',d:[14977,7440],s:[14977,7690],pc:[14777,7740],ph:[15177,7740],c:1,h:1,dfu:2,trap:'1½ in.',drain:'2 in. on the slab (model)',wsfu:1.4,vent:'air admittance valve at the wall',st:'ok',z:'ld',note:'Vent tee at the wall with an AAV (fix 5).'},
+ {id:'cw',n:'Clothes washer',room:'Laundry',lv:'b',d:[15637,7700],s:[15637,7740],pc:[15520,7740],ph:[15770,7740],c:1,h:1,dfu:2,trap:'2 in.',drain:'2 in. standpipe in a washer box',wsfu:1.4,vent:'shares the laundry AAV',st:'add',z:'ld',note:'Recessed washer box with hammer arrestors; its arm joins the laundry vent tee (fix 5).'},
  {id:'fd',n:'Floor drain and sump pit',room:'Utility',lv:'b',d:[7315,7112],s:null,c:0,h:0,dfu:2,trap:'2 in.',drain:'existing pit with a sump pump, lifting into the building drain',wsfu:0,vent:'needed if it takes the laundry (fix 4)',st:'fix',z:'',note:'Takes the floor drain and the laundry; the pump lifts them up the 2 in. pipe into the building drain (fix 4).'},
  {id:'hb',n:'Hose bibb, front',room:'West wall',lv:'b',d:null,s:[12000,152],c:1,h:0,dfu:0,trap:'—',drain:'—',wsfu:2.5,vent:'—',st:'add',z:'ob',note:'Frost-free, with a vacuum breaker.'},
  {id:'bl',n:'Lavatory',room:'Basement bath',lv:'b',d:[5250,5500],s:[5150,5500],c:1,h:1,dfu:1,trap:'1¼ in.',drain:'under the slab (route decided with fix 4)',wsfu:.7,vent:'to the stack, or an AAV',st:'future',z:'bb'},
@@ -432,25 +434,28 @@ const DW=[
  {lv:'m',n:'Master shower: 2 in. P-trap and arm west to the vent tee under the wet wall',sz:2,p:[[7440,6765],[7440,6385]]},
  {lv:'b',n:'Master shower drain, 2 in.: down below the joists, then east to the 3 in. building drain',sz:2,p:[[7440,6385],[7440,7446]],t:'joins through a 3×2 long-turn tee (combination wye)'},
  {lv:'b',n:'Sump pump discharge, 2 in., up into the old shower drop (capped at the top) and down to the sewer',sz:2,p:[[6745,7165],[7247,7158],[7315,7112]]},
- {lv:'b',n:'Laundry sink drain, 2 in., on the slab',sz:2,p:[[14977,7440],[14977,7711],[7315,7711],[7315,7112]],t:'falls 7½ in. over 25 ft to the sump pit'},
- {lv:'a',n:'AddOn kitchen drain, 2 in.',sz:2,p:[[13570,13688],[13367,13688],[13367,7300]],t:'in the AddOn floor at Z 2440, comes through the rim, then drops to the building drain (fix 3)'},
- {lv:'b',n:'3 in. building drain extension (new)',sz:3,nw:1,p:[[8574,7449],[13367,7449],[13367,7300]],t:'under the joists, from the old south cleanout to the kitchen drop: about 15½ ft more, 22 ft from the sewer drop, falling 2¾ in. at ⅛ in./ft'},
+ {lv:'b',n:'Laundry sink drain, 2 in., on the slab',sz:2,p:[[14977,7440],[14977,7711],[7315,7711],[7315,7112]],t:'falls 7½ in. over 25 ft to the sump pit; vent tee at the wall'},
+ {lv:'b',n:'Clothes washer: 2 in. standpipe in the washer box, trap, arm north to the laundry vent tee (new)',sz:2,nw:1,p:[[15637,7700],[15637,7711],[14977,7711]],t:'about 2 ft of arm; the standpipe rises 18–42 in. above its trap (fix 5)'},
+ {lv:'a',n:'Kitchen sink: 1½ in. P-trap and short arm to the sanitary tee (model)',sz:1.5,p:[[13570,13688],[13570,13730],[13210,13730]],t:'the tee top is the vent, the bottom the drain'},
+ {lv:'a',n:'AddOn kitchen drain, 2 in.: down from the tee, west in the AddOn floor, through the rim, then a 90 down into the building drain',sz:2,p:[[13210,13730],[13189,13654],[13150,7660],[13150,7446]],t:'in the floor framing at Z 2495 (model); drops into a 3×2 long-turn tee on the extended building drain (fix 3)'},
+ {lv:'b',n:'3 in. building drain extension (new)',sz:3,nw:1,p:[[8574,7449],[13283,7449]],t:'under the joists, from the old south cleanout to a 3×2 long-turn tee under the kitchen run and a cleanout just past it: about 14½ ft more, 20½ ft from the sewer drop, falling 2⅝ in. at ⅛ in./ft'},
 ];
-const VENTS=[[4980,6388,'2 in. master lavatory vent, in the wall behind the sink','sm'],[6159,4254,'2 in. hall lavatory vent, in the wall behind the sink','sm'],[7440,6385,'2 in. master shower vent, in the wet wall','sm'],[6470,6620,'3 in. main vent stack, in the northwest corner of the master shower. The model has it at X 6549, Y 6513: move it there in the CAD'],[12620,14078,'1½ in. kitchen sink vent, in the east wall just north of the window','sm']];
-const COS=[[4892,7449,'cleanout, north end of the building drain'],[13367,7449,'cleanout, new south end of the building drain, at the kitchen wye'],[6706,7029,'cleanout on the sewer']];
+const VENTS=[[4980,6388,'2 in. master lavatory vent, in the wall behind the sink','sm'],[6159,4254,'2 in. hall lavatory vent, in the wall behind the sink','sm'],[7440,6385,'2 in. master shower vent, in the wet wall','sm'],[6470,6620,'3 in. main vent stack, in the northwest corner of the master shower. The model has it at X 6549, Y 6513: move it there in the CAD'],[12775,14043,'1½ in. kitchen sink vent, in the east wall just north of the window (model: it reaches here from the sink tee in a horizontal run under the counter; see fix 1)','sm'],[14977,7711,'Laundry vent: an air admittance valve on a riser at the wall, 4 in. or more above the arm, serving the laundry sink and the washer (fix 5)','aav']];
+const COS=[[4892,7449,'cleanout, north end of the building drain'],[13283,7449,'cleanout, new south end of the building drain, just past the kitchen tee'],[6706,7029,'cleanout on the sewer']];
 const FUT=[[[5250,5500],[5250,7000],[6950,7000],[6950,7450]],[[5372,6300],[5250,6300]],[[5868,7350],[5868,7000]]];
 
 /* ===================== fixes ===================== */
 const ISS=[
- {k:1,t:'Kitchen sink: replace the S-trap',b:'The AddOn kitchen drain uses an S-trap, which code prohibits (MRC P3201 and MPC 1003.3) because it siphons itself dry. Use a 1½ in. P-trap. Run its arm to the 1½ in. vent in the east wall just north of the window, at most 6 ft at ¼ in./ft (MPC Table 909.1), then drop.',at:[['m',12950,13350]]},
- {k:2,t:'Master shower: linear drain, P-trap and vent',b:'The old S-trap dropping straight into the sewer goes; cap the top of that drop (the sump discharge still uses it). Set a 48 in. linear drain along the south wall with its outlet about 10 in. from the west end, so the floor slopes one way, away from the curb. Under it a 2 in. P-trap sits in the joist bay, its arm running about 1 ft west to a 2 in. sanitary tee under the wet wall. The tee top is the vent: up the wet wall to the attic, tied into the main vent. The tee bottom drops below the joists and runs about 3½ ft east into the 3 in. building drain through a long-turn tee. Check that the trap lands between joists.',at:[['m',7250,6500],['b',7100,6300]]},
- {k:3,t:'Kitchen drain: extend the building drain to it',b:'The kitchen drop at the east wall stops 16 in. above the slab and connects to nothing. Extend the 3 in. building drain south under the joists from its south cleanout to the kitchen drop, about 15½ ft. At ⅛ in./ft over the 22 ft back to the sewer drop it falls 2¾ in., so start it tight under the joists at the kitchen end. Cut the kitchen drop off just above the drain and bring it in through a wye and a 45 from above, with a cleanout at the new end. Hang it every 4 ft (MRC Table P2605.1).',at:[['b',13367,7050]]},
- {k:4,t:'Sump pit: check the lid, vent and check valve',b:'The 4 in. sewer leaves the east wall 59 in. above the slab, so nothing on the slab drains by gravity. The floor drain and the laundry drain go into the existing sump pit, and its pump lifts them up the 2 in. pipe into the shower drop and the building drain. Keep it. Because the pit takes laundry waste, code treats it as a sewage sump (MRC P3007): it needs a gas-tight lid, a vent, and a check valve and a full-open valve on the discharge. Check what is there now. If the lid is open or loose, fit a sealed basin lid with a vent and a discharge grommet. The future basement bath would need a sewage ejector, planned with that bath.',at:[['b',7850,6750],['b',6706,8550]]},
- {k:5,t:'Laundry: add a vent and a washer box',b:'The laundry sink drains 25 ft along the slab with no vent. A 1½ in. trap arm may run 6 ft at most. Vent it up the wall, or with an air admittance valve 4 in. above the arm (MRC P3114). Add a recessed washer box with a 2 in. standpipe, 18–42 in. above its trap (MPC 802.4.3), and hammer arrestors.',at:[['b',14600,6700]]},
- {k:6,t:'Slope the drains',b:'The building drain and branches are modeled level. Install 3 in. and larger at ⅛ in./ft and smaller at ¼ in./ft (MPC Table 704.1). The 3 in. drain runs about 6 ft north of its drop and, once extended (fix 3), 22 ft south, so the south end sits 2¾ in. higher than the drop.',at:[['b',8330,7120]]},
+ {k:1,t:'Kitchen sink vent: rise before it turns',b:'The model now has a 1½ in. P-trap and a short arm to a sanitary tee, so the S-trap is gone. The vent leaves the top of that tee and runs horizontally under the counter, east and then north, to the wall north of the window. A dry vent may not run horizontally until it is 6 in. above the flood rim of the sink (MRC P3104.5), and under the counter it is below it. Either rise it in the wall first, which the window blocks right behind the sink, or vent the sink with an air admittance valve in the sink base, 4 in. above the arm and reachable (MRC P3114), and drop the horizontal run.',at:[['m',12950,13350]]},
+ {k:2,ok:1,t:'Master shower: linear drain, P-trap and vent',b:'The old S-trap dropping straight into the sewer goes; cap the top of that drop (the sump discharge still uses it). Set a 48 in. linear drain along the south wall with its outlet about 10 in. from the west end, so the floor slopes one way, away from the curb. Under it a 2 in. P-trap sits in the joist bay, its arm running about 1 ft west to a 2 in. sanitary tee under the wet wall. The tee top is the vent: up the wet wall to the attic, tied into the main vent. The tee bottom drops below the joists and runs about 3½ ft east into the 3 in. building drain through a long-turn tee. Check that the trap lands between joists.',at:[['m',7250,6500],['b',7100,6300]]},
+ {k:3,ok:1,t:'Kitchen drain: extend the building drain to it',b:'In the model now. The kitchen run comes through the rim in the floor framing and used to stop just inside the wall. It continues a few inches west to the building-drain line, turns down through a 2 in. 90 and drops into a 3×2 long-turn tee. The 3 in. building drain is extended from its old south cleanout to that tee, about 14½ ft, with a cleanout just past it. At ⅛ in./ft over the 20½ ft back to the sewer drop it falls 2⅝ in., so start it tight under the joists at the kitchen end. Hang it every 4 ft (MRC Table P2605.1).',at:[['b',13150,7050]]},
+ {k:4,t:'Sump pit: keep it; check the lid, vent and check valve',b:'Decided: keep the existing pit and pump. The 4 in. sewer leaves the east wall 59 in. above the slab, so nothing on the slab drains by gravity. The floor drain and the laundry drain go into the existing sump pit, and its pump lifts them up the 2 in. pipe into the shower drop and the building drain. Keep it. Because the pit takes laundry waste, code treats it as a sewage sump (MRC P3007): it needs a gas-tight lid, a vent, and a check valve and a full-open valve on the discharge. Check what is there now. If the lid is open or loose, fit a sealed basin lid with a vent and a discharge grommet. The future basement bath would need a sewage ejector, planned with that bath.',at:[['b',7850,6750],['b',6706,8550]]},
+ {k:5,ok:1,t:'Laundry: add a vent and a washer box',b:'The laundry sink drains 25 ft along the slab with no vent, and a 1½ in. trap arm may run 6 ft at most. Drawn: a vent tee where the sink arm meets the wall, with a riser to an air admittance valve 4 in. or more above the arm (MRC P3114), kept reachable. The washer gets a recessed box with a 2 in. standpipe 18–42 in. above its trap (MPC 802.4.3) and hammer arrestors; its arm runs about 2 ft north to the same tee. A vent pipe up the wall to the roof works too, in place of the AAV.',at:[['b',14600,6700]]},
+ {k:6,t:'Slope the drains',b:'The building drain and branches are modeled level. Install 3 in. and larger at ⅛ in./ft and smaller at ¼ in./ft (MPC Table 704.1). The 3 in. drain runs about 6 ft north of its drop and, once extended (fix 3), 20½ ft south, so the south end sits 2⅝ in. higher than the drop.',at:[['b',8330,7120]]},
  {k:7,t:'Combustion air for the utility room',b:'',at:[['b',8200,6150]],calc:'air'},
  {k:8,t:'Chimney liner',b:'The furnace and water heater vents run into the masonry chimney. A masonry chimney serving gas appliances needs a listed liner sized for them (MRC Chapter 24, venting). If the furnace becomes a 90 % unit vented in PVC, the water heater is left alone in the chimney. It then needs a liner sized for it alone, or a power-vent heater.',at:[['b',10700,4500]]},
- {k:9,t:'Decide: where the water and gas come in',d:1,b:'The service and the meter are drawn on the west wall, the street side. Move them to where they really enter. The service needs a main shutoff and, if the pressure is above 80 psi, a pressure-reducing valve (MRC P2903.3.1). With a PRV or a check valve the system is closed, and the water heater needs an expansion tank (MRC P2903.4).',at:[['b',8950,-150]]},
+ {k:9,ok:1,t:'Water and gas: in through the west wall',b:'Decided: both come in through the west wall. The water meter, the main shutoff, a PRV if the pressure is over 80 psi (MRC P2903.3.1) and the expansion tank are in Room C, across the hall from the utility room; with a PRV or a check valve the system is closed, so the tank is required (MRC P2903.4). From there the 1 in. line runs east in the joists, across the hall, to a water softener in the utility room, then to the ManaBloc and the heater, so both the hot and the cold are softened. Give the softener a bypass valve and drain it to the sump pit through an air gap. The hose bibb gets softened water too; if you want hard water there, tee it off before the softener. The exact spots on the west wall are drawn where assumed: move them to where the pipes really come in.',at:[['b',7600,-150]]},
+
 ];
 
 /* ===================== computations ===================== */
@@ -535,7 +540,7 @@ function drawMain(){let s='';
  for(const z of ZONES)if(UP.includes(z.id)||z.id==='kt')s+=fixBranches(z);
  s+=`<g>${tip('PEX manifold, in the basement below (P2 and P5)')}<rect x="${MF[1]-60}" y="${MF[0]-380}" width="132" height="760" style="fill:var(--sheet);stroke:var(--mute);stroke-width:16;stroke-dasharray:50 40"/></g>`+T(MF[0]+40,MF[1]-150,'PEX manifold (basement)','ann','style="text-anchor:end;font-size:120px"')+T(8250,WW-330,'wet wall: lines in the basement joists','lc','style="text-anchor:middle;font-size:110px" transform="rotate(-90 '+(WW-330)+' 8250)"');
  s+=fixSyms('m');
- for(const[X,Y,t,k]of VENTS)s+=sym(k==='sm'?'vsm':'vent',X,Y,t+' — through the roof','L-v');
+ for(const[X,Y,t,k]of VENTS)if(k!=='aav')s+=sym(k==='sm'?'vsm':'vent',X,Y,t+' — through the roof','L-v');
  for(const z of ZONES)if(z.sp&&z.dir<0||z.id==='kt')s+=sym('split',z.sp[0],z.sp[1],`Splitter — ${z.n}, ${z.split}`,'L-c');
  s+=sym('gas',...GA.gr.at,'Gas outlet — '+GA.gr.n,'L-g');
  // labels
@@ -556,17 +561,23 @@ function drawBase(){let s='';const t=152.4;
  // drains
  s+=wasteSvg('b');
  for(const[X,Y,t]of COS)s+=sym('co',X,Y,t,'L-w');
- for(const[X,Y,t,k]of VENTS)if(Y<7925&&k!=='sm')s+=sym(k==='sm'?'vsm':'vent',X,Y,t+' — rises from the drain here','L-v');
+ for(const[X,Y,t,k]of VENTS)if(Y<7925&&k!=='sm')s+=sym(k==='aav'?'vsm':'vent',X,Y,k==='aav'?t:t+' — rises from the drain here','L-v');
  // gas
  for(const e of GE)s+=`<g class="L-g">${tip(`Gas ${gsize(load(e[1])/1000)} in. — carries ${load(e[1])/1000}k Btu/h`)}<path class="pg" d="${P(e[2])}"/></g>`;
  for(const k of['gf','gw','gd'])s+=sym('gas',...GA[k].at,'Gas outlet — '+GA[k].n+', '+GA[k].btu/1000+'k Btu/h. Shutoff within 6 ft and a sediment trap (MRC G2419.4).','L-g');
  s+=`<g class="sym L-g">${tip('Gas meter (assumed location)')}<rect x="-500" y="9350" width="300" height="300" style="stroke:var(--gas)"/><text x="-350" y="9506" style="fill:var(--gas)">M</text></g>`;
  // water service and heater connections
- const svc=[[8950,-500],[8950,7350],[MF[0]-150,7350],[MF[0]-150,MF[1]]];
- s+=`<g class="L-c">${tip('1 in. water service (assumed entry): shutoff, PRV if over 80 psi, expansion tank, then the manifold and the heater')}<path class="pc" style="stroke-width:44" d="${P(svc)}"/><path class="pc" d="${P([[8950,6150],[10760,6150],[10760,5745]])}"/></g>`;
+ const svc=[[7600,-500],[7600,7350],[MF[0]-150,7350],[MF[0]-150,MF[1]]],SOF=[7600,6700];
+ s+=`<g class="L-c">${tip('1 in. water service from the west wall: meter, main shutoff, PRV if over 80 psi and expansion tank in Room C, then east in the joists across the hall to the softener, the ManaBloc and the heater')}<path class="pc" style="stroke-width:44" d="${P(svc)}"/><path class="pc" d="${P([[8950,7350],[8950,6150],[10760,6150],[10760,5745]])}"/></g>`;
+ // Room C: meter, shutoff, PRV, expansion tank along the service
+ s+=`<g class="sym L-c">${tip('Water meter, in Room C')}<rect x="300" y="7450" width="300" height="300" style="stroke:var(--cold)"/><text x="450" y="7606" style="fill:var(--cold)">W</text></g>`;
+ s+=`<g class="sym L-c">${tip('1 in. full-port main shutoff, in Room C (MRC P2903.9.1)')}<path d="M800,7470L1100,7730L1100,7470L800,7730Z" style="stroke:var(--ink);stroke-width:18;fill:var(--sheet)"/></g>`;
+ s+=`<g class="sym L-c">${tip('Pressure-reducing valve, only if over 80 psi (MRC P2903.3.1), in Room C')}<rect x="1300" y="7460" width="420" height="280" style="stroke:var(--ink);stroke-dasharray:60 40;fill:var(--sheet)"/><text x="1510" y="7606" style="font-size:130px">PRV</text></g>`;
+ s+=`<g class="sym L-c">${tip('Thermal expansion tank on the cold main, in Room C (MRC P2903.4)')}<path class="pc" d="M2050,7600L2050,8000"/><ellipse cx="2050" cy="8170" rx="170" ry="190" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/></g>`;
+ // softener in the utility room, on the service before the ManaBloc and the heater tee
+ s+=`<g class="sym L-c">${tip('Water softener, with a bypass valve; drains to the sump pit through an air gap')}<circle cx="${SOF[1]-260}" cy="${SOF[0]}" r="170" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/><rect x="${SOF[1]-1250}" y="${SOF[0]+100}" width="450" height="450" rx="60" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/><text x="${SOF[1]-1025}" y="${SOF[0]+360}" style="font-size:100px;fill:var(--mute)">brine</text><text x="${SOF[1]-260}" y="${SOF[0]+45}" style="font-size:120px;fill:var(--ink)">S</text></g>`+`<g class="L-w">${tip('Softener drain to the sump pit, through an air gap')}<path class="pw" d="${P([[SOF[0]+170,SOF[1]-260],[7112+0,7315-0]].map(([a,b])=>[a,b]))}" style="stroke-width:14;stroke-dasharray:60 40"/></g>`;
  s+=`<g class="L-h">${tip('¾ in. hot from the water heater to the manifold')}<path class="ph" d="${P([[10980,5745],[10980,7300],[MF[0]+150,7300],[MF[0]+150,MF[1]]])}"/></g>`;
- s+=`<g class="sym L-c">${tip('Water meter and main shutoff (assumed location)')}<rect x="-500" y="8800" width="300" height="300" style="stroke:var(--cold)"/><text x="-350" y="8956" style="fill:var(--cold)">W</text></g>`;
- // wet-wall lines
+  // wet-wall lines
  for(const l of LN){const[c1,c2]=cls(l.t).split(' ');let pts=linePath(l);if(l.z.id==='kt')pts=pts.concat([]).map(([X,Y])=>[X,Math.min(Y,8300)]);
   if(l.rad||l.z.future||UP.includes(l.z.id)||l.z.id==='kt')continue;
   if(UP.includes(l.z.id))pts=pts.slice(0,3);
@@ -583,8 +594,8 @@ function drawBase(){let s='';const t=152.4;
  s+=T(7550,7320,'3 in. building drain','lw','style="text-anchor:middle;font-size:120px" transform="rotate(-90 7320 7550)"');
  s+=T(6450,8130,'4 in. sewer out, 59 in. up','lw','style="font-size:130px;text-anchor:end" transform="rotate(-90 8130 6450)"');
  s+=T(12200,8200,'laundry drain on the slab','lw','style="font-size:120px;text-anchor:middle" transform="rotate(-90 8200 12200)"');
- s+=T(8850,2600,'1 in. water service (assumed)','lc','style="text-anchor:middle;font-size:120px"');
- s+=T(9700,2600,'1 in. gas (assumed)','lg','style="text-anchor:middle;font-size:120px"');
+ s+=T(7450,2600,'1 in. water service','lc','style="text-anchor:middle;font-size:110px"')+T(7400,1150,'meter · shutoff · PRV · expansion tank','ann','style="text-anchor:middle;font-size:110px"')+T(7400,6440,'softener','ann','style="text-anchor:middle;font-size:120px"');
+ s+=T(9700,2600,'1 in. gas from the west wall','lg','style="text-anchor:middle;font-size:120px"');
  s+=T(11900,2600,'½ in. to the hose bibb','lc','style="font-size:120px;text-anchor:middle"');
  s+=issSvg('b');
  s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(8650,-150)+scale(500,17500);
@@ -605,7 +616,7 @@ function drawSec(){let s='';const z=v=>-v,L=(a,c,w,extra='')=>`<path class="${c}
  // drains
  const g=c=>`<g class="L-w">${c}</g>`;
  s+=g(tip('3 in. building drain, modeled level at Z ≈ 2240')+L([[4892,2240],[8574,2240]],'pw',70));
- s+=g(tip('New: 3 in. building drain extended south to the kitchen drop (fix 3)')+L([[8574,2240],[13367,2240]],'pw',70,'stroke-opacity=".5"'));
+ s+=g(tip('New: 3 in. building drain extended south to the kitchen drop (fix 3)')+L([[8574,2240],[13283,2240]],'pw',70,'stroke-opacity=".5"'));
  s+=g(tip('Drop to the sewer')+L([[6706,2240],[6706,1615]],'pw',70));
  s+=g(tip('4 in. sewer, seen end-on, leaving through the east wall')+`<circle cx="6706" cy="${z(1615)}" r="57" style="fill:var(--waste)"/>`);
  s+=g(tip('Old shower drop, capped at the top; the sump discharge still uses it')+L([[6705,2350],[6705,1810]],'pw',40));
@@ -613,7 +624,7 @@ function drawSec(){let s='';const z=v=>-v,L=(a,c,w,extra='')=>`<path class="${c}
  s+=`<g class="L-v">${tip('2 in. shower vent, up the wet wall')}`+L([[7440,2480],[7440,5300]],'pw',36,'stroke-dasharray="110 70"')+`</g>`;
  s+=g(tip('Sump pump discharge: from the pit up into the shower drop')+L([[6745,1960],[7247,1960],[7247,102],[7247,-200]],'pw',40));
  s+=g(tip('Laundry drain on the slab, to the sump pit')+L([[14977,450],[7315,400],[7315,102],[7315,-200]],'pw',40));
- s+=g(tip('AddOn kitchen drop, cut off and wyed into the extended building drain')+L([[13367,2604],[13367,2290]],'pw',40));
+ s+=g(tip('AddOn kitchen run: through the rim in the floor framing, then a 90 down into a long-turn tee on the extended building drain')+L([[13150,2495],[13150,2290]],'pw',40));
  for(const X of[4980,5869,6159,7099])s+=g(L([[X,2604],[X,2240]],'pw',X===5869||X===7099?60:40));
  // vents
  for(const[X,Z0,Z1]of[[4980,2604,5239],[6159,2604,5308],[6470,2240,5900]])s+=`<g class="L-v">${tip('Vent up through the roof')}`+L([[X,Z0],[X,Z1]],'pw',X===6470?60:36,'stroke-dasharray="110 70"')+`</g>`;
@@ -623,7 +634,7 @@ function drawSec(){let s='';const z=v=>-v,L=(a,c,w,extra='')=>`<path class="${c}
  s+=`<text x="3350" y="${z(2240)+80}" style="fill:var(--waste);font-weight:700" text-anchor="end">building drain</text>`;
  s+=`<text x="5500" y="${z(1615)+70}" style="fill:var(--waste);font-weight:700" text-anchor="end">sewer out the east wall</text>`;
  s+=`<text x="11400" y="${z(700)}" style="fill:var(--waste);font-weight:700">laundry drain, on the slab</text>`;
- s+=`<text x="13300" y="${z(2240)-110}" style="fill:var(--waste);font-weight:700" text-anchor="end">kitchen drop wyes in</text><text x="11000" y="${z(2240)+200}" style="fill:var(--waste);font-weight:700" text-anchor="middle">3 in. extension (new)</text>`;
+ s+=`<text x="13050" y="${z(2240)-110}" style="fill:var(--waste);font-weight:700" text-anchor="end">kitchen run drops in</text><text x="11000" y="${z(2240)+200}" style="fill:var(--waste);font-weight:700" text-anchor="middle">3 in. extension (new)</text>`;
  s+=`<g class="L-w">${tip('Existing sump pit and pump, below the slab')}<rect x="7050" y="${z(102)}" width="460" height="560" style="fill:none;stroke:var(--waste);stroke-width:20"/><rect x="7180" y="${z(-250)}" width="200" height="180" rx="30" style="fill:var(--waste);stroke:none"/></g>`;
  s+=`<text x="7600" y="${z(-200)}" class="m">sump pit and pump (existing): lifts the floor drain and laundry to the building drain</text>`;
  s+=`<text x="6650" y="${z(5600)}" style="fill:var(--waste)" text-anchor="start">3 in. main vent</text><text x="4900" y="${z(5450)}" style="fill:var(--waste)" text-anchor="end">lav vents</text>`;
@@ -669,7 +680,7 @@ function drawSched(){document.querySelector('#sched tbody').innerHTML=FX.map(f=>
  document.querySelector('#bundle tbody').innerHTML=rows.join('');
  const W=LN.filter(l=>!l.rad),nN=W.filter(l=>l.z.dir<0).length,rN=LN.filter(l=>l.rad).length;document.getElementById('bundlenote').textContent=`${W.length} water lines: ${nN} north of the manifold and ${W.filter(l=>l.z.dir>0).length} south. The ${rN} radiant leaders from the heating plan share the north holes, so at one or two lines per 1¼ in. hole that is up to ${Math.ceil((nN+rN)/2)} holes per joist on the north side.`;}
 function drawFigs(){const now=FX.filter(f=>f.st!=='future');document.getElementById('figs').innerHTML=[['',ZONES.length,'manifold lines, one per room'],['',now.length,'fixtures and outlets now'],['',sum(now,f=>f.dfu),'drainage fixture units'],['',gpm(sum(now,f=>f.wsfu)).toFixed(0)+' gpm','peak water demand'],['',load('M')/1000+'k','Btu/h of gas'],['a',ISS.filter(i=>!i.d).length,'fixes before rough-in']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
- document.getElementById('fixlist').innerHTML=ISS.map(i=>`<li class="${i.d?'d':''}"><span class="k">${i.k}</span><span><b>${esc(i.t)}</b>${esc(i.b)}</span></li>`).join('')}
+ document.getElementById('fixlist').innerHTML=ISS.map(i=>`<li class="${i.d?'d':i.ok?'ok':''}"><span class="k">${i.k}</span><span><b>${esc(i.t)}${i.ok?' <em class="tag">in the drawings</em>':''}</b>${esc(i.b)}</span></li>`).join('')}
 /* ===================== P5 manifold hookup ===================== */
 function drawManifold(){let s='';
  const L=(pts,c,a='')=>`<path class="${c}" d="M${pts.map(p=>p.join(',')).join('L')}" ${a}/>`;
@@ -687,7 +698,7 @@ function drawManifold(){let s='';
  s+=`<line x1="10" y1="${SL}" x2="1250" y2="${SL}" style="stroke:var(--ink);stroke-width:3"/>`+tx(1250,SL+18,'slab','m','text-anchor="end"');
  // ---- the ManaBloc: a vertical bar, 9 ports down each side.
  // Left side: H1-H8 hot, the internal divider, then C10 cold. Right side: C1-C9, all cold.
- const CX=720,TOPI=60,YT=yin(TOPI),P0=YT+2.5*K,PP=1.6875*K,py=j=>P0+j*PP,BW=3.5*K,YB=py(8)+2.5*K;
+ const CX=800,TOPI=60,YT=yin(TOPI),P0=YT+2.5*K,PP=1.6875*K,py=j=>P0+j*PP,BW=3.5*K,YB=py(8)+2.5*K;
  const left=[['H1','kt','h'],['H2','ld','h'],['H3','mb','h'],['H4','hb','h'],['H5','bb','h'],['H6',null,'h'],['H7',null,'h'],['H8',null,'h'],['C10','bb','c']];
  const right=[['C1','mb','c'],['C2','hb','c'],['C3','kt','c'],['C4','ld','c'],['C5','ob','c'],['C6',null,'c'],['C7',null,'c'],['C8',null,'c'],['C9',null,'c']];
  // backer board behind it
@@ -721,7 +732,7 @@ function drawManifold(){let s='';
    portsG+=`<g>${tip(`${t==='c'?'Cold':'Hot'} port ${lab} — ${z?nm(z)+(z.future?' (future): port adapter and cap':', '+(z.size==='¾'?'½ in. port adapter, ½ × ¾ coupling, ¾ in. line':'½ in. port adapter, ½ in. line')):'spare: valve shut, capped'}`)}${g}</g>`;
    ports.push([lab,sd<0?'left':'right',j,id,t])});
  // hot feed from the heater: up into the joists, over, and down into the top hot inlet
- const HX=360,HT=430,HIX=CX-BW/4;
+ const HX=495,HT=430,HIX=CX-BW/4;
  const feed=`M${HX},${HT}L${HX},${FEED+R2}A${R2},${R2} 0 0 1 ${HX+R2},${FEED}L${HIX-R2},${FEED}A${R2},${R2} 0 0 1 ${HIX},${FEED+R2}L${HIX},${YT-14}`;
  s+=`<g>${tip('¾ in. hot from the heater: up into the joists, over, and down into the ManaBloc hot supply inlet (Viega wants 36 in. or more of tube when the ManaBloc is above the heater)')}${lineSVG(feed,'h',1)}</g>`;
  s+=linesG;
@@ -739,29 +750,36 @@ function drawManifold(){let s='';
  s+=tx(CX-124,YT-24,'¾ × 1 in. hot supply adapter','m','text-anchor="end" style="font-size:11px"')+`<line class="dl" x1="${CX-122}" y1="${YT-28}" x2="${HIX-6}" y2="${YT-8}"/>`;
  s+=tx(CX+132,YT-18,'top cold connection: capped','m','style="font-size:11px"')+`<line class="dl" x1="${CX+130}" y1="${YT-22}" x2="${CX+BW/4+6}" y2="${YT-5}"/>`;
  s+=tx(CX+24,YB+34,'1 in. cold supply adapter','m','style="font-size:12px"');
- s+=tx(CX-14,YB+86,'Viega ManaBloc 49615','t','text-anchor="end" style="font-size:14px"')+tx(CX-14,YB+103,'18 ports: 8 hot, 10 cold, a valve on every port','m','text-anchor="end" style="font-size:12px"');
+ s+=tx(CX+24,YB+86,'Viega ManaBloc 49615','t','style="font-size:14px"')+tx(CX+24,YB+103,'18 ports: 8 hot, 10 cold, a valve on every port','m','style="font-size:12px"');
  // dimensions
- const DX=1000;s+=`<line class="dl" x1="${DX}" y1="${SL}" x2="${DX}" y2="${YT}"/><line class="dl" x1="${DX-6}" y1="${YT}" x2="${DX+6}" y2="${YT}"/><line class="dl" x1="${CX+150}" y1="${YT}" x2="${DX+6}" y2="${YT}" style="stroke-dasharray:3 3"/>`;
- s+=tx(DX+8,(SL+YT)/2,`top of the ManaBloc ${TOPI} in. above the slab`,'m','style="font-size:12px"')+tx(DX+8,(SL+YT)/2+15,'(Viega: 4–6 ft)','m','style="font-size:12px"');
- s+=`<line class="dl" x1="${DX+160}" y1="${SL}" x2="${DX+160}" y2="${JB}"/>`+tx(DX+166,JB+24,'joists 89 in.','m','style="font-size:12px"')+tx(DX+166,JB+39,'above the slab','m','style="font-size:12px"');
- s+=`<line x1="1030" y1="${SL-70}" x2="${1030+12*K}" y2="${SL-70}" style="stroke:var(--ink);stroke-width:2"/>`+tx(1030,SL-76,'scale: 12 in.','m','style="font-size:11px"');
+ const DX=1130;s+=`<line class="dl" x1="${DX}" y1="${SL}" x2="${DX}" y2="${YT}"/><line class="dl" x1="${DX-6}" y1="${YT}" x2="${DX+6}" y2="${YT}"/><line class="dl" x1="${CX+150}" y1="${YT}" x2="${DX+6}" y2="${YT}" style="stroke-dasharray:3 3"/>`;
+ s+=tx(DX+8,(SL+YT)/2+40,`${TOPI} in. to the top`,'m','style="font-size:12px"')+tx(DX+8,(SL+YT)/2+55,'(Viega: 4–6 ft)','m','style="font-size:12px"');
+ s+=`<line class="dl" x1="${DX+100}" y1="${SL}" x2="${DX+100}" y2="${JB}"/>`+tx(DX+94,JB+24,'joists 89 in.','m','text-anchor="end" style="font-size:12px"')+tx(DX+94,JB+39,'above the slab','m','text-anchor="end" style="font-size:12px"');
+ s+=`<line x1="1010" y1="${SL-70}" x2="${1010+12*K}" y2="${SL-70}" style="stroke:var(--ink);stroke-width:2"/>`+tx(1010,SL-76,'scale: 12 in.','m','style="font-size:11px"');
  // run labels above the joists, with leaders
  const lab=(r,x)=>{const[p,z,t,y]=r;return `<line class="dl" x1="${x}" y1="${JT-16}" x2="${x}" y2="${y}" style="stroke-dasharray:2 2"/><circle cx="${x}" cy="${y}" r="2.2" style="fill:var(--ink)"/>`+`<text x="${x}" y="${JT-20}" style="font-size:11px;text-anchor:middle">${esc(nm(z))} <tspan style="font-weight:700;fill:var(--${t==='c'?'cold':'hot'})">${t.toUpperCase()}</tspan></text>`};
  const N=runs.filter(r=>r[4]<0).sort((a,b)=>b[3]-a[3]),S=runs.filter(r=>r[4]>0).sort((a,b)=>b[3]-a[3]);
  N.forEach((r,i)=>s+=lab(r,50+i*92));S.forEach((r,i)=>s+=lab(r,1180-i*92));
  s+=tx(20,JT-40,'← north along the wet wall','m','style="font-size:12px"')+tx(1244,JT-40,'south along the wet wall →','m','text-anchor="end" style="font-size:12px"');
- s+=tx(HX+8,260,'¾ in. hot from the heater','m','style="font-size:11px"');
- // ---- water heater (left), service (bottom)
- s+=`<rect class="bx" x="250" y="${HT}" width="140" height="${SL-8-HT}" rx="16"/>`+tx(320,600,'water heater','m','text-anchor="middle"');
+ s+=tx(HX-8,260,'¾ in. hot from the heater','m','text-anchor="end" style="font-size:11px"');
+ // ---- service from Room C, softener, water heater
+ s+=`<rect class="bx" x="412" y="${HT}" width="128" height="${SL-8-HT}" rx="16"/>`+tx(476,600,'water heater','m','text-anchor="middle"');
  const SV=SL-40,CIX=CX+BW/4;
- s+=L([[10,SV],[CIX,SV],[CIX,YB+14]],'pc','style="stroke-width:6"');
- s+=`<rect class="bx" x="30" y="${SV-20}" width="40" height="40"/>`+tx(50,SV+6,'W','t','text-anchor="middle" style="fill:var(--cold)"')+tx(50,SV+38,'meter','m','text-anchor="middle"');
- s+=valve(100,SV,1)+tx(100,SV-28,'main shutoff','m','text-anchor="middle"');
- s+=`<rect class="bx dash" x="132" y="${SV-16}" width="64" height="32"/>`+tx(164,SV+5,'PRV','t','text-anchor="middle"')+tx(164,SV+34,'if over 80 psi','m','text-anchor="middle"');
- s+=tx(12,SV+60,'1 in. service (assumed entry, fix 9)','m');
- // cold to the heater: tee off the service, up and over to the heater's cold inlet
- s+=`<circle class="n" cx="225" cy="${SV}" r="5"/>`+L([[225,SV],[225,HT-20],[280,HT-20],[280,HT]],'pc')+valve(225,HT+10,0)+tx(222,HT-29,'¾ in. cold in','m','text-anchor="end" style="font-size:12px"');
- s+=`<line x1="225" y1="600" x2="196" y2="600" class="vl"/><ellipse class="bx dash" cx="172" cy="600" rx="24" ry="20"/>`+tx(172,568,'expansion tank','m','text-anchor="middle" style="font-size:12px"')+tx(172,636,'if closed','m','text-anchor="middle" style="font-size:12px"');
+ s+=L([[10,SV],[262,SV],[262,566],[270,566]],'pc','style="stroke-width:6"')+L([[306,566],[392,566],[392,SV],[CIX,SV],[CIX,YB+14]],'pc','style="stroke-width:6"');
+ // Room C, across the hall
+ s+=`<rect x="6" y="556" width="236" height="208" style="fill:none;stroke:var(--mute);stroke-dasharray:6 5"/>`+tx(14,574,'in Room C, across the hall','m','style="font-size:12px"');
+ s+=`<rect class="bx" x="24" y="${SV-20}" width="40" height="40"/>`+tx(44,SV+6,'W','t','text-anchor="middle" style="fill:var(--cold)"')+tx(44,SV-28,'meter','m','text-anchor="middle" style="font-size:12px"');
+ s+=valve(92,SV,1)+tx(92,SV-52,'main','m','text-anchor="middle" style="font-size:12px"')+tx(92,SV-38,'shutoff','m','text-anchor="middle" style="font-size:12px"');
+ s+=`<rect class="bx dash" x="116" y="${SV-16}" width="56" height="32"/>`+tx(144,SV+5,'PRV','t','text-anchor="middle"')+tx(144,SV+32,'if over 80 psi','m','text-anchor="middle" style="font-size:12px"');
+ s+=`<circle class="n" cx="202" cy="${SV}" r="4"/><line x1="202" y1="${SV}" x2="202" y2="${SV-56}" class="vl"/><ellipse class="bx dash" cx="202" cy="${SV-76}" rx="20" ry="20"/>`+tx(202,SV-118,'expansion','m','text-anchor="middle" style="font-size:12px"')+tx(202,SV-104,'tank','m','text-anchor="middle" style="font-size:12px"');
+ s+=tx(12,SV+60,'1 in. service from the west wall, then east in the joists across the hall','m');
+ // softener: resin tank with its control head, brine tank beside it
+ s+=`<rect class="bx" x="270" y="558" width="36" height="${SL-8-558}" rx="14"/><rect x="266" y="552" width="44" height="22" rx="5" style="fill:var(--ink)"/>`;
+ s+=`<rect class="bx" x="316" y="620" width="66" height="${SL-8-620}" rx="8"/>`+tx(349,700,'brine','m','text-anchor="middle" style="font-size:11px"');
+ s+=`<line x1="362" y1="566" x2="362" y2="580" class="vl"/>`+valve(362,566,1);
+ s+=tx(300,520,'water softener','t','text-anchor="middle" style="font-size:13px"')+tx(300,536,'bypass valve; drain to the sump pit','m','text-anchor="middle" style="font-size:11px"');
+ // cold to the heater: tee after the softener, up and over to the heater's cold inlet
+ s+=`<circle class="n" cx="402" cy="${SV}" r="5"/>`+L([[402,SV],[402,HT-20],[445,HT-20],[445,HT]],'pc')+valve(402,HT+40,0)+tx(397,HT-29,'¾ in. cold in','m','text-anchor="end" style="font-size:12px"');
  s+=valve(HX,HT-30,0);
  document.getElementById('mf').innerHTML=s;
  // port table

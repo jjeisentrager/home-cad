@@ -1,0 +1,9 @@
+AddOn_Assembly Assembly002 was Placement [Pos=(-1422.02,4151.2,3902.14), Yaw-Pitch-Roll=(0,90,90)]
+House Assembly002 was Placement [Pos=(-1422.02,4151.2,3902.14), Yaw-Pitch-Roll=(0,90,90)]
+AddOn_Assembly Assembly002 after recompute Placement [Pos=(0,0,0), Yaw-Pitch-Roll=(0,0,0)]
+House Assembly002 after recompute Placement [Pos=(0,0,0), Yaw-Pitch-Roll=(0,0,0)]
+Straight004  X[13120,13219] Y[7660,13655] Z[2465,2526]
+PTrap001     X[13266,13604] Y[13695,13763] Z[2935,3131]
+Straight006  X[12750,12800] Y[14018,14068] Z[3301,5130]
+Wye001       X[13458,13603] Y[13695,13762] Z[3131,3315]
+SAVED AddOn_Assembly and House

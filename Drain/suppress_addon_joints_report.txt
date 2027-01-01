@@ -1,0 +1,16 @@
+suppressed Joint010
+suppressed Joint014
+suppressed Joint015
+suppressed Joint016
+suppressed Joint
+suppressed Joint017
+suppressed Joint018
+suppressed Joint019
+suppressed Joint020
+suppressed Joint021
+suppressed Joint022
+suppressed Joint023
+Straight004 unchanged=True
+PTrap001 unchanged=True
+Straight006 unchanged=True
+SAVED

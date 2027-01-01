@@ -1,0 +1,14 @@
+kitchen run: west end (13149.9, 7660.2, 2495.5), east end (13189.0, 13654.4, 2495.5)
+building drain axis Y 7446.0 Z 2210.3; BaseSanTee X 8332.2-8573.6; BaseCleanout X 8535.4-8605.3
+lib CleanoutCap configs: ['PVCE15', 'PVCE2', 'PVCE3', 'PVCE4']
+lib Body004 configs: ['PVCE15_15_45', 'PVCE15_15_60', 'PVCE15_15_90', 'PVCE2_2_45', 'PVCE2_2_60', 'PVCE2_2_90', 'PVCE3_3_45', 'PVCE3_3_60', 'PVCE3_3_90', 'PVCE3_2_45', 'PVCE3_2_60', 'PVCE3_2_90', 'PVCE4_4_45', 'PVCE4_4_60', 'PVCE4_4_90', 'PVCE4_4_90LR', 'PVCE4_3_45', 'PVCE4_3_60', 'PVCE4_3_90', 'PVCE4_3_90LR', 'PVCE3_2_90LR']
+KitchenRunExt    X 13120-13180 Y 7522-7660 Z 2465-2526
+KitchenElbow     X 13117-13183 Y 7407-7548 Z 2394-2534
+KitchenDrop      X 13120-13180 Y 7416-7476 Z 2363-2419
+KitchenComboTee  X 12959-13201 Y 7398-7494 Z 2162-2388
+BuildingDrainExt X 8535-12998 Y 7402-7490 Z 2166-2255
+BuildingDrainEndNipple X 13163-13264 Y 7402-7490 Z 2166-2255
+BuildingDrainEndCO X 13213-13283 Y 7398-7494 Z 2162-2259
+kitchen run extension 137.9, drop 56.6, 3in extension 4462.2 (14.6 ft)
+kitchen combo tee at X 12997.5; from the sewer drop (X 6706) 20.6 ft
+SAVED
