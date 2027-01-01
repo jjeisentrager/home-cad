@@ -1,0 +1,36 @@
+trap outlet socket bottom (world): Vector (13850.9, 13726.0, 3079.7)
+joint Joint010 ['Wye001', 'Pad071.Edge28', 'Pad071.Edge28', 'PTrap001', 'Pad052.Edge23', 'Pad052.Edge23'] 
+joint Joint014 ['Straight003', 'Pad072.Edge2', 'Pad072.Edge2', 'SanitaryTee2', 'Pad050.Edge1', 'Pad050.Edge1'] -> delete
+joint Joint015 ['Elbow004', 'Pad059.Edge1', 'Pad059.Edge1', 'Straight003', 'Pad072.Edge3', 'Pad072.Edge3'] -> delete
+joint Joint016 ['Straight004', 'Pad073.Edge2', 'Pad073.Edge2', 'Elbow004', 'Pad059.Edge3', 'Pad059.Edge3'] -> delete
+joint GroundedJoint ['Wye001'] 
+joint Joint ['PTrap001', 'Pad052.Edge28', 'Pad052.Edge28', 'SanitaryTee2', 'Pad050.Edge33', 'Pad050.Edge33'] -> delete
+joint Joint017 ['SanitaryTeeSplit', 'Pocket008.Edge17', 'Pocket008.Edge17', 'SanitaryTee2', 'Pad050.Edge28', 'Pad050.Edge28'] -> delete
+joint Joint018 ['CleanoutCap', 'Pad030.Edge2', 'Pad030.Edge2', 'SanitaryTeeSplit', 'Pocket008.Edge45', 'Pocket008.Edge45'] -> delete
+joint Joint019 ['Straight', 'Pad031.Edge3', 'Pad031.Edge3', 'SanitaryTeeSplit', 'Pocket008.Edge36', 'Pocket008.Edge36'] -> delete
+joint Joint020 ['Elbow005', 'Pad080.Edge1', 'Pad080.Edge1', 'Straight', 'Pad031.Edge2', 'Pad031.Edge2'] -> delete
+joint Joint021 ['Straight005', 'Pad083.Edge3', 'Pad083.Edge3', 'Elbow005', 'Pad080.Edge3', 'Pad080.Edge3'] -> delete
+joint Joint022 ['Elbow006', 'Pad082.Edge1', 'Pad082.Edge1', 'Straight005', 'Pad083.Edge2', 'Pad083.Edge2'] -> delete
+joint Joint023 ['Straight006', 'Pad084.Edge2', 'Pad084.Edge2', 'Elbow006', 'Pad082.Edge4', 'Pad082.Edge4'] -> delete
+delete SanitaryTee2
+delete Straight003
+delete Elbow004
+delete SanitaryTeeSplit
+delete CleanoutCap
+delete Straight
+delete Elbow005
+delete Straight005
+delete Elbow006
+delete Straight006
+KitchenTrapArm     X[13851,14608] Y[13696,13756] Z[3049,3110]
+KitchenArmElbow    X[14582,14723] Y[13687,13828] Z[3047,3113]
+KitchenWallTee     X[14651,14717] Y[13929,14041] Z[3003,3143]
+KitchenArmToWall   X[14654,14714] Y[13802,13929] Z[3049,3110]
+KitchenVentRiser   X[14654,14714] Y[13975,14035] Z[3118,5130]
+KitchenWallDrop    X[14654,14714] Y[13975,14035] Z[2572,3029]
+KitchenFloorElbow  X[14582,14723] Y[13972,14038] Z[2457,2597]
+KitchenFloorRun    X[13246,14608] Y[13975,14035] Z[2465,2526]
+KitchenRunElbow    X[13131,13271] Y[13903,14044] Z[2462,2529]
+KitchenRunJoin     X[13139,13200] Y[13655,13929] Z[2465,2526]
+trap arm developed length 1112 mm = 3.6 ft
+SAVED DrainAddOn
