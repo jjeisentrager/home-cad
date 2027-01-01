@@ -6,8 +6,9 @@ door slabs), then link the result into Basement.FCStd's Assembly.
 
   Room A  (under main-floor Bedroom 2, WEST side)  : 120" wide x 220" long
   Room B  (under the Master bedroom,   EAST side)  : 120" wide x 190" long
-  Bathroom (south of Room B, EAST side)            : 120" wide x  63" long
-  Utility  (south of the bath, EAST side)          : 120" wide x 195" long
+  Bathroom (south of Room B, EAST side)            : 120" wide x ~68" long
+           (its south wall clears the 4" sewer by 1")
+  Utility  (south of the bath, EAST side)          : 120" wide x ~190" long
   Room C   (south of Room A, WEST side, across from the bath): 100" along
            the hall x 120" (west foundation to the hall wall)
   (all dimensions are INSIDE faces of the walls)
@@ -70,9 +71,13 @@ A_Y1 = FDN_IN + ROOM_W               # 3200.4  (room A interior east face)
 B_X1 = FDN_IN + B_LEN                # 4978.4
 B_Y0 = EAST_IN - ROOM_W              # 4724.4  (room B interior west face)
 BATH_X0 = B_X1 + T                   # 5067.3
-BATH_X1 = BATH_X0 + 63.0 * IN        # 6667.5
+# The bath/utility partition sits just south of the 4" sewer (centreline
+# X 6706, 4.5" OD) where it leaves through the east wall: its north face
+# clears the pipe by 1". (It used to be centred on the pipe.)
+SEWER_X, SEWER_R = 6706.0, 4.5 * IN / 2
+BATH_X1 = SEWER_X + SEWER_R + 1.0 * IN   # 6788.6 (bath ~67.8" long)
 UT_X0 = BATH_X1 + T                  # 6756.4
-UT_X1 = UT_X0 + 195.0 * IN           # 11709.4
+UT_X1 = 11709.4                      # south wall unchanged (utility ~190" long)
 CHIM_X0, CHIM_X1 = 9855.2, 11658.6   # chimney mass N/S faces (stands on the hall-wall line)
 PART_C = BATH_X1 + T / 2.0           # partition centre
 GAP18 = 18.0 * IN

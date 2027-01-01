@@ -229,10 +229,10 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 </section>
 
 <section class="sheet" id="mfsheet">
-  <header><h2>P5 — PEX manifold hookup</h2><span>Utility-room east wall, seen from the room. Schematic, not to scale.</span></header>
-  <div class="scroll" style="padding:8px 16px"><svg class="jx mf" id="mf" viewBox="0 0 1260 720" role="img" aria-label="Manifold hookup: an 18-port Viega ManaBloc with 8 hot ports on the left and 10 cold on the right. The water service comes through the meter, main shutoff and pressure-reducing valve to the cold supply port, with a tee to the water heater; the heater's hot outlet feeds the hot supply port. Lines leave the top ports and pair up, cold beside hot for each room, in the wet-wall bundle in the joists."></svg></div>
+  <header><h2>P5 — PEX manifold hookup</h2><span>Utility-room east wall, seen from the room. The ManaBloc, its lines and the joists are to scale; the heater and the service are schematic.</span></header>
+  <div class="scroll" style="padding:8px 16px"><svg class="jx mf" id="mf" viewBox="0 0 1260 800" role="img" aria-label="Manifold hookup, drawn as the wall will look: a vertical Viega ManaBloc on a plywood backer, with 8 hot ports and then one cold port down its left side and 9 cold ports down its right side. The room lines leave the sides, sweep up the wall into the joists and turn north or south. The heater's hot comes up through the joists and down into the top hot inlet; the 1 in. service comes into the bottom cold inlet, with a tee to the heater."></svg></div>
   <div class="cards">
-    <div class="card"><h3>Ports</h3><div class="scroll"><table id="ports"><thead><tr><th>Port</th><th>Line</th><th>Row</th><th>Adapter and line</th><th>Splitter</th></tr></thead><tbody></tbody></table></div><p class="note" id="portnote"></p></div>
+    <div class="card"><h3>Ports</h3><div class="scroll"><table id="ports"><thead><tr><th>Port</th><th>Line</th><th>Side</th><th>Adapter and line</th><th>Splitter</th></tr></thead><tbody></tbody></table></div><p class="note" id="portnote"></p></div>
     <div class="card"><h3>Parts</h3><div class="scroll"><table id="mfparts"><thead><tr><th>Part</th><th>Qty</th><th>Notes</th></tr></thead><tbody>
       <tr><td><b>Manifold:</b> Viega ManaBloc 49615 (model V5040.6), without port adapters</td><td class="n">1</td><td>18 ports, 8 hot and 10 cold, each with its own valve. Polysulfone, lead-free. ½ in. ports at 1<sup>11</sup>⁄<sub>16</sub> in. on center, 1 in. supply connections. Adapters are sold separately.</td></tr>
       <tr><td>½ in. PEX port adapters (crimp or press, to match your PEX)</td><td class="n">11</td><td>One per used port: 6 cold, 5 hot, the basement-bath pair included. Check the adapter fits this ManaBloc generation.</td></tr>
@@ -251,8 +251,8 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
   <ul class="jnotes" id="mfnotes">
     <li><b>Why ½ in. ports on ¾ in. lines.</b> ManaBloc ports are ½ in. The port and its valve are only a few inches long, so they cost little pressure. The ¾ in. line after the coupling is what keeps a 40–60 ft run from starving a shower.</li>
     <li><b>Cold supply size.</b> <span id="mfvel"></span></li>
-    <li><b>Mounting.</b> Mount the ManaBloc on the east wall, about 48 in. above the slab, between the furnace and the laundry lines, as Viega's instructions show. Leave it open or behind an access panel: the valves must stay accessible (MRC P2903.8).</li>
-    <li><b>Lines up.</b> Each line leaves its top port straight up, pairs up with its room's other line, and turns north or south along the wet wall in its lane (P2 and the bundle table). Sleeve or grommet the lines where they pass through the backer and any metal.</li>
+    <li><b>Mounting.</b> Mount the ManaBloc upright on a plywood backer anchored to the east foundation wall, with its top 60 in. above the slab (Viega: 4–6 ft), between the furnace and the laundry lines. It stays open or behind an access panel: the valves must stay accessible, and Viega forbids covering it (MRC P2903.8).</li>
+    <li><b>Lines up.</b> Each line leaves its port sideways, sweeps up the backer and the wall, and turns north or south in the joists along the wet wall (P2 and the bundle table). Keep the bends no tighter than Viega's minimum (about 6 times the tube's outside diameter: 4 in. for ½ in., 5¼ in. for ¾ in.) or use bend supports, and clip the lines to the backer. The outer lines turn lower in the joists, so the only crossings are where the lines cross the middle. P5 spreads the runs in the joists out for clarity; the real holes are in figure 1 on P2.</li><li><b>Hot and cold supply.</b> The heater's hot comes up into the joists, over, and down into the hot inlet at the top. Viega wants at least 36 in. of tube between the heater and a ManaBloc mounted above it. The service comes into the cold inlet at the bottom; the top cold connection is capped (Viega cap 53601).</li>
     <li><b>Before the walls close.</b> Test every line at the working pressure or higher with water (MRC P2503.7), with the valves open and the fixture stubs capped. Flush each line before the fixtures go on. Check each test and the PRV need with the inspector.</li>
     <li><b>Radiant heating.</b> Its manifold sits beside these, and its fill line tees off the cold service through a backflow preventer. See the <a href="https://claude.ai/artifact/CEf4ASVMph8y9J9cESZiCV">heating plan</a>.</li>
   </ul>
@@ -367,7 +367,7 @@ function chim(main){let s=R([9855,11659,4293,5080],'chim');for(let i=1;i<9;i++){
  s+=main?R([10021,11494,5080,5537],'fix')+T(10757,5320,'HEARTH','fixt'):R([10021,11494,3835,4293],'fix')+T(10757,4060,'HEARTH','fixt');
  return s+T(10757,4686,'CHIMNEY','fixt','style="font-size:130px;fill:var(--ink)"')}
 
-const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5721.3,4635.7,4724.6],[6483.3,6940.5,4635.7,4724.6],[7804.1,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6667.5,6756.4,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
+const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5842.4,4635.7,4724.6],[6604.4,7061.6,4635.7,4724.6],[7925.2,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6788.6,6877.5,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
 
 /* ===================== data (world mm: X = south, Y = east) ===================== */
 // fixtures: drain point d, supply point s, zone line, water c/h, DFU, trap, WSFU
@@ -551,7 +551,7 @@ function drawBase(){let s='';const t=152.4;
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
  s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'FURNACE','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
- s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6457.9,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6965.9,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
+ s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6579.0,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[7087.0,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
  s+=T(1500,1676,'Room A','room','style="font-size:240px"')+T(1500,6248,'Room B','room','style="font-size:240px"')+T(6450,1676,'Room C','room','style="font-size:240px"')+T(5350,3962,'Hall','room','style="font-size:200px"')+T(5150,5000,'Bath','room','style="font-size:190px;text-anchor:start"')+T(8000,5300,'Utility','room','style="font-size:240px"')+T(14200,6900,'Laundry','room','style="font-size:200px;text-anchor:end"')+T(9500,2000,'Basement (open)','room');
  // drains
  s+=wasteSvg('b');
@@ -677,68 +677,97 @@ function drawManifold(){let s='';
  const tx=(x,y,t,c='',a='')=>`<text class="${c}" x="${x}" y="${y}" ${a}>${esc(t)}</text>`;
  const Z=id=>ZONES.find(z=>z.id===id);
  const nm=z=>z.n.replace(' (AddOn)','').replace(' (front hose bibb)',' hose bibb').replace(' (future, capped)','');
- // ---- wet-wall bundle in the joists: each room's cold and hot side by side
- const BY0=44,BY1=132;
- s+=`<rect x="10" y="${BY0}" width="1240" height="${BY1-BY0}" style="fill:var(--fix);stroke:var(--line)"/>`;
- s+=tx(20,30,'Wet-wall bundle in the joists, seen from the utility room (north is left). Each room’s cold and hot run side by side in their own lanes (P2).','m');
- const SLOT={},grp=[['mb','hb','bb'],['kt','ld','ob']];let x0=[230,860];
- grp.forEach((g,gi)=>{let x=x0[gi];for(const id of g){const z=Z(id);SLOT[id+'c']=x;if(z.h)SLOT[id+'h']=x+24;
-   s+=tx(x+(z.h?12:0),BY0+20,nm(z),'t','text-anchor="middle" style="font-size:13px'+(z.future?';fill:var(--mute)':'')+'"');
-   x+=z.h?120:80}});
- for(const[k,x]of Object.entries(SLOT)){const z=Z(k.slice(0,-1)),t=k.slice(-1);
-   s+=L([[x,BY0+44],[x,BY1]],t==='c'?'pc':'ph',z.future?'style="opacity:.4"':'')+tx(x,BY0+38,t.toUpperCase(),'t','text-anchor="middle" style="font-size:11px;fill:var(--'+(t==='c'?'cold':'hot')+')"')}
- s+=tx(20,BY0+20,'← north','m','style="font-size:12px"')+tx(1240,BY0+20,'south →','m','text-anchor="end" style="font-size:12px"');
- s+=`<line x1="10" y1="690" x2="1250" y2="690" style="stroke:var(--ink);stroke-width:3"/>`+tx(1250,708,'slab','m','text-anchor="end"');
- // ---- ManaBloc: 9 port columns, hot 1-4 on the left, cold 5-9 on the right; ports exit top and bottom
- const CW=52,CX=i=>516+i*CW,TOP=400,BOT=480,BX0=CX(0)-32,BX1=CX(8)+32;
- s+=`<rect class="bx" x="${BX0}" y="${TOP}" width="${BX1-BX0}" height="${BOT-TOP}" rx="10" style="stroke-width:2"/>`;
- s+=`<line x1="${(CX(3)+CX(4))/2}" y1="${TOP+4}" x2="${(CX(3)+CX(4))/2}" y2="${BOT-4}" class="dl" style="stroke-dasharray:4 3"/>`;
- s+=tx((CX(0)+CX(3))/2,BOT+106,'hot ports H1–H8','t','text-anchor="middle" style="fill:var(--hot);font-size:12px"')+tx((CX(4)+CX(8))/2,BOT+106,'cold ports C1–C10','t','text-anchor="middle" style="fill:var(--cold);font-size:12px"');
- s+=tx((BX0+BX1)/2,BOT+86,'Viega ManaBloc 49615 · 18 ports: 8 hot, 10 cold, a valve on every port','t','text-anchor="middle"');
- const topH=['mb','hb','kt','ld'],topC=['mb','hb','kt','ld','ob'];
- const ports=[];// [label, col, top?, zone|null, t]
- topH.forEach((id,i)=>ports.push(['H'+(i+1),i,1,id,'h']));
- ['bb',null,null,null].forEach((id,i)=>ports.push(['H'+(i+5),i,0,id,'h']));
- topC.forEach((id,i)=>ports.push(['C'+(i+1),i+4,1,id,'c']));
- ['bb',null,null,null,null].forEach((id,i)=>ports.push(['C'+(i+6),i+4,0,id,'c']));
- // routing heights, staggered so each turn is readable
- const order=ports.filter(p=>p[2]&&p[3]).sort((a,b)=>SLOT[a[3]+a[4]]-SLOT[b[3]+b[4]]);
- const north=order.filter(p=>Z(p[3]).dir<0),south=order.filter(p=>Z(p[3]).dir>0);
- const yTurn={};north.forEach((p,i)=>yTurn[p[0]]=170+i*26);south.slice().reverse().forEach((p,i)=>yTurn[p[0]]=170+i*26);
- for(const[lab,col,top,id,t]of ports){const x=CX(col),c=t==='c'?'pc':'ph',z=id?Z(id):null;let g='';
-  const hy=top?TOP-12:BOT+12;
-  g+=`<rect x="${x-9}" y="${top?TOP-16:BOT}" width="18" height="16" class="bx"/>`;            // port adapter
-  g+=`<rect x="${x-7}" y="${top?TOP+8:BOT-30}" width="14" height="22" rx="4" style="fill:var(--${t==='c'?'cold':'hot'});stroke:none"/>`; // valve handle
-  g+=tx(x,top?TOP+44:BOT+30,lab,'t','text-anchor="middle" style="font-size:11px"');
-  if(z&&top){const sx=SLOT[id+t],y=yTurn[lab],big=z.size==='¾';
-    g+=L([[x,TOP-16],[x,y],[sx,y],[sx,BY1]],c);
-    if(big)g+=`<rect x="${x-6}" y="${TOP-58}" width="12" height="10" class="bx"/>`}
-  else if(z){g+=L([[x,BOT+16],[x,BOT+46]],c,'style="opacity:.5"')+`<line x1="${x-9}" y1="${BOT+46}" x2="${x+9}" y2="${BOT+46}" class="vl" style="stroke-width:4"/>`}
-  const what=z?`${nm(z)}${z.future?' (future, capped below the port)':''}: ${z.size==='¾'?'½ in. port adapter, ½ × ¾ in. coupling, ¾ in. line':'½ in. port adapter, ½ in. line'}`:'spare: valve shut, port capped';
-  s+=`<g>${tip(`${t==='c'?'Cold':'Hot'} port ${lab} — ${what}`)}${g}</g>`}
- s+=tx(BX1+14,TOP-50,'½ × ¾ coupling','m','style="font-size:12px"')+`<line class="dl" x1="${BX1+10}" y1="${TOP-54}" x2="${CX(7)+8}" y2="${TOP-54}"/>`;
- s+=tx(CX(0)-12,BOT+62,'H5 and C6: basement bath, capped (reserved)','m','style="font-size:12px"');
- s+=tx(CX(8)+14,BOT+62,'others: spares','m','text-anchor="end" style="font-size:12px"');
- // ---- water heater (left), service (bottom), supply inlets at the ends
- s+=`<rect class="bx" x="250" y="400" width="120" height="210" rx="16"/>`+tx(310,510,'water heater','m','text-anchor="middle"');
- const SV=650;
- s+=L([[10,SV],[BX1+70,SV],[BX1+70,440],[BX1+16,440]],'pc','style="stroke-width:6"');
- s+=`<rect class="bx" x="${BX1}" y="428" width="16" height="24"/>`+tx(BX1+78,430,'1 in. cold supply adapter','m','style="font-size:12px"');
+ // Wall elevation, to scale: K px per inch, slab at SL. The joists (seen end-on) start 89 in. up.
+ const K=7,SL=770,yin=i=>SL-i*K,JB=yin(89),JT=JB-9.25*K;
+ s+=tx(20,20,'Utility-room east wall (the foundation wall), seen from the room. North is left. The ManaBloc, its lines and the joists are to scale.','m');
+ // joists end-on, with the rim behind; bays every 16 in.
+ s+=`<rect x="10" y="${JT}" width="1240" height="${JB-JT}" style="fill:var(--fix);stroke:var(--line)"/>`;
+ for(let x=90;x<1250;x+=16*K)s+=`<rect class="wood" x="${x}" y="${JT}" width="${1.5*K}" height="${JB-JT}"/>`;
+ s+=tx(20,JB+18,'floor joists, end-on, 16 in. o.c.','m','style="font-size:12px"');
+ s+=`<line x1="10" y1="${SL}" x2="1250" y2="${SL}" style="stroke:var(--ink);stroke-width:3"/>`+tx(1250,SL+18,'slab','m','text-anchor="end"');
+ // ---- the ManaBloc: a vertical bar, 9 ports down each side.
+ // Left side: H1-H8 hot, the internal divider, then C10 cold. Right side: C1-C9, all cold.
+ const CX=720,TOPI=60,YT=yin(TOPI),P0=YT+2.5*K,PP=1.6875*K,py=j=>P0+j*PP,BW=3.5*K,YB=py(8)+2.5*K;
+ const left=[['H1','kt','h'],['H2','ld','h'],['H3','mb','h'],['H4','hb','h'],['H5','bb','h'],['H6',null,'h'],['H7',null,'h'],['H8',null,'h'],['C10','bb','c']];
+ const right=[['C1','mb','c'],['C2','hb','c'],['C3','kt','c'],['C4','ld','c'],['C5','ob','c'],['C6',null,'c'],['C7',null,'c'],['C8',null,'c'],['C9',null,'c']];
+ // backer board behind it
+ s+=`<rect x="${CX-150}" y="${YT-50}" width="300" height="${YB-YT+110}" style="fill:light-dark(#efe4cf,#3a3326);stroke:var(--mute);stroke-width:1"/>`;
+ s+=tx(CX-14,YB+42,'¾ in. plywood backer, anchored to the wall','m','text-anchor="end" style="font-size:11px"');
+ // run heights in the joists (inches above the slab pitch 6 px): outer lines turn lower, so nothing crosses except at the centre
+ const LV={H4:133,C5:133,H3:126,C4:126,C1:119,C3:119,C2:112,H1:105,H2:98},FEED=91;
+ const COL={H1:CX-82,H2:CX-92,H3:CX-102,H4:CX-112,C1:CX+82,C2:CX+92,C3:CX+102,C4:CX+112,C5:CX+122};
+ const R1=40,R2=30;
+ const arc=(x0,y0,x1,y1,r,sw)=>`A${r},${r} 0 0 ${sw} ${x1},${y1}`;
+ const runs=[];// for labels: [port,zone,t,y,dir]
+ const halo=d=>`<path d="${d}" style="fill:none;stroke:var(--sheet);stroke-width:10"/>`;
+ const lineSVG=(d,t,big)=>halo(d)+`<path class="${t==='c'?'pc':'ph'}" d="${d}" style="stroke-width:${big?6:4.5}"/>`;
+ const sides=[[left,-1],[right,1]];let portsG='',linesG='',tipsG='';
+ const ports=[];
+ for(const[arr,sd]of sides)arr.forEach(([lab,id,t],j)=>{const y=py(j),z=id?Z(id):null,x0=CX+sd*BW/2,xa=x0+sd*1.7*K;
+   let g=`<rect x="${Math.min(x0,xa)}" y="${y-3}" width="${1.7*K}" height="6" class="bx"/>`;         // ½ in. port adapter
+   const live=z&&!z.future;
+   if(live){const big=z.size==='¾',xs=big?xa+sd*6:xa,col=COL[lab],lv=LV[lab],turn=z.dir;
+     if(big)g+=`<rect x="${Math.min(xa,xs)}" y="${y-4}" width="6" height="8" class="bx"/>`;          // ½ × ¾ coupling
+     // out of the port, sweep up at the column, rise to the joists, sweep north or south
+     const xb=col-sd*R1,up=sd>0?0:1,tw=(turn<0)===(sd<0)?(sd<0?1:0):(sd<0?0:1);
+     const endX=turn<0?10:1250,xt=col+turn*R2;
+     const sw2=turn<0?0:1;
+     const d=`M${xs},${y}L${xb},${y}A${R1},${R1} 0 0 ${sd<0?1:0} ${col},${y-R1}L${col},${lv+R2}A${R2},${R2} 0 0 ${turn<0?0:1} ${xt},${lv}L${endX},${lv}`;
+     linesG+=`<g>${tip(`${t==='c'?'Cold':'Hot'} port ${lab}: ${nm(z)}, ${big?'¾':'½'} in. PEX, up the wall and ${turn<0?'north':'south'} through the joists`)}${lineSVG(d,t,big)}</g>`;
+     runs.push([lab,z,t,lv,turn])}
+   else g+=`<line x1="${xa}" y1="${y-5}" x2="${xa}" y2="${y+5}" class="vl" style="stroke-width:3.5"/>`;   // capped
+   const lx=sd<0?CX-122:CX+132;
+   g+=`<text x="${lx}" y="${y+3.5}" style="font-size:10px;${sd<0?'text-anchor:end;':''}"><tspan style="font-weight:700;fill:var(--${t==='c'?'cold':'hot'})">${lab}</tspan> ${esc(z?nm(z)+(z.future?', capped':''):'spare')}</text>`;
+   portsG+=`<g>${tip(`${t==='c'?'Cold':'Hot'} port ${lab} — ${z?nm(z)+(z.future?' (future): port adapter and cap':', '+(z.size==='¾'?'½ in. port adapter, ½ × ¾ coupling, ¾ in. line':'½ in. port adapter, ½ in. line')):'spare: valve shut, capped'}`)}${g}</g>`;
+   ports.push([lab,sd<0?'left':'right',j,id,t])});
+ // hot feed from the heater: up into the joists, over, and down into the top hot inlet
+ const HX=360,HT=430,HIX=CX-BW/4;
+ const feed=`M${HX},${HT}L${HX},${FEED+R2}A${R2},${R2} 0 0 1 ${HX+R2},${FEED}L${HIX-R2},${FEED}A${R2},${R2} 0 0 1 ${HIX},${FEED+R2}L${HIX},${YT-14}`;
+ s+=`<g>${tip('¾ in. hot from the heater: up into the joists, over, and down into the ManaBloc hot supply inlet (Viega wants 36 in. or more of tube when the ManaBloc is above the heater)')}${lineSVG(feed,'h',1)}</g>`;
+ s+=linesG;
+ // body, valves, ends
+ s+=`<rect x="${CX-BW/2}" y="${YT}" width="${BW}" height="${YB-YT}" rx="4" style="fill:light-dark(#2b2e31,#0d0e0f);stroke:var(--ink);stroke-width:1.5"/>`;
+ s+=`<rect x="${CX-BW/2-8}" y="${YT+10}" width="${BW+16}" height="5" style="fill:var(--mute)"/><rect x="${CX-BW/2-8}" y="${YB-15}" width="${BW+16}" height="5" style="fill:var(--mute)"/>`; // mounting brackets
+ for(let j=0;j<9;j++){s+=`<circle cx="${CX-BW/4}" cy="${py(j)}" r="3.6" style="fill:var(--${j<8?'hot':'cold'})"/><circle cx="${CX+BW/4}" cy="${py(j)}" r="3.6" style="fill:var(--cold)"/>`}
+ const DV=(py(7)+py(8))/2;s+=`<line x1="${CX-BW/2-2}" y1="${DV}" x2="${CX}" y2="${DV}" style="stroke:var(--sheet);stroke-width:2"/>`;
+ s+=`<rect x="${HIX-6}" y="${YT-14}" width="12" height="14" class="bx"/>`;                                   // hot supply adapter
+ s+=`<rect x="${CX+BW/4-6}" y="${YT-8}" width="12" height="8" style="fill:var(--ink)"/>`;                    // top cold: capped
+ s+=`<rect x="${CX+BW/4-6}" y="${YB}" width="12" height="14" class="bx"/>`;                                   // bottom cold inlet
+ s+=portsG;
+ s+=tx(CX-14,YB+24,'divider plate: hot above, C10 cold below','m','text-anchor="end" style="font-size:11px"');
+ s+=`<line class="dl" x1="${CX-14}" y1="${YB+18}" x2="${CX-BW/2}" y2="${DV}"/>`;
+ s+=tx(CX-124,YT-24,'¾ × 1 in. hot supply adapter','m','text-anchor="end" style="font-size:11px"')+`<line class="dl" x1="${CX-122}" y1="${YT-28}" x2="${HIX-6}" y2="${YT-8}"/>`;
+ s+=tx(CX+132,YT-18,'top cold connection: capped','m','style="font-size:11px"')+`<line class="dl" x1="${CX+130}" y1="${YT-22}" x2="${CX+BW/4+6}" y2="${YT-5}"/>`;
+ s+=tx(CX+24,YB+34,'1 in. cold supply adapter','m','style="font-size:12px"');
+ s+=tx(CX-14,YB+86,'Viega ManaBloc 49615','t','text-anchor="end" style="font-size:14px"')+tx(CX-14,YB+103,'18 ports: 8 hot, 10 cold, a valve on every port','m','text-anchor="end" style="font-size:12px"');
+ // dimensions
+ const DX=1000;s+=`<line class="dl" x1="${DX}" y1="${SL}" x2="${DX}" y2="${YT}"/><line class="dl" x1="${DX-6}" y1="${YT}" x2="${DX+6}" y2="${YT}"/><line class="dl" x1="${CX+150}" y1="${YT}" x2="${DX+6}" y2="${YT}" style="stroke-dasharray:3 3"/>`;
+ s+=tx(DX+8,(SL+YT)/2,`top of the ManaBloc ${TOPI} in. above the slab`,'m','style="font-size:12px"')+tx(DX+8,(SL+YT)/2+15,'(Viega: 4–6 ft)','m','style="font-size:12px"');
+ s+=`<line class="dl" x1="${DX+160}" y1="${SL}" x2="${DX+160}" y2="${JB}"/>`+tx(DX+166,JB+24,'joists 89 in.','m','style="font-size:12px"')+tx(DX+166,JB+39,'above the slab','m','style="font-size:12px"');
+ s+=`<line x1="1030" y1="${SL-70}" x2="${1030+12*K}" y2="${SL-70}" style="stroke:var(--ink);stroke-width:2"/>`+tx(1030,SL-76,'scale: 12 in.','m','style="font-size:11px"');
+ // run labels above the joists, with leaders
+ const lab=(r,x)=>{const[p,z,t,y]=r;return `<line class="dl" x1="${x}" y1="${JT-16}" x2="${x}" y2="${y}" style="stroke-dasharray:2 2"/><circle cx="${x}" cy="${y}" r="2.2" style="fill:var(--ink)"/>`+`<text x="${x}" y="${JT-20}" style="font-size:11px;text-anchor:middle">${esc(nm(z))} <tspan style="font-weight:700;fill:var(--${t==='c'?'cold':'hot'})">${t.toUpperCase()}</tspan></text>`};
+ const N=runs.filter(r=>r[4]<0).sort((a,b)=>b[3]-a[3]),S=runs.filter(r=>r[4]>0).sort((a,b)=>b[3]-a[3]);
+ N.forEach((r,i)=>s+=lab(r,50+i*92));S.forEach((r,i)=>s+=lab(r,1180-i*92));
+ s+=tx(20,JT-40,'← north along the wet wall','m','style="font-size:12px"')+tx(1244,JT-40,'south along the wet wall →','m','text-anchor="end" style="font-size:12px"');
+ s+=tx(HX+8,260,'¾ in. hot from the heater','m','style="font-size:11px"');
+ // ---- water heater (left), service (bottom)
+ s+=`<rect class="bx" x="250" y="${HT}" width="140" height="${SL-8-HT}" rx="16"/>`+tx(320,600,'water heater','m','text-anchor="middle"');
+ const SV=SL-40,CIX=CX+BW/4;
+ s+=L([[10,SV],[CIX,SV],[CIX,YB+14]],'pc','style="stroke-width:6"');
  s+=`<rect class="bx" x="30" y="${SV-20}" width="40" height="40"/>`+tx(50,SV+6,'W','t','text-anchor="middle" style="fill:var(--cold)"')+tx(50,SV+38,'meter','m','text-anchor="middle"');
  s+=valve(100,SV,1)+tx(100,SV-28,'main shutoff','m','text-anchor="middle"');
  s+=`<rect class="bx dash" x="132" y="${SV-16}" width="64" height="32"/>`+tx(164,SV+5,'PRV','t','text-anchor="middle"')+tx(164,SV+34,'if over 80 psi','m','text-anchor="middle"');
  s+=tx(12,SV+60,'1 in. service (assumed entry, fix 9)','m');
  // cold to the heater: tee off the service, up and over to the heater's cold inlet
- s+=`<circle class="n" cx="225" cy="${SV}" r="5"/>`+L([[225,SV],[225,375],[280,375],[280,400]],'pc')+valve(225,420,0)+tx(222,366,'¾ in. cold in','m','text-anchor="end" style="font-size:12px"');
- s+=`<line x1="225" y1="520" x2="196" y2="520" class="vl"/><ellipse class="bx dash" cx="172" cy="520" rx="24" ry="20"/>`+tx(172,488,'expansion tank','m','text-anchor="middle" style="font-size:12px"')+tx(172,556,'if closed','m','text-anchor="middle" style="font-size:12px"');
- // hot out of the heater to the hot supply inlet at the left end
- s+=L([[340,400],[340,330],[440,330],[440,440],[BX0-16,440]],'ph')+valve(340,370,0)+`<rect class="bx" x="${BX0-16}" y="428" width="16" height="24"/>`;
- s+=tx(348,322,'¾ in. hot','m','style="font-size:12px"')+tx(BX0-6,476,'¾ × 1 in. hot','m','text-anchor="end" style="font-size:12px"')+tx(BX0-6,490,'supply adapter','m','text-anchor="end" style="font-size:12px"');
+ s+=`<circle class="n" cx="225" cy="${SV}" r="5"/>`+L([[225,SV],[225,HT-20],[280,HT-20],[280,HT]],'pc')+valve(225,HT+10,0)+tx(222,HT-29,'¾ in. cold in','m','text-anchor="end" style="font-size:12px"');
+ s+=`<line x1="225" y1="600" x2="196" y2="600" class="vl"/><ellipse class="bx dash" cx="172" cy="600" rx="24" ry="20"/>`+tx(172,568,'expansion tank','m','text-anchor="middle" style="font-size:12px"')+tx(172,636,'if closed','m','text-anchor="middle" style="font-size:12px"');
+ s+=valve(HX,HT-30,0);
  document.getElementById('mf').innerHTML=s;
  // port table
- document.querySelector('#ports tbody').innerHTML=ports.map(([k,col,top,id,t])=>{const z=id?Z(id):null;
-   return `<tr><td class="n"><b style="color:var(--${t==='c'?'cold':'hot'})">${k}</b></td><td>${z?esc(z.n):'spare'}</td><td class="n">${top?'top':'bottom'}</td><td>${!z?'valve shut, port capped':z.future?'capped below the valve':z.size==='¾'?'½ in. port adapter, ½ × ¾ coupling, ¾ in. PEX':'½ in. port adapter, ½ in. PEX'}</td><td>${z?esc(z.split):''}</td></tr>`}).join('');
- document.getElementById('portnote').textContent=`Top ports feed the lines that go up into the joists; the bottom row holds the reserved basement-bath pair and the spares. Which physical ports are hot and which are cold is fixed by the unit: check Viega's installation sheet before assigning them.`;
+ document.querySelector('#ports tbody').innerHTML=ports.map(([k,side,j,id,t])=>{const z=id?Z(id):null;
+   return `<tr><td class="n"><b style="color:var(--${t==='c'?'cold':'hot'})">${k}</b></td><td>${z?esc(z.n):'spare'}</td><td>${side}, ${j+1} from the top</td><td>${!z?'valve shut, port capped':z.future?'port adapter and cap':z.size==='¾'?'½ in. port adapter, ½ × ¾ coupling, ¾ in. PEX':'½ in. port adapter, ½ in. PEX'}</td><td>${z?esc(z.split):''}</td></tr>`}).join('');
+ document.getElementById('portnote').textContent=`Laid out as Viega builds the 18-port unit: 8 hot ports and then, past the internal divider, one cold port down one side; 9 cold ports down the other. The used ports are the top ones on each side, so their lines nest without crossing; the basement-bath pair (H5 and C10) and the spares sit below, capped. Port labels come in the box.`;
  const total=sum(FX.filter(f=>f.st!=='future'),f=>f.wsfu),q=gpm(total),v=d=>q*0.002228/(Math.PI*(d/2)**2/144);
  document.getElementById('mfvel').textContent=`The page's peak demand is ${q.toFixed(0)} gpm, and it all enters the cold side through one supply port. Through ¾ in. PEX (0.68 in. inside) that is about ${v(0.681).toFixed(0)} ft/s; through 1 in. PEX (0.86 in.) about ${v(0.862).toFixed(0)} ft/s. So bring the cold in at 1 in. The hot side carries less, so ¾ in. is enough there.`}
 function drawLegend(){const sv=(inner,vb='-330 -280 660 560')=>`<svg viewBox="${vb}" class="plan">${inner}</svg>`;
