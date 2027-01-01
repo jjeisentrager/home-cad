@@ -1,0 +1,6 @@
+axis Y 7446.0 Z 2210.3; new pipe X 8370.4 -> 12997.5 (4627 mm)
+removed BaseSanTee
+removed BaseCleanout
+BuildingDrainExt X 8370-12998 Y 7402-7490 Z 2166-2255
+parts starting X 8000-8700 now: ['BuildingDrainExt']
+SAVED
