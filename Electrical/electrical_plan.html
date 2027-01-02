@@ -412,11 +412,11 @@ const BASE=[
  ['bb9','g',10000,7635,'y',9,'','utility room'],['bb10','g',16750,2500,'x',9],['bb11','g',12700,4650,'y',9,'','service receptacle by panel'],
  ['wa','d',15637,7635,'y',5,'W','washer'],['dr','r240',16348,7635,'y',1,'DRY','30 A dryer receptacle (if electric)'],
  ['fu','j',10172,6080,null,7,'J','furnace connection, fed through the service switch north of the chimney'],
- // bath (south of room B): interior X 5067-6668, Y 4725-7773
+ // bath (south of room B): interior X 5067-6530, Y 4725-7773
  ['bt1','g',5867,7635,'y',22,'','vanity, within 3 ft of basin'],['btv','wl',5450,7700,'y',31,'','vanity light'],['btl','l',5600,5500,null,31],
  ['btf','fan',5600,6450,null,31,'','exhaust fan'],['bts','s',5550,4862,'y',31,'S2'],
- // utility room: interior X 6756-11709, Y 4725-7773
- ['ut1','g',8300,7635,'y',9,'','utility room'],['ut2','g',11570,6300,'x',9,'','utility room'],['ut3','g',7021,6300,'x',9,'','utility room'],
+ // utility room: interior X 6619-11709, Y 4725-7773
+ ['ut1','g',8300,7635,'y',9,'','utility room'],['ut2','g',11570,6300,'x',9,'','utility room'],['ut3','g',6763,6300,'x',9,'','utility room'],
  ['uts','s',7950,4862,'y',11,'S'],['ut4','g',8900,4862,'y',9,'','between the door and the chimney'],['fus','s',9600,4862,'y',7,'S','furnace service switch, just north of the chimney'],
  ['obsd','sd',14300,1100,null,25,'SD','open basement, a few feet from the foot of the future stairs; photoelectric'],['bl4','l',10700,2200,null,11],['bl5','l',13500,2200,null,11],
  ['bl9','l',7700,6000,null,11],['bl10','l',10300,6500,null,11],['bl11','l',12900,6900,null,11],['bl13','l',15750,6300,null,11,'','laundry, in front of the washer and dryer'],
@@ -549,7 +549,7 @@ function drawMain(){let s='';
  const el=document.getElementById('main');el.setAttribute('viewBox',PRE_ADDON?'-1100 -1000 10050 19700':'-1100 -1000 16700 19700');el.innerHTML=s}
 
 /* ---------- E2 basement ---------- */
-const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5842.4,4635.7,4724.6],[6604.4,7061.6,4635.7,4724.6],[7925.2,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6788.6,6877.5,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
+const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5583.6,4635.7,4724.6],[6345.6,6802.8,4635.7,4724.6],[7666.4,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6529.7,6618.6,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
 function drawBase(){let s='';const t=152.4;
  s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
  s+=R([0,t+10,3500,4500],'gap')+T(-150,3400,'big hole (north wall)','ann','style="text-anchor:end"');
@@ -559,8 +559,8 @@ function drawBase(){let s='';const t=152.4;
  // furnace and water heater against the chimney (from Basement/place_utility.py)
  s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'FURNACE','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
- s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6579.0,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[7087.0,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
- s+=T(1500,1676,'Room A','room','style="font-size:260px"')+T(1840,1676,fi(5588)+' × '+fi(3048),'dim')+T(1500,6248,'Room B','room','style="font-size:260px"')+T(1840,6248,fi(4826)+' × '+fi(3048),'dim')+T(6450,1676,'Room C','room','style="font-size:260px"')+T(6790,1676,fi(2540)+' × '+fi(3048),'dim')+T(5350,3962,'Hall','room','style="font-size:220px"')+T(6300,6150,'Bath','room','style="font-size:210px"')+T(6520,6150,fi(1721)+' × '+fi(3048),'dim','style="font-size:140px"')+T(8300,6000,'Utility','room','style="font-size:260px"')+T(8640,6000,fi(4832)+' × '+fi(3048),'dim');
+ s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6320.2,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6828.2,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
+ s+=T(1500,1676,'Room A','room','style="font-size:260px"')+T(1840,1676,fi(5588)+' × '+fi(3048),'dim')+T(1500,6248,'Room B','room','style="font-size:260px"')+T(1840,6248,fi(4826)+' × '+fi(3048),'dim')+T(6450,1676,'Room C','room','style="font-size:260px"')+T(6790,1676,fi(2540)+' × '+fi(3048),'dim')+T(5350,3962,'Hall','room','style="font-size:220px"')+T(6050,6150,'Bath','room','style="font-size:210px"')+T(6270,6150,fi(1462)+' × '+fi(3048),'dim','style="font-size:140px"')+T(8300,6000,'Utility','room','style="font-size:260px"')+T(8640,6000,fi(5091)+' × '+fi(3048),'dim');
  // trunk and laterals
  const P=a=>'M'+a.map(([X,Y])=>Y+','+X).join('L');
  s+=`<path class="trunk" d="${P([[12000,TR],[11750,TR],[11750,4100],[9700,4100],[9700,TR],[600,TR]])}${P([[12410,TR],[16500,TR]])}${P([[8800,TR],[8800,7800]])}${P([[13300,TR],[13300,7800]])}"/>`;

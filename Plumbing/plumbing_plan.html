@@ -79,6 +79,7 @@ section{margin:0 0 28px}
 .pc{fill:none;stroke:var(--cold);stroke-width:30;stroke-linejoin:round}
 .ph{fill:none;stroke:var(--hot);stroke-width:30;stroke-dasharray:150 55;stroke-linejoin:round}
 .pr{fill:none;stroke:var(--rad);stroke-width:30;stroke-dasharray:40 40;stroke-linejoin:round}
+.pa{fill:none;stroke:light-dark(#2f7d8a,#6fc3cf);stroke-width:203;stroke-opacity:.35;stroke-linejoin:round}.pa2{fill:none;stroke:light-dark(#2f7d8a,#6fc3cf);stroke-width:14}.la{fill:light-dark(#2f7d8a,#6fc3cf);font-weight:700}
 .pg{fill:none;stroke:var(--gas);stroke-width:40;stroke-dasharray:220 70 40 70;stroke-linejoin:round}
 .rz{fill:color-mix(in srgb,var(--rad) 14%,transparent);stroke:var(--rad);stroke-width:16;stroke-dasharray:60 40}
 .lc{fill:var(--cold);font-size:150px;font-weight:700}.lh{fill:var(--hot);font-size:150px;font-weight:700}.lr{fill:var(--rad);font-size:150px;font-weight:700}.lg{fill:var(--gas);font-size:150px;font-weight:700}.lw{fill:var(--waste);font-size:150px;font-weight:700}
@@ -142,7 +143,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 <body>
 <main>
 <h1>Plumbing plan: a PEX manifold on the basement wet wall, one line per room</h1>
-<p class="lede">Water comes in, goes to a PEX manifold on the east wall of the utility room, and leaves as one hot-and-cold pair per room. The pairs run up in the joists along that east wall, the wet wall. In each room a splitter feeds the fixtures. The radiant floor heating is in the separate <a href="https://claude.ai/artifact/CEf4ASVMph8y9J9cESZiCV">heating plan</a>; its leaders share the wet-wall joist holes. The drains and vents are taken from the FreeCAD model (<code>Drain/</code>), and so are the walls and fixtures. The water and gas lines are the design. The <a href="https://claude.ai/artifact/9djyzcHAJgg4qayfHRSbkf">electrical plan</a> is a separate document. P5 shows how the manifolds hook up.</p>
+<p class="lede">Water comes in, goes to a PEX manifold on the east wall of the utility room, and leaves as one hot-and-cold pair per room. The pairs run under the joists along that east wall, the wet wall, hung beside the building drain. In each room a splitter feeds the fixtures. The radiant floor heating is in the separate <a href="https://claude.ai/artifact/CEf4ASVMph8y9J9cESZiCV">heating plan</a>; its leaders hang with the water lines under the wet-wall joists. The drains and vents are taken from the FreeCAD model (<code>Drain/</code>), and so are the walls and fixtures. The water and gas lines are the design. The <a href="https://claude.ai/artifact/9djyzcHAJgg4qayfHRSbkf">electrical plan</a> is a separate document. P5 shows how the manifolds hook up.</p>
 <div class="figs" id="figs"></div>
 
 <section class="sheet" id="fixes">
@@ -180,7 +181,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
       <div class="legend" id="legend"></div>
     </div>
     <div class="sheet">
-      <header><h2>Wet-wall bundle</h2><span>Lines in the east-wall joists</span></header>
+      <header><h2>Wet-wall bundle</h2><span>Lines under the east-wall joists</span></header>
       <div class="scroll" style="padding:0 8px 8px"><table id="bundle"><thead><tr><th>Line</th><th>PEX</th><th>Serves</th></tr></thead><tbody></tbody></table></div>
       <p class="note" style="padding:0 16px 12px" id="bundlenote"></p>
     </div>
@@ -196,18 +197,18 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
   <header><h2>P4 — Pipes in the basement joists</h2><span>Joists from the model: 1½ × 9 in. at 16 in. on center, running east–west.</span></header>
   <div class="jgrid">
     <figure class="jfig">
-      <svg class="jx" viewBox="0 0 640 340" role="img" aria-label="Section along the east wet wall: the PEX bundle passes through 1 and a quarter inch holes at mid-depth of each joist, the building drain hangs below the joists, and the gas pipe hangs below">
+      <svg class="jx" viewBox="0 0 640 340" role="img" aria-label="Section along the east wet wall: the PEX bundle hangs on clips under the joists, in the band the building drain already takes below the joists; the gas pipe hangs below too">
         <rect class="sub" x="20" y="40" width="600" height="14"/><text class="m" x="24" y="34">subfloor</text>
         <g id="wwjoists"></g>
         <text class="t" x="24" y="196" style="fill:var(--cold)">PEX bundle</text>
-        <text class="m" x="24" y="212">through holes, mid-depth</text>
+        <text class="m" x="24" y="212">clipped under the joists</text>
         <circle class="w" cx="330" cy="236" r="21"/><path class="strap" d="M330,236m-24,0a24,24 0 0 0 48,0M306,236L306,162M354,236L354,162"/>
         <text x="362" y="262">3 in. building drain hung</text><text class="m" x="362" y="278">below the joists, ⅛ in./ft</text>
         <circle class="g" cx="140" cy="250" r="8"/><path class="strap" d="M140,250m-11,0a11,11 0 0 0 22,0M129,250L129,162M151,250L151,162"/>
         <text x="40" y="290">gas, hung below</text>
         <line class="dl" x1="630" y1="54" x2="630" y2="162"/><text class="m" transform="translate(626,108) rotate(-90)" text-anchor="middle">9 in.</text>
       </svg>
-      <figcaption><b>1 · Along the wet wall, looking east.</b> The wet-wall lines cross every joist between the manifold and their room, so they go through bored holes. Bore 1¼ in. holes in two staggered rows in the middle 5 in. of the joist, one or two PEX lines per hole. Keep them 2 in. or more from the top and bottom edges and 2 in. apart. Drains and gas hang below the joists.</figcaption>
+      <figcaption><b>1 · Along the wet wall, looking east.</b> The wet-wall lines cross every joist between the manifold and their room, so they hang under the joists instead of through them, between the foundation wall and the building drain. The drain already hangs about 6 in. below the joists, so the lines take no headroom it doesn't. Clip them to the joist bottoms in one or two layers, no more than 32 in. apart (every other joist). No holes in the joists. Gas hangs below the joists too.</figcaption>
     </figure>
     <figure class="jfig">
       <svg class="jx" viewBox="0 0 640 300" role="img" aria-label="Side of a 9 inch joist with the bore limits: a 1 and a quarter inch hole for 3 quarter inch PEX fits, a 3 inch hole for a 2 inch drain fits but the slope can't be kept, and a 3 inch drain does not fit">
@@ -223,7 +224,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
         <text x="490" y="244" text-anchor="middle" class="t">3 in. drain</text><text x="490" y="260" text-anchor="middle" class="m">3½ in. outside: no</text>
         <line class="dl" x1="622" y1="40" x2="622" y2="220"/><text class="m" transform="translate(616,130) rotate(-90)" text-anchor="middle">9 in.</text>
       </svg>
-      <figcaption><b>2 · What fits through a 9 in. joist.</b> A hole may be up to 3 in., a third of the depth (R502.8.1). A 2 in. drain fits in that hole, but crossing 10 joists at ¼ in./ft it falls 3 in. and leaves the band. So drains run along the bays or hang below. Never notch.</figcaption>
+      <figcaption><b>2 · What fits through a 9 in. joist.</b> A hole may be up to 3 in., a third of the depth (R502.8.1). A 2 in. drain fits in that hole, but crossing 10 joists at ¼ in./ft it falls 3 in. and leaves the band. So drains run along the bays or hang below. Never notch. The wet-wall bundle hangs under the joists, but a branch line under a room that has to cross joists goes through a 1¼ in. hole like this one.</figcaption>
     </figure>
   </div>
   <ul class="jnotes" id="jnotes"></ul>
@@ -254,7 +255,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
     <li><b>Why ½ in. ports on ¾ in. lines.</b> ManaBloc ports are ½ in. The port and its valve are only a few inches long, so they cost little pressure. The ¾ in. line after the coupling is what keeps a 40–60 ft run from starving a shower.</li>
     <li><b>Cold supply size.</b> <span id="mfvel"></span></li>
     <li><b>Mounting.</b> Mount the ManaBloc upright on a plywood backer anchored to the east foundation wall, with its top 60 in. above the slab (Viega: 4–6 ft), between the furnace and the laundry lines. It stays open or behind an access panel: the valves must stay accessible, and Viega forbids covering it (MRC P2903.8).</li>
-    <li><b>Lines up.</b> Each line leaves its port sideways, sweeps up the backer and the wall, and turns north or south in the joists along the wet wall (P2 and the bundle table). Keep the bends no tighter than Viega's minimum (about 6 times the tube's outside diameter: 4 in. for ½ in., 5¼ in. for ¾ in.) or use bend supports, and clip the lines to the backer. The outer lines turn lower in the joists, so the only crossings are where the lines cross the middle. P5 spreads the runs in the joists out for clarity; the real holes are in figure 1 on P2.</li><li><b>Hot and cold supply.</b> The heater's hot comes up into the joists, over, and down into the hot inlet at the top. Viega wants at least 36 in. of tube between the heater and a ManaBloc mounted above it. The service, from Room C through the softener, comes into the cold inlet at the bottom; the top cold connection is capped (Viega cap 53601).</li>
+    <li><b>Lines up.</b> Each line leaves its port sideways, sweeps up the backer and the wall, and turns north or south under the joists along the wet wall (P2 and the bundle table). Keep the bends no tighter than Viega's minimum (about 6 times the tube's outside diameter: 4 in. for ½ in., 5¼ in. for ¾ in.) or use bend supports, and clip the lines to the backer. The outer lines turn lower, so the only crossings are where the lines cross the middle. P5 spreads the runs under the joists out for clarity; figure 1 on P4 shows how they hang.</li><li><b>Hot and cold supply.</b> The heater's hot comes up to the joists, over under them, and down into the hot inlet at the top. Viega wants at least 36 in. of tube between the heater and a ManaBloc mounted above it. The service, from Room C through the softener, comes into the cold inlet at the bottom; the top cold connection is capped (Viega cap 53601).</li>
     <li><b>Before the walls close.</b> Test every line at the working pressure or higher with water (MRC P2503.7), with the valves open and the fixture stubs capped. Flush each line before the fixtures go on. Check each test and the PRV need with the inspector.</li>
     <li><b>Radiant heating.</b> Its manifold sits beside these, and its fill line tees off the cold service through a backflow preventer. See the <a href="https://claude.ai/artifact/CEf4ASVMph8y9J9cESZiCV">heating plan</a>.</li>
   </ul>
@@ -281,7 +282,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
   <div class="cols" style="margin-top:10px">
     <ul>
       <li><b>From the model:</b> walls, fixtures, the furnace and water heater, the chimney, and the joists. Also every drain, trap, vent and cleanout drawn solid: <code>Drain/DrainAssembly.FCStd</code> (both baths, the building drain, the sewer exit), <code>DrainLaundry.FCStd</code> and <code>DrainAddOn.FCStd</code> (kitchen). The master shower drain point is from <code>Main/build_main_interior.py</code>.</li>
-      <li><b>Your decisions:</b> the PEX manifold on the utility-room east wall; one line per room with a splitter in the room; the lines in the east-wall joists.</li>
+      <li><b>Your decisions:</b> the PEX manifold on the utility-room east wall; one line per room with a splitter in the room; the lines hung under the east-wall joists, beside the building drain.</li>
       <li><b>Placed by this plan:</b> the manifold model (Viega ManaBloc 49615, P5; any valved PEX manifold with enough ports works), the manifold position along the wall, the routes from each splitter to its fixtures, the splitter spots, the radiant manifold, the washer box, the ice-maker box and the hose bibb. The 3 in. main vent stack is drawn in the northwest corner of the master shower; the model still has it at X 6549, Y 6513, so move it in the CAD.</li>
     </ul>
     <ul>
@@ -369,7 +370,7 @@ function chim(main){let s=R([9855,11659,4293,5080],'chim');for(let i=1;i<9;i++){
  s+=main?R([10021,11494,5080,5537],'fix')+T(10757,5320,'HEARTH','fixt'):R([10021,11494,3835,4293],'fix')+T(10757,4060,'HEARTH','fixt');
  return s+T(10757,4686,'CHIMNEY','fixt','style="font-size:130px;fill:var(--ink)"')}
 
-const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5842.4,4635.7,4724.6],[6604.4,7061.6,4635.7,4724.6],[7925.2,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6788.6,6877.5,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
+const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5583.6,4635.7,4724.6],[6345.6,6802.8,4635.7,4724.6],[7666.4,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6529.7,6618.6,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
 
 /* ===================== data (world mm: X = south, Y = east) ===================== */
 // fixtures: drain point d, supply point s, zone line, water c/h, DFU, trap, WSFU
@@ -382,7 +383,7 @@ const FX=[
  {id:'ms',n:'Shower',room:'Master bath',lv:'m',d:[7440,6765],s:[7540,7125],pc:[7560,6990],ph:[7560,7260],c:1,h:1,dfu:2,trap:'2 in. P-trap',drain:'48 in. linear drain along the south wall, end outlet',wsfu:1.4,vent:'2 in. in the wet wall',st:'ok',z:'mb',note:'Linear drain along the south wall replaces the S-trap.'},
  {id:'ks',n:'Kitchen sink',room:'Kitchen (AddOn)',lv:'a',d:[13570,13688],s:[13570,13880],pc:[13250,13900],ph:[13850,13900],c:1,h:1,dfu:2,trap:'P-trap, turned to face south',drain:'2 in.',wsfu:1.4,vent:'2 in., rising straight up in the east wall in the first stud bay south of the window, to the attic',st:'ok',z:'kt',note:'Trap arm runs south through the sink and next base cabinet to a sanitary tee in the wall, so the vent rises without a flat run below the flood rim and needs no air admittance valve.'},
  {id:'dw',n:'Dishwasher',room:'Kitchen (AddOn)',lv:'a',d:null,s:[12810,13880],c:0,h:1,dfu:0,trap:'—',drain:'high loop to the sink tailpiece (model)',wsfu:1.4,vent:'—',st:'ok',z:'kt',note:'Counted with the sink for DFU.'},
- {id:'rf',n:'Refrigerator ice and water',room:'Kitchen (AddOn)',lv:'a',d:null,s:[15130,8630],c:1,h:0,dfu:0,trap:'—',drain:'—',wsfu:0,vent:'—',st:'add',z:'kt',note:'Recessed ice-maker box with a quarter-turn stop.'},
+ {id:'rf',n:'Refrigerator ice and water',room:'Kitchen (AddOn)',lv:'a',d:null,s:[15130,8630],back:1,c:1,h:0,dfu:0,trap:'—',drain:'—',wsfu:0,vent:'—',st:'add',z:'kt',note:'Recessed ice-maker box with a quarter-turn stop. Its line runs back west from the island splitter right beside the incoming kitchen lines, in the same joist bay, then south across the joists to the box.'},
  {id:'lt',n:'Laundry sink',room:'Laundry',lv:'b',d:[14977,7440],s:[14977,7690],pc:[14777,7740],ph:[15177,7740],c:1,h:1,dfu:2,trap:'1½ in.',drain:'2 in. on the slab (model)',wsfu:1.4,vent:'air admittance valve at the wall',st:'ok',z:'ld',note:'Vent tee at the wall with an AAV.'},
  {id:'cw',n:'Clothes washer',room:'Laundry',lv:'b',d:[15637,7700],s:[15637,7740],pc:[15520,7740],ph:[15770,7740],c:1,h:1,dfu:2,trap:'2 in.',drain:'2 in. standpipe in a washer box',wsfu:1.4,vent:'shares the laundry AAV',st:'add',z:'ld',note:'Recessed washer box with hammer arrestors; its arm joins the laundry vent tee.'},
  {id:'fd',n:'Floor drain and sump pit',room:'Utility',lv:'b',d:[7315,7112],s:null,c:0,h:0,dfu:2,trap:'2 in.',drain:'existing pit with a sump pump, lifting into the building drain',wsfu:0,vent:'needed if it takes the laundry (fix 4)',st:'fix',z:'',note:'Takes the floor drain and the laundry; the pump lifts them up the 2 in. pipe into the building drain (fix 4).'},
@@ -396,10 +397,10 @@ const FXM=Object.fromEntries(FX.map(f=>[f.id,f]));
 // manifold and wet-wall lines. Lane = distance off the east wall.
 const MF=[9300,7700],RM=[10150,7700],WW=7720,LANE=24;
 const ZONES=[
- {id:'mb',n:'Master bath',dir:-1,turn:5450,to:[5450,7250],h:1,size:'¾',split:'in the floor framing under the east side of the bath, between the lavatory and WC drain bays',sp:[5450,7250]},
- {id:'hb',n:'Hall bath',dir:-1,turn:6850,to:[6850,5250],h:1,size:'¾',split:'in the floor framing under the hall bath, between the tub and the WC',sp:[6850,5250]},
+ {id:'mb',n:'Master bath',dir:-1,turn:7400,to:[7400,7650],h:1,size:'¾',wet:7650,split:'in the floor framing under the southeast corner of the shower, north of the linear drain; the lines to the lavatory and WC run north along the wet wall in line with it, then west to each fixture',sp:[7400,7650]},
+ {id:'hb',n:'Hall bath',dir:-1,turn:6560,to:[6560,5250],h:1,size:'¾',split:'in the floor framing under the hall bath, in line with the tub hot and cold, just past the foot of the tub; the lines come straight west to it in that joist bay',sp:[6560,5250]},
  {id:'bb',n:'Basement bath (future, capped)',dir:-1,turn:5150,to:[5150,7350],h:1,size:'½',split:'capped at the wall for now',sp:null,future:1},
- {id:'kt',n:'Kitchen (AddOn)',dir:1,turn:13200,to:[13200,8700],h:1,size:'¾',split:'in the AddOn floor framing just inside the rim, where the line comes in',sp:[13200,8700]},
+ {id:'kt',n:'Kitchen (AddOn)',dir:1,turn:13318,to:[13318,10798],h:1,size:'¾',east:13760,split:'in the AddOn floor framing under the south side of the island, in the joist bay the lines come in along (the one south of the kitchen drain); the refrigerator line runs back out beside them in the same bay; the sink and dishwasher lines run east together to the east wall, then along it to each fixture',sp:[13318,10798]},
  {id:'ld',n:'Laundry',dir:1,turn:15300,to:[15300,6750],h:1,size:'¾',split:'in the basement ceiling, west of the washer',sp:[15300,6750]},
  {id:'ob',n:'Outdoor (front hose bibb)',dir:1,turn:12000,to:[12000,152],h:0,size:'½',split:'none: one fixture',sp:null},
 ];
@@ -414,11 +415,14 @@ function lanes(){const L=[];let n=0,s=0;
  for(const r of RZ.filter(r=>r.dir<0))for(const t of['rs','rr'])L.push({z:r,t,lane:n++,rad:1});
  return L}
 const LN=lanes();
+// combustion air from outdoors: [label, path [X,Y]]; hoods past the AddOn's south wall
+const AIR=[['high',[[11330,7600],[11330,8480],[15700,8480],[16106,8480]]],['low',[[11580,7540],[11580,8200],[15700,8200],[16106,8200]]]];
 // gas: appliances and a tree. Ratings are typical; use the nameplates.
 const GA={gf:{n:'Furnace',btu:80000,at:[9880,5500]},gw:{n:'Water heater',btu:40000,at:[10868,5745]},gd:{n:'Dryer (DLGX3701W)',btu:22000,at:[16348,7700]},gr:{n:'Range (LRGL5823S)',btu:65000,at:[15150,11156]}};
 const GE=[ // [from,to,points,rise mm]
- ['M','A',[[9500,-500],[9500,5500]],0],['A','gf',[[9500,5500],[9880,5500]],1500],['A','B',[[9500,5500],[9500,6000]],0],
- ['B','gw',[[9500,6000],[10868,6000],[10868,5745]],1500],['B','C',[[9500,6000],[9500,7000]],0],['C','D',[[9500,7000],[9500,7250],[15150,7250]],0],
+ // one straight trunk south in front of the furnace and the water heater to the utility-room south wall, along that wall to the wet wall, then south along the wet wall
+ ['M','A',[[8610,-500],[8610,6000],[9750,6000]],0],['A','gf',[[9750,6000],[9750,5500],[9880,5500]],1500],['A','B',[[9750,6000],[10868,6000]],0],
+ ['B','gw',[[10868,6000],[10868,5745]],1500],['B','D',[[10868,6000],[11600,6000],[11600,7250],[15150,7250]],0],
  ['D','gr',[[15150,7250],[15150,11156]],1000],['D','gd',[[15150,7250],[16348,7250],[16348,7700]],1500]];
 // drains and vents (from the model)
 const DW=[
@@ -448,8 +452,6 @@ const FUT=[[[5250,5500],[5250,7000],[6950,7000],[6950,7450]],[[5372,6300],[5250,
 /* ===================== fixes ===================== */
 const ISS=[
  {k:4,t:'Sump pit: keep it; check the lid, vent and check valve',b:'Decided: keep the existing pit and pump. The 4 in. sewer leaves the east wall 59 in. above the slab, so nothing on the slab drains by gravity. The floor drain and the laundry drain go into the existing sump pit, and its pump lifts them up the 2 in. pipe into the shower drop and the building drain. Keep it. Because the pit takes laundry waste, code treats it as a sewage sump (MRC P3007): it needs a gas-tight lid, a vent, and a check valve and a full-open valve on the discharge. Check what is there now. If the lid is open or loose, fit a sealed basin lid with a vent and a discharge grommet. The future basement bath would need a sewage ejector, planned with that bath.',at:[['b',7850,6750],['b',6706,8550]]},
- {k:7,t:'Combustion air for the utility room',b:'',at:[['b',8200,6150]],calc:'air'},
- {k:8,t:'Chimney liner',b:'The furnace and water heater vents run into the masonry chimney. A masonry chimney serving gas appliances needs a listed liner sized for them (MRC Chapter 24, venting). If the furnace becomes a 90 % unit vented in PVC, the water heater is left alone in the chimney. It then needs a liner sized for it alone, or a power-vent heater.',at:[['b',10700,4500]]},
 
 ];
 
@@ -468,9 +470,7 @@ const GROWS=[10,20,30,40,50,60,70,80,90,100,125,150],GT={'½':[172,118,95,81,72,
 const GRI=GROWS.findIndex(r=>r>=GLEN);
 const GS=['½','¾','1','1¼'],gsize=cfh=>GS.find(s=>GT[s][GRI]>=cfh)||'1½';
 // combustion air
-const UT=[6756,11709,4725,7773],UH=2336.8-101.6;
-const utilVol=(UT[1]-UT[0])*(UT[3]-UT[2])*UH/(FT**3),utilBtu=GA.gf.btu+GA.gw.btu,needVol=utilBtu/1000*50;
-ISS.find(i=>i.calc==='air').b=`The furnace and water heater burn ${utilBtu/1000}k Btu/h. Room air counts only at 50 ft³ per 1,000 Btu/h, so they need ${needVol.toLocaleString()} ft³. The utility room holds about ${Math.round(utilVol/10)*10} ft³ (MRC G2407.5). Open it to the rest of the basement with two grilles of ${Math.max(100,utilBtu/1000)} in.² each, one within 12 in. of the ceiling and one within 12 in. of the floor. Or buy direct-vent units that take outdoor air.`;
+const UT=[6619,11709,4725,7773],UH=2336.8-101.6;
 
 /* ===================== drawing helpers ===================== */
 const P=a=>'M'+a.map(([X,Y])=>Y+','+X).join('L');
@@ -484,8 +484,14 @@ function linePath(l){ // world points of a wet-wall line
 const UP=['mb','hb','rm','rh']; // upstairs-bath lines: P2 shows them to the turn, P1 from the turn on
 function fixBranches(z){ // splitter to each fixture's stubs, in the floor framing below
  const fx=FX.filter(f=>f.z===z.id&&f.s&&f.st!=='future');let s='',i=0;
+ // z.east: lines run east together from the splitter to the wall, then along it to each fixture (ordered by X so none cross)
+ const ex=z.east?fx.flatMap(f=>f.back?[]:[['c',f.c,cpos(f)],['h',f.h,hpos(f)]].filter(a=>a[1]).map(a=>a[2][0])).sort((a,b)=>a-b):[];
  for(const f of fx){for(const[t,on,at]of[['c',f.c,cpos(f)],['h',f.h,hpos(f)]]){if(!on)continue;
-   const off=(i++)*45-60,y=z.sp[1]+off,pts=[[z.sp[0],y],[at[0],y],at];
+   const off=(i++)*45-60,y=z.sp[1]+off,j=ex.indexOf(at[0]),ey=z.east+j*40,lx=z.sp[0]+j*45;
+   // z.wet: rows run north along the wet wall, then west to each fixture; the farthest fixture takes the row nearest the wall so none cross
+   const wx=z.wet?fx.flatMap(f=>[['c',f.c,cpos(f)],['h',f.h,hpos(f)]].filter(a=>a[1]).map(a=>a[2][0])).sort((a,b)=>a-b):[];
+   const pts=z.wet?[[z.sp[0],z.sp[1]],[z.sp[0],z.wet-wx.indexOf(at[0])*45],[at[0],z.wet-wx.indexOf(at[0])*45],at]:f.back?[[z.sp[0],z.sp[1]],[z.sp[0]+100,z.sp[1]],[z.sp[0]+100,at[1]],at] // back: run back beside the incoming line, then over
+    :z.east?[[z.sp[0],z.sp[1]],[lx,z.sp[1]],[lx,ey],[at[0],ey],at]:[[z.sp[0],y],[at[0],y],at];
    s+=`<g class="${cls(t).split(' ')[1]}">${tip(`${t==='c'?'Cold':'Hot'} ½ in. PEX — ${z.n} splitter to the ${f.n.toLowerCase()}`)}<path class="${cls(t).split(' ')[0]}" style="stroke-width:18" d="${P(pts)}"/></g>`}}
  return s}
 function cls(t){return{c:'pc L-c',h:'ph L-h',rs:'pr L-r',rr:'pr L-r'}[t]}
@@ -533,13 +539,13 @@ function drawMain(){let s='';
  s+=wasteSvg('m');
  for(const l of LN)if(UP.includes(l.z.id)&&!l.rad){const p=linePath(l);s+=`<g class="${cls(l.t).split(' ')[1]}">${tip(zname(l)+' — from the wet wall (P2) to '+(l.rad?'the floor':'the splitter'))}<path class="${cls(l.t).split(' ')[0]}" style="stroke-width:18" d="${P(p)}"/></g>`}
  for(const z of ZONES)if(UP.includes(z.id)||z.id==='kt')s+=fixBranches(z);
- s+=`<g>${tip('PEX manifold, in the basement below (P2 and P5)')}<rect x="${MF[1]-60}" y="${MF[0]-380}" width="132" height="760" style="fill:var(--sheet);stroke:var(--mute);stroke-width:16;stroke-dasharray:50 40"/></g>`+T(MF[0]+40,MF[1]-150,'PEX manifold (basement)','ann','style="text-anchor:end;font-size:120px"')+T(8250,WW-330,'wet wall: lines in the basement joists','lc','style="text-anchor:middle;font-size:110px" transform="rotate(-90 '+(WW-330)+' 8250)"');
+ s+=`<g>${tip('PEX manifold, in the basement below (P2 and P5)')}<rect x="${MF[1]-60}" y="${MF[0]-380}" width="132" height="760" style="fill:var(--sheet);stroke:var(--mute);stroke-width:16;stroke-dasharray:50 40"/></g>`+T(MF[0]+40,MF[1]-150,'PEX manifold (basement)','ann','style="text-anchor:end;font-size:120px"')+T(8250,WW-330,'wet wall: lines under the basement joists','lc','style="text-anchor:middle;font-size:110px" transform="rotate(-90 '+(WW-330)+' 8250)"');
  s+=fixSyms('m');
  for(const[X,Y,t,k]of VENTS)if(k!=='aav')s+=sym(k==='sm'?'vsm':'vent',X,Y,t+' — through the roof','L-v');
  for(const z of ZONES)if(z.sp&&z.dir<0||z.id==='kt')s+=sym('split',z.sp[0],z.sp[1],`Splitter — ${z.n}, ${z.split}`,'L-c');
  s+=sym('gas',...GA.gr.at,'Gas outlet — '+GA.gr.n,'L-g');
  // labels
- s+=T(13520,9700,'kitchen drain in the AddOn floor','lw','style="font-size:130px"');
+ s+=T(13100,9050,'kitchen drain in the AddOn floor','lw','style="font-size:130px"');
  s+=issSvg('m');
  s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(15600,-150)+scale(10500,16600);
  const el=document.getElementById('main');el.setAttribute('viewBox','-1100 -1000 16700 19700');el.innerHTML=s}
@@ -551,26 +557,31 @@ function drawBase(){let s='';const t=152.4;
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
  s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'FURNACE','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
- s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6579.0,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[7087.0,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
- s+=T(1500,1676,'Room A','room','style="font-size:240px"')+T(1500,6248,'Room B','room','style="font-size:240px"')+T(6450,1676,'Room C','room','style="font-size:240px"')+T(5350,3962,'Hall','room','style="font-size:200px"')+T(5150,5000,'Bath','room','style="font-size:190px;text-anchor:start"')+T(8000,5300,'Utility','room','style="font-size:240px"')+T(14200,6900,'Laundry','room','style="font-size:200px;text-anchor:end"')+T(9500,2000,'Basement (open)','room');
+ s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6320.2,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6828.2,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
+ s+=T(1500,1676,'Room A','room','style="font-size:240px"')+T(1500,6248,'Room B','room','style="font-size:240px"')+T(7500,1676,'Room C','room','style="font-size:240px"')+T(5350,3962,'Hall','room','style="font-size:200px"')+T(5150,5000,'Bath','room','style="font-size:190px;text-anchor:start"')+T(8000,5300,'Utility','room','style="font-size:240px"')+T(14200,6900,'Laundry','room','style="font-size:200px;text-anchor:end"')+T(9500,2000,'Basement (open)','room');
  // drains
  s+=wasteSvg('b');
  for(const[X,Y,t]of COS)s+=sym('co',X,Y,t,'L-w');
  for(const[X,Y,t,k]of VENTS)if(Y<7925&&k!=='sm')s+=sym(k==='aav'?'vsm':'vent',X,Y,k==='aav'?t:t+' — rises from the drain here','L-v');
+ // combustion-air ducts (outdoor air), the AddOn's edges above them
+ s+=`<g class="ann" style="stroke:var(--mut,#8a9096);stroke-width:14;stroke-dasharray:90 60"><line x1="7925" y1="7348" x2="9000" y2="7348"/><line x1="7925" y1="15313" x2="9000" y2="15313"/></g>`+T(8700,8960,'AddOn above, on piers','ann','style="font-size:100px;text-anchor:middle" transform="rotate(-90 8960 8700)"');
+ for(const[k,p]of AIR){const e=p[p.length-1];s+=`<g>${tip(`Combustion air, 8 in. duct (${k}): from outdoors past the AddOn's south wall, into the utility room ${k==='high'?'within 12 in. of the ceiling':'and down to within 12 in. of the floor'}`)}<path class="pa" d="${P(p)}"/><path class="pa2" d="${P(p)}"/><circle cx="${e[1]}" cy="${e[0]}" r="130" style="fill:none;stroke:light-dark(#2f7d8a,#6fc3cf);stroke-width:24"/></g>`}
+ s+=T(13450,8790,'two 8 in. combustion-air ducts (high, low) under the AddOn floor, to screened goosenecks past its south wall','la','style="font-size:100px;text-anchor:middle" transform="rotate(-90 8790 13450)"');
  // gas
  for(const e of GE)s+=`<g class="L-g">${tip(`Gas ${gsize(load(e[1])/1000)} in. — carries ${load(e[1])/1000}k Btu/h`)}<path class="pg" d="${P(e[2])}"/></g>`;
  for(const k of['gf','gw','gd'])s+=sym('gas',...GA[k].at,'Gas outlet — '+GA[k].n+', '+GA[k].btu/1000+'k Btu/h. Shutoff within 6 ft and a sediment trap (MRC G2419.4).','L-g');
- s+=`<g class="sym L-g">${tip('Gas meter (assumed location)')}<rect x="-500" y="9350" width="300" height="300" style="stroke:var(--gas)"/><text x="-350" y="9506" style="fill:var(--gas)">M</text></g>`;
+ s+=`<g class="sym L-g">${tip('Gas meter (assumed location)')}<rect x="-500" y="8460" width="300" height="300" style="stroke:var(--gas)"/><text x="-350" y="8616" style="fill:var(--gas)">M</text></g>`;
  // water service and heater connections
- const svc=[[7600,-500],[7600,7350],[MF[0]-150,7350],[MF[0]-150,MF[1]]],SOF=[7600,6700];
- s+=`<g class="L-c">${tip('1 in. water service from the west wall: meter, main shutoff, PRV if over 80 psi and expansion tank in Room C, then east in the joists across the hall to the softener, the ManaBloc and the heater')}<path class="pc" style="stroke-width:44" d="${P(svc)}"/><path class="pc" d="${P([[8950,7350],[8950,6150],[10760,6150],[10760,5745]])}"/></g>`;
+ // service: in at the north end of Room C, south inside its east wall, across the hall beside the utility room's north wall, over the softener, on to the wet wall and the manifold
+ const SVX=6050,SVS=6790,svc=[[SVX,-500],[SVX,2950],[SVS,2950],[SVS,7350],[MF[0]-150,7350],[MF[0]-150,MF[1]]],SOF=[6860,5982];
+ s+=`<g class="L-c">${tip('1 in. water service from the west wall: meter, main shutoff, PRV if over 80 psi and expansion tank in Room C, then east in the joists to the east side of Room C, south, and across the hall beside the north wall of the utility room to the softener, then along that wall to the wet wall, the ManaBloc and the heater')}<path class="pc" style="stroke-width:44" d="${P(svc)}"/><path class="pc" d="${P([[8950,7350],[8950,6150],[10760,6150],[10760,5745]])}"/></g>`;
  // Room C: meter, shutoff, PRV, expansion tank along the service
- s+=`<g class="sym L-c">${tip('Water meter, in Room C')}<rect x="300" y="7450" width="300" height="300" style="stroke:var(--cold)"/><text x="450" y="7606" style="fill:var(--cold)">W</text></g>`;
- s+=`<g class="sym L-c">${tip('1 in. full-port main shutoff, in Room C (MRC P2903.9.1)')}<path d="M800,7470L1100,7730L1100,7470L800,7730Z" style="stroke:var(--ink);stroke-width:18;fill:var(--sheet)"/></g>`;
- s+=`<g class="sym L-c">${tip('Pressure-reducing valve, only if over 80 psi (MRC P2903.3.1), in Room C')}<rect x="1300" y="7460" width="420" height="280" style="stroke:var(--ink);stroke-dasharray:60 40;fill:var(--sheet)"/><text x="1510" y="7606" style="font-size:130px">PRV</text></g>`;
- s+=`<g class="sym L-c">${tip('Thermal expansion tank on the cold main, in Room C (MRC P2903.4)')}<path class="pc" d="M2050,7600L2050,8000"/><ellipse cx="2050" cy="8170" rx="170" ry="190" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/></g>`;
+ s+=`<g class="sym L-c">${tip('Water meter, in Room C')}<rect x="300" y="${SVX-150}" width="300" height="300" style="stroke:var(--cold)"/><text x="450" y="${SVX+6}" style="fill:var(--cold)">W</text></g>`;
+ s+=`<g class="sym L-c">${tip('1 in. full-port main shutoff, in Room C (MRC P2903.9.1)')}<path d="M800,${SVX-130}L1100,${SVX+130}L1100,${SVX-130}L800,${SVX+130}Z" style="stroke:var(--ink);stroke-width:18;fill:var(--sheet)"/></g>`;
+ s+=`<g class="sym L-c">${tip('Pressure-reducing valve, only if over 80 psi (MRC P2903.3.1), in Room C')}<rect x="1300" y="${SVX-140}" width="420" height="280" style="stroke:var(--ink);stroke-dasharray:60 40;fill:var(--sheet)"/><text x="1510" y="${SVX+6}" style="font-size:130px">PRV</text></g>`;
+ s+=`<g class="sym L-c">${tip('Thermal expansion tank on the cold main, in Room C (MRC P2903.4)')}<path class="pc" d="M2050,${SVX}L2050,${SVX+400}"/><ellipse cx="2050" cy="${SVX+570}" rx="170" ry="190" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/></g>`;
  // softener in the utility room, on the service before the ManaBloc and the heater tee
- s+=`<g class="sym L-c">${tip('Water softener, with a bypass valve; drains to the sump pit through an air gap')}<circle cx="${SOF[1]-260}" cy="${SOF[0]}" r="170" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/><rect x="${SOF[1]-1250}" y="${SOF[0]+100}" width="450" height="450" rx="60" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/><text x="${SOF[1]-1025}" y="${SOF[0]+360}" style="font-size:100px;fill:var(--mute)">brine</text><text x="${SOF[1]-260}" y="${SOF[0]+45}" style="font-size:120px;fill:var(--ink)">S</text></g>`+`<g class="L-w">${tip('Softener drain to the sump pit, through an air gap')}<path class="pw" d="${P([[SOF[0]+170,SOF[1]-260],[7112+0,7315-0]].map(([a,b])=>[a,b]))}" style="stroke-width:14;stroke-dasharray:60 40"/></g>`;
+ s+=`<g class="sym L-c">${tip('Water softener, with a bypass valve; drains to the sump pit through an air gap')}<circle cx="${SOF[1]}" cy="${SOF[0]}" r="127" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/><rect x="${SOF[1]+187}" y="${SOF[0]-216}" width="381" height="432" rx="40" style="stroke:var(--ink);stroke-width:16;fill:var(--sheet)"/><text x="${SOF[1]+378}" y="${SOF[0]+35}" style="font-size:100px;fill:var(--mute);text-anchor:middle">brine</text><text x="${SOF[1]}" y="${SOF[0]+45}" style="font-size:120px;fill:var(--ink);text-anchor:middle">S</text></g>`+`<g class="L-w">${tip('Softener drain to the sump pit, through an air gap')}<path class="pw" d="${P([[SOF[0]+127,SOF[1]],[7250,SOF[1]],[7250,7050]])}" style="stroke-width:14;stroke-dasharray:60 40"/></g>`;
  s+=`<g class="L-h">${tip('¾ in. hot from the water heater to the manifold')}<path class="ph" d="${P([[10980,5745],[10980,7300],[MF[0]+150,7300],[MF[0]+150,MF[1]]])}"/></g>`;
   // wet-wall lines
  for(const l of LN){const[c1,c2]=cls(l.t).split(' ');let pts=linePath(l);if(l.z.id==='kt')pts=pts.concat([]).map(([X,Y])=>[X,Math.min(Y,8300)]);
@@ -589,8 +600,8 @@ function drawBase(){let s='';const t=152.4;
  s+=T(7550,7320,'3 in. building drain','lw','style="text-anchor:middle;font-size:120px" transform="rotate(-90 7320 7550)"');
  s+=T(6450,8130,'4 in. sewer out, 59 in. up','lw','style="font-size:130px;text-anchor:end" transform="rotate(-90 8130 6450)"');
  s+=T(12200,8200,'laundry drain on the slab','lw','style="font-size:120px;text-anchor:middle" transform="rotate(-90 8200 12200)"');
- s+=T(7450,2600,'1 in. water service','lc','style="text-anchor:middle;font-size:110px"')+T(7400,1150,'meter · shutoff · PRV · expansion tank','ann','style="text-anchor:middle;font-size:110px"')+T(7400,6440,'softener','ann','style="text-anchor:middle;font-size:120px"');
- s+=T(9700,2600,'1 in. gas from the west wall','lg','style="text-anchor:middle;font-size:120px"');
+ s+=T(5950,2600,'1 in. water service','lc','style="text-anchor:middle;font-size:110px"')+T(6400,880,'meter · shutoff · PRV · expansion tank','ann','style="text-anchor:middle;font-size:110px"')+T(7260,6170,'softener','ann','style="text-anchor:middle;font-size:120px"');
+ s+=T(8810,2600,'1 in. gas from the west wall, 6 in. south of the Room C wall','lg','style="text-anchor:middle;font-size:120px"');
  s+=T(11900,2600,'½ in. to the hose bibb','lc','style="font-size:120px;text-anchor:middle"');
  s+=issSvg('b');
  s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(8650,-150)+scale(500,17500);
@@ -638,14 +649,14 @@ function drawSec(){let s='';const z=v=>-v,L=(a,c,w,extra='')=>`<path class="${c}
 
 /* ===================== P4 static joists ===================== */
 function drawJoists(){let a='';for(let i=0;i<3;i++){const x=70+i*192;a+=`<rect class="wood" x="${x}" y="54" width="18" height="108"/>`;
-  a+=`<circle class="hole" cx="${x+9}" cy="96" r="7.5"/><circle class="hole" cx="${x+9}" cy="122" r="7.5"/>`}
- a+=`<line x1="20" y1="94" x2="610" y2="94" style="stroke:var(--cold);stroke-width:3"/><line x1="20" y1="98" x2="620" y2="98" style="stroke:var(--hot);stroke-width:3;stroke-dasharray:8 3"/><line x1="20" y1="120" x2="620" y2="120" style="stroke:var(--cold);stroke-width:3"/><line x1="20" y1="124" x2="620" y2="124" style="stroke:var(--rad);stroke-width:3;stroke-dasharray:3 3"/>`;
+  if(i!==1)a+=`<path class="strap" d="M${x-2},162L${x-2},180L${x+20},180L${x+20},162"/>`} // a clip at every other joist
+ a+=`<line x1="20" y1="166" x2="620" y2="166" style="stroke:var(--cold);stroke-width:3"/><line x1="20" y1="170" x2="620" y2="170" style="stroke:var(--hot);stroke-width:3;stroke-dasharray:8 3"/><line x1="20" y1="174" x2="620" y2="174" style="stroke:var(--cold);stroke-width:3"/><line x1="20" y1="178" x2="620" y2="178" style="stroke:var(--rad);stroke-width:3;stroke-dasharray:3 3"/>`;
  document.getElementById('wwjoists').innerHTML=a;
  document.getElementById('jnotes').innerHTML=[
-  '<b>Wet wall:</b> the lines hug the east wall: bore the holes in the east joists from about 2 in. to 10 in. in from the inside face of the foundation wall, between the wall and the building drain, which hangs about 13 in. off the wall. A right-angle drill reaches that close. Bore every joist in one straight line, in two staggered rows.',
-  '<b>PEX in holes:</b> leave room for it to grow and slide. Use a 1¼ in. hole for one ¾ in. line or two ½ in. lines. Add a plastic grommet so it doesn\'t tick on the wood. Insulate the hot lines.',
-  '<b>Keep water and wire apart:</b> the electrical trunk is bored just west of the center beam (electrical sheet E4). The water runs along the east wall, so the two never share joist holes.',
-  '<b>Radiant leaders</b> take the next lanes west of the water lines in the same holes; see the heating plan.',
+  '<b>Wet wall:</b> the lines hug the east wall, hung under the joists from about 1 in. to 10 in. in from the inside face of the foundation wall, between the wall and the building drain, which hangs about 13 in. off the wall. That is space the drain already takes below the joists, so nothing is lost. Where the bundle meets the top plate of the basement bath partition and of the utility room\'s south wall, bore the plates for it.',
+  '<b>PEX on clips:</b> support it at least every 32 in. (MRC Table P2605.1), a clip on every other joist, with plastic clips or J-hooks that let it slide as it grows. Keep the runs straight and parallel. Insulate the hot lines.',
+  '<b>Keep water and wire apart:</b> the electrical trunk is bored just west of the center beam (electrical sheet E4). The water hangs along the east wall, so the two never meet.',
+  '<b>Radiant leaders</b> hang beside the water lines, west of them, under the joists; see the heating plan.',
   '<b>Drains:</b> no drain crosses a joist. They run along the bays and drop to the building drain, which hangs under the joists by the east wall. Never notch a joist for a pipe.',
   '<b>Gas</b> hangs below the joists on straps. If it is CSST, bond it per the Michigan electrical amendment (250.104(B)) and keep it 6 in. from the wet-wall bundle.'
  ].map(t=>`<li>${t}</li>`).join('')}
@@ -673,7 +684,7 @@ function drawSizing(){
 function drawSched(){document.querySelector('#sched tbody').innerHTML=FX.map(f=>`<tr><td><b>${esc(f.n)}</b>${f.note?`<div class="note">${esc(f.note)}</div>`:''}</td><td>${esc(f.room)}</td><td class="n">${f.c||f.h?[f.c?'C':'',f.h?'H':''].filter(Boolean).join(' + ')+(f.wsfu?` · ${f.wsfu} WSFU`:''):'—'}</td><td class="n">${f.dfu||'—'}</td><td class="n">${esc(f.trap)}</td><td>${esc(f.drain)}</td><td>${esc(f.vent)}</td><td><span class="st ${f.st}">${{ok:'model',fix:'fix',add:'add',future:'future'}[f.st]}</span></td></tr>`).join('');
  const rows=[];for(const z of ZONES){const fx=FX.filter(f=>f.z===z.id).map(f=>f.n.toLowerCase()).join(', ');rows.push(`<tr><td>${esc(z.n)}</td><td class="n">${z.h?'C + H':'C'}, ${z.size} in.</td><td>${esc(fx)}${z.sp?'. Splitter '+esc(z.split)+'.':''}</td></tr>`)}
  document.querySelector('#bundle tbody').innerHTML=rows.join('');
- const W=LN.filter(l=>!l.rad),nN=W.filter(l=>l.z.dir<0).length,rN=LN.filter(l=>l.rad).length;document.getElementById('bundlenote').textContent=`${W.length} water lines: ${nN} north of the manifold and ${W.filter(l=>l.z.dir>0).length} south. The ${rN} radiant leaders from the heating plan share the north holes, so at one or two lines per 1¼ in. hole that is up to ${Math.ceil((nN+rN)/2)} holes per joist on the north side.`;}
+ const W=LN.filter(l=>!l.rad),nN=W.filter(l=>l.z.dir<0).length,rN=LN.filter(l=>l.rad).length;document.getElementById('bundlenote').textContent=`${W.length} water lines: ${nN} north of the manifold and ${W.filter(l=>l.z.dir>0).length} south. The ${rN} radiant leaders from the heating plan hang beside the north lines, so up to ${nN+rN} lines run under the joists on the north side. At about 1⅜ in. each that is ${Math.round((nN+rN)*1.375)} in. side by side, so hang them in two layers in the 11 in. between the foundation wall and the building drain.`;}
 function drawFigs(){const now=FX.filter(f=>f.st!=='future');document.getElementById('figs').innerHTML=[['',ZONES.length,'manifold lines, one per room'],['',now.length,'fixtures and outlets now'],['',sum(now,f=>f.dfu),'drainage fixture units'],['',gpm(sum(now,f=>f.wsfu)).toFixed(0)+' gpm','peak water demand'],['',load('M')/1000+'k','Btu/h of gas'],['a',ISS.filter(i=>!i.d).length,'fixes before rough-in']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
  document.getElementById('fixlist').innerHTML=ISS.map(i=>`<li class="${i.d?'d':i.ok?'ok':''}"><span class="k">${i.k}</span><span><b>${esc(i.t)}${i.ok?' <em class="tag">in the drawings</em>':''}</b>${esc(i.b)}</span></li>`).join('')}
 /* ===================== P5 manifold hookup ===================== */
@@ -689,7 +700,8 @@ function drawManifold(){let s='';
  // joists end-on, with the rim behind; bays every 16 in.
  s+=`<rect x="10" y="${JT}" width="1240" height="${JB-JT}" style="fill:var(--fix);stroke:var(--line)"/>`;
  for(let x=90;x<1250;x+=16*K)s+=`<rect class="wood" x="${x}" y="${JT}" width="${1.5*K}" height="${JB-JT}"/>`;
- s+=tx(20,JB+18,'floor joists, end-on, 16 in. o.c.','m','style="font-size:12px"');
+ s+=tx(20,JB-6,'floor joists, end-on, 16 in. o.c.','m','style="font-size:12px"');
+ s+=tx(20,JB+68,'lines clipped under the joists, in the band the building drain takes','m','style="font-size:12px"');
  s+=`<line x1="10" y1="${SL}" x2="1250" y2="${SL}" style="stroke:var(--ink);stroke-width:3"/>`+tx(1250,SL+18,'slab','m','text-anchor="end"');
  // ---- the ManaBloc: a vertical bar, 9 ports down each side.
  // Left side: H1-H8 hot, the internal divider, then C10 cold. Right side: C1-C9, all cold.
@@ -699,8 +711,8 @@ function drawManifold(){let s='';
  // backer board behind it
  s+=`<rect x="${CX-150}" y="${YT-50}" width="300" height="${YB-YT+110}" style="fill:light-dark(#efe4cf,#3a3326);stroke:var(--mute);stroke-width:1"/>`;
  s+=tx(CX-14,YB+42,'¾ in. plywood backer, anchored to the wall','m','text-anchor="end" style="font-size:11px"');
- // run heights in the joists (inches above the slab pitch 6 px): outer lines turn lower, so nothing crosses except at the centre
- const LV={H4:133,C5:133,H3:126,C4:126,C1:119,C3:119,C2:112,H1:105,H2:98},FEED=91;
+ // run heights under the joists, one layer per 1 in.: outer lines turn lower, so nothing crosses except at the centre
+ const LV0={H4:133,C5:133,H3:126,C4:126,C1:119,C3:119,C2:112,H1:105,H2:98},LV=Object.fromEntries(Object.entries(LV0).map(([k,v])=>[k,v-98+JB+14])),FEED=JB+6;
  const COL={H1:CX-82,H2:CX-92,H3:CX-102,H4:CX-112,C1:CX+82,C2:CX+92,C3:CX+102,C4:CX+112,C5:CX+122};
  const R1=40,R2=30;
  const arc=(x0,y0,x1,y1,r,sw)=>`A${r},${r} 0 0 ${sw} ${x1},${y1}`;
@@ -719,7 +731,7 @@ function drawManifold(){let s='';
      const endX=turn<0?10:1250,xt=col+turn*R2;
      const sw2=turn<0?0:1;
      const d=`M${xs},${y}L${xb},${y}A${R1},${R1} 0 0 ${sd<0?1:0} ${col},${y-R1}L${col},${lv+R2}A${R2},${R2} 0 0 ${turn<0?0:1} ${xt},${lv}L${endX},${lv}`;
-     linesG+=`<g>${tip(`${t==='c'?'Cold':'Hot'} port ${lab}: ${nm(z)}, ${big?'¾':'½'} in. PEX, up the wall and ${turn<0?'north':'south'} through the joists`)}${lineSVG(d,t,big)}</g>`;
+     linesG+=`<g>${tip(`${t==='c'?'Cold':'Hot'} port ${lab}: ${nm(z)}, ${big?'¾':'½'} in. PEX, up the wall and ${turn<0?'north':'south'} under the joists`)}${lineSVG(d,t,big)}</g>`;
      runs.push([lab,z,t,lv,turn])}
    else g+=`<line x1="${xa}" y1="${y-5}" x2="${xa}" y2="${y+5}" class="vl" style="stroke-width:3.5"/>`;   // capped
    const lx=sd<0?CX-122:CX+132;
@@ -729,7 +741,7 @@ function drawManifold(){let s='';
  // hot feed from the heater: up into the joists, over, and down into the top hot inlet
  const HX=495,HT=430,HIX=CX-BW/4;
  const feed=`M${HX},${HT}L${HX},${FEED+R2}A${R2},${R2} 0 0 1 ${HX+R2},${FEED}L${HIX-R2},${FEED}A${R2},${R2} 0 0 1 ${HIX},${FEED+R2}L${HIX},${YT-14}`;
- s+=`<g>${tip('¾ in. hot from the heater: up into the joists, over, and down into the ManaBloc hot supply inlet (Viega wants 36 in. or more of tube when the ManaBloc is above the heater)')}${lineSVG(feed,'h',1)}</g>`;
+ s+=`<g>${tip('¾ in. hot from the heater: up to the joists, over under them, and down into the ManaBloc hot supply inlet (Viega wants 36 in. or more of tube when the ManaBloc is above the heater)')}${lineSVG(feed,'h',1)}</g>`;
  s+=linesG;
  // body, valves, ends
  s+=`<rect x="${CX-BW/2}" y="${YT}" width="${BW}" height="${YB-YT}" rx="4" style="fill:light-dark(#2b2e31,#0d0e0f);stroke:var(--ink);stroke-width:1.5"/>`;
@@ -749,7 +761,7 @@ function drawManifold(){let s='';
  // dimensions
  const DX=1130;s+=`<line class="dl" x1="${DX}" y1="${SL}" x2="${DX}" y2="${YT}"/><line class="dl" x1="${DX-6}" y1="${YT}" x2="${DX+6}" y2="${YT}"/><line class="dl" x1="${CX+150}" y1="${YT}" x2="${DX+6}" y2="${YT}" style="stroke-dasharray:3 3"/>`;
  s+=tx(DX+8,(SL+YT)/2+40,`${TOPI} in. to the top`,'m','style="font-size:12px"')+tx(DX+8,(SL+YT)/2+55,'(Viega: 4–6 ft)','m','style="font-size:12px"');
- s+=`<line class="dl" x1="${DX+100}" y1="${SL}" x2="${DX+100}" y2="${JB}"/>`+tx(DX+94,JB+24,'joists 89 in.','m','text-anchor="end" style="font-size:12px"')+tx(DX+94,JB+39,'above the slab','m','text-anchor="end" style="font-size:12px"');
+ s+=`<line class="dl" x1="${DX+100}" y1="${SL}" x2="${DX+100}" y2="${JB}"/>`+tx(DX+94,JB+78,'joists 89 in.','m','text-anchor="end" style="font-size:12px"')+tx(DX+94,JB+93,'above the slab','m','text-anchor="end" style="font-size:12px"');
  s+=`<line x1="1010" y1="${SL-70}" x2="${1010+12*K}" y2="${SL-70}" style="stroke:var(--ink);stroke-width:2"/>`+tx(1010,SL-76,'scale: 12 in.','m','style="font-size:11px"');
  // run labels above the joists, with leaders
  const lab=(r,x)=>{const[p,z,t,y]=r;return `<line class="dl" x1="${x}" y1="${JT-16}" x2="${x}" y2="${y}" style="stroke-dasharray:2 2"/><circle cx="${x}" cy="${y}" r="2.2" style="fill:var(--ink)"/>`+`<text x="${x}" y="${JT-20}" style="font-size:11px;text-anchor:middle">${esc(nm(z))} <tspan style="font-weight:700;fill:var(--${t==='c'?'cold':'hot'})">${t.toUpperCase()}</tspan></text>`};

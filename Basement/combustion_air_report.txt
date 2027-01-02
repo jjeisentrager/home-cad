@@ -1,0 +1,15 @@
+softener built
+AirHigh                vol 5890696  X[11228,16207] Y[7600,8582] Z[2019,2851]
+AirHigh_HoodScreen     vol 113212  X[15997,16216] Y[8370,8590] Z[2488,2492]
+AirHigh_RoomGrille     vol 121626  X[11216,11444] Y[7598,7602] Z[2006,2233]
+AirHigh_Sleeve         vol 1236398  X[11216,11444] Y[7773,7925] Z[2007,2234]
+AirLow                 vol 7089439  X[11478,16207] Y[7439,8302] Z[302,2851]
+AirLow_HoodScreen      vol 113212  X[15997,16216] Y[8090,8310] Z[2488,2492]
+AirLow_RoomGrille      vol 121626  X[11466,11693] Y[7426,7654] Z[300,303]
+AirLow_Sleeve          vol 1236398  X[11466,11694] Y[7773,7925] Z[2007,2234]
+recompute errors: 3
+Basement saved
+Softener       X[6639.0,7080.8] Y[5827.0,6555.0] Z[101.6,1878.2]
+CombustionAir  X[11203.3,16233.1] Y[7413.3,8606.7] Z[300.1,2876.7]
+GuiUp 1
+DONE

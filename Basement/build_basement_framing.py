@@ -6,8 +6,9 @@ door slabs), then link the result into Basement.FCStd's Assembly.
 
   Room A  (under main-floor Bedroom 2, WEST side)  : 120" wide x 220" long
   Room B  (under the Master bedroom,   EAST side)  : 120" wide x 190" long
-  Bathroom (south of Room B, EAST side)            : 120" wide x ~68" long
-           (its south wall clears the 4" sewer by 1")
+  Bathroom (south of Room B, EAST side)            : 120" wide x ~57.6" long
+           (its south wall stands 1" north of the 4" sewer drop, so the
+           drop, the sewer and the sump discharge are in the utility room)
   Utility  (south of the bath, EAST side)          : 120" wide x ~190" long
   Room C   (south of Room A, WEST side, across from the bath): 100" along
            the hall x 120" (west foundation to the hall wall)
@@ -71,12 +72,13 @@ A_Y1 = FDN_IN + ROOM_W               # 3200.4  (room A interior east face)
 B_X1 = FDN_IN + B_LEN                # 4978.4
 B_Y0 = EAST_IN - ROOM_W              # 4724.4  (room B interior west face)
 BATH_X0 = B_X1 + T                   # 5067.3
-# The bath/utility partition sits just south of the 4" sewer (centreline
-# X 6706, 4.5" OD) where it leaves through the east wall: its north face
-# clears the pipe by 1". (It used to be centred on the pipe.)
-SEWER_X, SEWER_R = 6706.0, 4.5 * IN / 2
-BATH_X1 = SEWER_X + SEWER_R + 1.0 * IN   # 6788.6 (bath ~67.8" long)
-UT_X0 = BATH_X1 + T                  # 6756.4
+# The bath/utility partition sits just NORTH of the 4" sewer drop (centreline
+# X 6706; its 4" sanitary-tee hubs reach X 6644): its south face clears the
+# hubs by 1", so the drop, the sewer and the sump discharge are all on the
+# utility side. (It used to stand 1" south of the pipe, on the bath side.)
+SEWER_X, SEWER_HUB_R = 6706.0, 62.0
+BATH_X1 = SEWER_X - SEWER_HUB_R - 1.0 * IN - T   # 6529.7 (bath ~57.6" long)
+UT_X0 = BATH_X1 + T                  # 6618.6
 UT_X1 = 11709.4                      # south wall unchanged (utility ~190" long)
 CHIM_X0, CHIM_X1 = 9855.2, 11658.6   # chimney mass N/S faces (stands on the hall-wall line)
 PART_C = BATH_X1 + T / 2.0           # partition centre
@@ -113,7 +115,10 @@ def bx(ax, a0, a1, p0, z0, z1):
 
 # Stud bays kept clear for pipes crossing a wall: wall -> [(a0, a1)] along its axis.
 # The 3 in. building drain crosses the utility room's south wall at Y 7402-7491.
-PIPE_CLEAR = {"Util_SouthWall": [(7396.0, 7497.0)]}
+# The building drain junction and the main-vent elbows cross the bath/utility
+# partition at Y 7213-7509.
+PIPE_CLEAR = {"Util_SouthWall": [(7396.0, 7497.0)],
+              "Bath_UtilPartition": [(7207.0, 7515.0)]}
 
 
 def wall(ax, a0, a1, p0, doors, name=""):

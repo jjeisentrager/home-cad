@@ -6,18 +6,18 @@ RoomB_HallWall   X[152.4,5067.3] Y[4635.7,4724.6] Z[101.6,2362.0]
 RoomB_SouthWall  X[4978.4,5067.3] Y[4724.6,7772.6] Z[101.6,2362.0]
 BathUtil_HallWall X[5067.3,9855.2] Y[4635.7,4724.6] Z[101.6,2362.0]
 Util_HallWall_S  X[11658.6,11709.4] Y[4635.7,4724.6] Z[101.6,2362.0]
-Bath_UtilPartition X[6788.5,6877.4] Y[4724.6,7772.6] Z[101.6,2362.0]
+Bath_UtilPartition X[6529.7,6618.6] Y[4724.6,7772.6] Z[101.6,2362.0]
 Util_SouthWall   X[11709.4,11798.3] Y[4635.7,7772.6] Z[101.6,2362.0]
 Door_RoomA       X[3073.4,3108.3] Y[2387.6,3200.4] Z[101.6,2133.6]
 Door_RoomB       X[3073.4,3108.3] Y[4724.6,5537.4] Z[101.6,2133.6]
 Door_RoomC       X[6692.9,6727.8] Y[2387.6,3200.4] Z[101.6,2133.6]
-Door_Bath        X[6544.1,6579.0] Y[4724.6,5435.8] Z[101.6,2133.6]
-Door_Utility     X[7087.0,7121.9] Y[4724.6,5537.4] Z[101.6,2133.6]
+Door_Bath        X[6285.2,6320.2] Y[4724.6,5435.8] Z[101.6,2133.6]
+Door_Utility     X[6828.2,6863.1] Y[4724.6,5537.4] Z[101.6,2133.6]
 Room A interior X[152.4,5740.4] Y[152.4,3200.4] = 220 x 120 in
 Room B interior X[152.4,4978.4] Y[4724.6,7772.6] = 190 x 120 in
 Room C interior X[5829.3,8369.3] Y[152.4,3200.4] = 100 x 120 in; door RO X[6667.5,7531.1]
 Hall Y[3289.3,4635.7] = 53.0 in clear
-Bath interior X[5067.3,6788.5] = 68 in; Utility interior X[6877.4,11709.4] = 190 in
-Door RO A/B X[3048.0,3911.6]; bath RO X[5842.4,6604.4]; utility RO X[7061.6,7925.2]; gap 18.0 in; head Z 2197.1
+Bath interior X[5067.3,6529.7] = 58 in; Utility interior X[6618.6,11709.4] = 200 in
+Door RO A/B X[3048.0,3911.6]; bath RO X[5583.6,6345.6]; utility RO X[6802.8,7666.4]; gap 18.0 in; head Z 2197.1
 linked into Basement.FCStd Assembly: ['Joints', 'Body', 'GroundedJoint', 'Floor_Joists', 'Joint', 'Dryer', 'Washer', 'LaundrySink', 'Furnace', 'WaterHeater', 'BasementFraming']
 DONE

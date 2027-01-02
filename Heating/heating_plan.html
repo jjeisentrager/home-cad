@@ -141,7 +141,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 <body>
 <main>
 <h1>Heating plan: radiant floors in the two baths and the AddOn</h1>
-<p class="lede">Warm water runs in closed PEX loops under three floors: the master bath, the hall bath and the AddOn. The loops start and end at a radiant manifold on the east wall of the utility room, beside the water manifold. Their supply and return pairs run in the same wet-wall joist holes as the water lines. What heats the water is not decided yet (decision 1). This is heating only: the water, drains and gas are in the <a href="https://claude.ai/artifact/4orBbTrndznwqCo3e52p2d">plumbing plan</a>, and the power in the <a href="https://claude.ai/artifact/9djyzcHAJgg4qayfHRSbkf">electrical plan</a>.</p>
+<p class="lede">Warm water runs in closed PEX loops under three floors: the master bath, the hall bath and the AddOn. The loops start and end at a radiant manifold on the east wall of the utility room, beside the water manifold. Their supply and return pairs hang under the wet-wall joists beside the water lines. What heats the water is not decided yet (decision 1). This is heating only: the water, drains and gas are in the <a href="https://claude.ai/artifact/4orBbTrndznwqCo3e52p2d">plumbing plan</a>, and the power in the <a href="https://claude.ai/artifact/9djyzcHAJgg4qayfHRSbkf">electrical plan</a>.</p>
 <div class="figs" id="figs"></div>
 
 <section class="sheet">
@@ -167,7 +167,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 
 <div class="row">
   <div class="sheet plansheet">
-    <header><h2>H2 — Basement</h2><span>The radiant manifold, the heat source spot, and the leaders in the wet-wall joists.</span></header>
+    <header><h2>H2 — Basement</h2><span>The radiant manifold, the heat source spot, and the leaders under the wet-wall joists.</span></header>
     <div class="scroll"><svg class="plan" id="base" role="img" aria-label="Basement heating plan: the radiant manifold on the utility-room east wall, a space for the heat source, the supply and return leaders north along the wet wall to the baths, and the AddOn leaders east through the rim"></svg></div>
   </div>
   <div>
@@ -225,7 +225,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
   <div class="cols" style="margin-top:10px">
     <ul>
       <li><b>From the model:</b> walls, fixtures, the joists, the furnace, the water heater and the chimney.</li>
-      <li><b>Your decisions:</b> radiant floors in the master bath, the hall bath and the AddOn; a manifold on the utility-room east wall; the leaders in the east-wall joists with the water lines.</li>
+      <li><b>Your decisions:</b> radiant floors in the master bath, the hall bath and the AddOn; a manifold on the utility-room east wall; the leaders hung under the east-wall joists with the water lines.</li>
     </ul>
     <ul>
       <li><b>Placed by this plan:</b> the heated areas, the loop layouts, the manifold spot and the heat-source spot. The loops are a layout guide; the installer lays them out for the real joists and fixtures.</li>
@@ -312,7 +312,7 @@ function chim(main){let s=R([9855,11659,4293,5080],'chim');for(let i=1;i<9;i++){
  s+=main?R([10021,11494,5080,5537],'fix')+T(10757,5320,'HEARTH','fixt'):R([10021,11494,3835,4293],'fix')+T(10757,4060,'HEARTH','fixt');
  return s+T(10757,4686,'CHIMNEY','fixt','style="font-size:130px;fill:var(--ink)"')}
 
-const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5842.4,4635.7,4724.6],[6604.4,7061.6,4635.7,4724.6],[7925.2,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6788.6,6877.5,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
+const BW=[[152.4,3048,3200.4,3289.3],[3911.6,6667.5,3200.4,3289.3],[5740.4,5829.3,152.4,3200.4],[7531.1,8458.2,3200.4,3289.3],[8369.3,8458.2,152.4,3200.4],[152.4,3048,4635.5,4724.4],[3911.6,5067.3,4635.5,4724.4],[4978.4,5067.3,4724.4,7772.4],[5067.3,5583.6,4635.7,4724.6],[6345.6,6802.8,4635.7,4724.6],[7666.4,9855.2,4635.7,4724.6],[11658.6,11709.4,4635.7,4724.6],[6529.7,6618.6,4724.6,7772.6],[11709.4,11798.3,4635.7,7772.6]];
 
 /* ===================== data ===================== */
 const MF=[9300,7700],RM=[10150,7700],WW=7720,LANE=24;
@@ -401,7 +401,7 @@ function drawBase(){let s='';const t=152.4;
  s+=`<g class="sym L-r">${tip('Radiant manifold: supply with a flow meter per loop, return with a balancing valve and actuator per loop')}<rect x="${RM[1]-60}" y="${RM[0]-300}" width="132" height="600"/><path class="mr" d="M${RM[1]},${RM[0]-250}L${RM[1]},${RM[0]+250}"/></g>`;
  s+=`<g>${tip('Heat source spot: boiler, heat exchanger or electric boiler, with the mixing valve and circulator (decision 1)')}<rect x="${HS[1]-350}" y="${HS[0]-250}" width="600" height="500" style="fill:none;stroke:var(--rad);stroke-width:20;stroke-dasharray:70 50"/></g>`;
  s+=T(RM[0]+400,RM[1]-100,'radiant manifold','lr','style="text-anchor:end;font-size:120px"')+T(HS[0]+420,HS[1]-50,'heat source','lr','style="text-anchor:middle;font-size:130px"');
- s+=T(3300,WW-260,'wet wall: leaders in the joist holes with the water lines','lr','style="text-anchor:middle;font-size:120px" transform="rotate(-90 '+(WW-260)+' 3300)"');
+ s+=T(3300,WW-260,'wet wall: leaders under the joists with the water lines','lr','style="text-anchor:middle;font-size:120px" transform="rotate(-90 '+(WW-260)+' 3300)"');
  s+=T(RM[0]-420,8050,'AddOn loops ↗','lr','style="font-size:130px;text-anchor:end" transform="rotate(-90 8050 '+(RM[0]-420)+')"');
  s+=issSvg('b');
  s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(8650,-150)+scale(500,17500);
