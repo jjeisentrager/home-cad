@@ -242,7 +242,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
       <tr><td>Cold supply adapter, 1 in.</td><td class="n">1</td><td>Bring the cold in at 1 in. (see the velocity note). Pick the 1 in. supply adapter Viega lists for this unit.</td></tr>
       <tr><td>½ × ¾ in. PEX couplings</td><td class="n">8</td><td>Right after the port adapter on each ¾ in. room line: master bath, hall bath, kitchen and laundry, hot and cold.</td></tr>
       <tr><td>1 in. full-port ball valve</td><td class="n">1</td><td>Main shutoff in Room C, right after the meter (MRC P2903.9.1).</td></tr>
-      <tr><td>Pressure-reducing valve, 1 in., ASSE 1003</td><td class="n">0–1</td><td>Only if the static pressure is over 80 psi (MRC P2903.3.1). Test at a hose bibb with a gauge first.</td></tr>
+      <tr><td>Pressure-reducing valve, 1 in., ASSE 1003</td><td class="n">0–1</td><td>Only if the static pressure is over 80 psi (MRC P2903.3.1). Test first with a hose-thread gauge on the washer box or the laundry sink.</td></tr>
       <tr><td>Thermal expansion tank, potable</td><td class="n">1</td><td>On the cold main in Room C, after the PRV (MRC P2903.4). Pre-charge it to the house pressure.</td></tr>
       <tr><td>Water softener, 1 in. connections, with bypass valve</td><td class="n">1</td><td>In the utility room, ahead of the heater tee and the ManaBloc, so hot and cold are both softened. Drain it to the sump pit through an air gap. Size it from a hardness test and the household's use.</td></tr>
       <tr><td>¾ in. ball valves</td><td class="n">2</td><td>Heater cold inlet and hot outlet, so the heater can be serviced without draining the manifolds.</td></tr>
@@ -283,10 +283,10 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
     <ul>
       <li><b>From the model:</b> walls, fixtures, the furnace and water heater, the chimney, and the joists. Also every drain, trap, vent and cleanout drawn solid: <code>Drain/DrainAssembly.FCStd</code> (both baths, the building drain, the sewer exit), <code>DrainLaundry.FCStd</code> and <code>DrainAddOn.FCStd</code> (kitchen). The master shower drain point is from <code>Main/build_main_interior.py</code>.</li>
       <li><b>Your decisions:</b> the PEX manifold on the utility-room east wall; one line per room with a splitter in the room; the lines hung under the east-wall joists, beside the building drain.</li>
-      <li><b>Placed by this plan:</b> the manifold model (Viega ManaBloc 49615, P5; any valved PEX manifold with enough ports works), the manifold position along the wall, the routes from each splitter to its fixtures, the splitter spots, the radiant manifold, the washer box, the ice-maker box and the hose bibb. The 3 in. main vent stack is drawn in the northwest corner of the master shower; the model still has it at X 6549, Y 6513, so move it in the CAD.</li>
+      <li><b>Placed by this plan:</b> the manifold model (Viega ManaBloc 49615, P5; any valved PEX manifold with enough ports works), the manifold position along the wall, the routes from each splitter to its fixtures, the splitter spots, the radiant manifold, the washer box and the ice-maker box. The 3 in. main vent stack is drawn in the northwest corner of the master shower; the model still has it at X 6549, Y 6513, so move it in the CAD.</li>
     </ul>
     <ul>
-      <li><b>Assumed, not modeled:</b> exactly where on the west wall the water service and the gas come in (the water meter, shutoff and expansion tank are in Room C; the spots are drawn where assumed) and the appliance gas ratings (nameplates win). Also how the existing sewer leaves the house (fix 4).</li>
+      <li><b>Assumed, not modeled:</b> exactly where on the west wall the water service and the gas come in (the water meter, shutoff and expansion tank are in Room C; the spots are drawn where assumed) and the appliance gas ratings (nameplates win). Also how the existing sewer leaves the house, and that the existing sump pit, pump, lid and vent are fine as they are.</li>
       <li><b>Code:</b> the Michigan Residential Code governs this house. Section numbers quote it (MRC) or the Michigan Plumbing Code (MPC, <code>code/Michigan-Plumbing-Code-2021-reference.md</code>), whose sizing tables match. The gas sizing uses the MRC Schedule 40 table for under 2 psi and a 0.5 in. w.c. drop. Check every number with the inspector before the permit.</li>
     </ul>
   </div>
@@ -386,9 +386,8 @@ const FX=[
  {id:'rf',n:'Refrigerator ice and water',room:'Kitchen (AddOn)',lv:'a',d:null,s:[15130,8630],back:1,c:1,h:0,dfu:0,trap:'—',drain:'—',wsfu:0,vent:'—',st:'add',z:'kt',note:'Recessed ice-maker box with a quarter-turn stop. Its line runs back west from the island splitter right beside the incoming kitchen lines, in the same joist bay, then south across the joists to the box.'},
  {id:'lt',n:'Laundry sink',room:'Laundry',lv:'b',d:[14977,7440],s:[14977,7690],pc:[14777,7740],ph:[15177,7740],c:1,h:1,dfu:2,trap:'1½ in.',drain:'2 in. on the slab (model)',wsfu:1.4,vent:'air admittance valve at the wall',st:'ok',z:'ld',note:'Vent tee at the wall with an AAV.'},
  {id:'cw',n:'Clothes washer',room:'Laundry',lv:'b',d:[15637,7700],s:[15637,7740],pc:[15520,7740],ph:[15770,7740],c:1,h:1,dfu:2,trap:'2 in.',drain:'2 in. standpipe in a washer box',wsfu:1.4,vent:'shares the laundry AAV',st:'add',z:'ld',note:'Recessed washer box with hammer arrestors; its arm joins the laundry vent tee.'},
- {id:'fd',n:'Floor drain and sump pit',room:'Utility',lv:'b',d:[7315,7112],s:null,c:0,h:0,dfu:2,trap:'2 in.',drain:'existing pit with a sump pump, lifting into the building drain',wsfu:0,vent:'needed if it takes the laundry (fix 4)',st:'fix',z:'',note:'Takes the floor drain and the laundry; the pump lifts them up the 2 in. pipe into the building drain (fix 4).'},
- {id:'hb',n:'Hose bibb, front',room:'West wall',lv:'b',d:null,s:[12000,152],c:1,h:0,dfu:0,trap:'—',drain:'—',wsfu:2.5,vent:'—',st:'add',z:'ob',note:'Frost-free, with a vacuum breaker.'},
- {id:'bl',n:'Lavatory',room:'Basement bath',lv:'b',d:[5250,5500],s:[5150,5500],c:1,h:1,dfu:1,trap:'1¼ in.',drain:'under the slab (route decided with fix 4)',wsfu:.7,vent:'to the stack, or an AAV',st:'future',z:'bb'},
+ {id:'fd',n:'Floor drain and sump pit',room:'Utility',lv:'b',d:[7315,7112],s:null,c:0,h:0,dfu:2,trap:'2 in.',drain:'existing pit with a sump pump, lifting into the building drain',wsfu:0,vent:'existing; assumed fine as is',st:'ok',z:'',note:'Takes the floor drain and the laundry; the pump lifts them up the 2 in. pipe into the building drain. The existing pit, pump, lid and vent are assumed fine as is.'},
+ {id:'bl',n:'Lavatory',room:'Basement bath',lv:'b',d:[5250,5500],s:[5150,5500],c:1,h:1,dfu:1,trap:'1¼ in.',drain:'under the slab to a sewage ejector, planned with the bath',wsfu:.7,vent:'to the stack, or an AAV',st:'future',z:'bb'},
  {id:'bw',n:'Water closet',room:'Basement bath',lv:'b',d:[5372,6300],s:[5150,6150],c:1,h:0,dfu:3,trap:'built in',drain:'3 in. under the slab',wsfu:2.2,vent:'to the stack',st:'future',z:'bb'},
  {id:'bs',n:'Shower',room:'Basement bath',lv:'b',d:[5868,7350],s:[5150,7350],c:1,h:1,dfu:2,trap:'2 in.',drain:'2 in. under the slab',wsfu:1.4,vent:'to the stack',st:'future',z:'bb'},
 ];
@@ -402,7 +401,6 @@ const ZONES=[
  {id:'bb',n:'Basement bath (future, capped)',dir:-1,turn:5150,to:[5150,7350],h:1,size:'½',split:'capped at the wall for now',sp:null,future:1},
  {id:'kt',n:'Kitchen (AddOn)',dir:1,turn:13318,to:[13318,10798],h:1,size:'¾',east:13760,split:'in the AddOn floor framing under the south side of the island, in the joist bay the lines come in along (the one south of the kitchen drain); the refrigerator line runs back out beside them in the same bay; the sink and dishwasher lines run east together to the east wall, then along it to each fixture',sp:[13318,10798]},
  {id:'ld',n:'Laundry',dir:1,turn:15300,to:[15300,6750],h:1,size:'¾',split:'in the basement ceiling, west of the washer',sp:[15300,6750]},
- {id:'ob',n:'Outdoor (front hose bibb)',dir:1,turn:12000,to:[12000,152],h:0,size:'½',split:'none: one fixture',sp:null},
 ];
 const RZ=[ // radiant zones, drawn in the heating plan; kept here so the wet-wall lanes number the same in both
  {id:'rm',n:'Master bath',area:[4089,6274,6426,7823],minus:[[4089,5183,6426,6985],[5183,5488,6426,7036]],turn:5600,to:[5600,7100],dir:-1},
@@ -451,7 +449,6 @@ const FUT=[[[5250,5500],[5250,7000],[6950,7000],[6950,7450]],[[5372,6300],[5250,
 
 /* ===================== fixes ===================== */
 const ISS=[
- {k:4,t:'Sump pit: keep it; check the lid, vent and check valve',b:'Decided: keep the existing pit and pump. The 4 in. sewer leaves the east wall 59 in. above the slab, so nothing on the slab drains by gravity. The floor drain and the laundry drain go into the existing sump pit, and its pump lifts them up the 2 in. pipe into the shower drop and the building drain. Keep it. Because the pit takes laundry waste, code treats it as a sewage sump (MRC P3007): it needs a gas-tight lid, a vent, and a check valve and a full-open valve on the discharge. Check what is there now. If the lid is open or loose, fit a sealed basin lid with a vent and a discharge grommet. The future basement bath would need a sewage ejector, planned with that bath.',at:[['b',7850,6750],['b',6706,8550]]},
 
 ];
 
@@ -602,7 +599,6 @@ function drawBase(){let s='';const t=152.4;
  s+=T(12200,8200,'laundry drain on the slab','lw','style="font-size:120px;text-anchor:middle" transform="rotate(-90 8200 12200)"');
  s+=T(5950,2600,'1 in. water service','lc','style="text-anchor:middle;font-size:110px"')+T(6400,880,'meter · shutoff · PRV · expansion tank','ann','style="text-anchor:middle;font-size:110px"')+T(7260,6170,'softener','ann','style="text-anchor:middle;font-size:120px"');
  s+=T(8810,2600,'1 in. gas from the west wall, 6 in. south of the Room C wall','lg','style="text-anchor:middle;font-size:120px"');
- s+=T(11900,2600,'½ in. to the hose bibb','lc','style="font-size:120px;text-anchor:middle"');
  s+=issSvg('b');
  s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(8650,-150)+scale(500,17500);
  const el=document.getElementById('base');el.setAttribute('viewBox','-1100 -1000 10150 19200');el.innerHTML=s}
@@ -685,7 +681,9 @@ function drawSched(){document.querySelector('#sched tbody').innerHTML=FX.map(f=>
  const rows=[];for(const z of ZONES){const fx=FX.filter(f=>f.z===z.id).map(f=>f.n.toLowerCase()).join(', ');rows.push(`<tr><td>${esc(z.n)}</td><td class="n">${z.h?'C + H':'C'}, ${z.size} in.</td><td>${esc(fx)}${z.sp?'. Splitter '+esc(z.split)+'.':''}</td></tr>`)}
  document.querySelector('#bundle tbody').innerHTML=rows.join('');
  const W=LN.filter(l=>!l.rad),nN=W.filter(l=>l.z.dir<0).length,rN=LN.filter(l=>l.rad).length;document.getElementById('bundlenote').textContent=`${W.length} water lines: ${nN} north of the manifold and ${W.filter(l=>l.z.dir>0).length} south. The ${rN} radiant leaders from the heating plan hang beside the north lines, so up to ${nN+rN} lines run under the joists on the north side. At about 1⅜ in. each that is ${Math.round((nN+rN)*1.375)} in. side by side, so hang them in two layers in the 11 in. between the foundation wall and the building drain.`;}
-function drawFigs(){const now=FX.filter(f=>f.st!=='future');document.getElementById('figs').innerHTML=[['',ZONES.length,'manifold lines, one per room'],['',now.length,'fixtures and outlets now'],['',sum(now,f=>f.dfu),'drainage fixture units'],['',gpm(sum(now,f=>f.wsfu)).toFixed(0)+' gpm','peak water demand'],['',load('M')/1000+'k','Btu/h of gas'],['a',ISS.filter(i=>!i.d).length,'fixes before rough-in']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
+function drawFigs(){const now=FX.filter(f=>f.st!=='future');document.getElementById('figs').innerHTML=[['',ZONES.length,'manifold lines, one per room'],['',now.length,'fixtures and outlets now'],['',sum(now,f=>f.dfu),'drainage fixture units'],['',gpm(sum(now,f=>f.wsfu)).toFixed(0)+' gpm','peak water demand'],['',load('M')/1000+'k','Btu/h of gas']].concat(ISS.filter(i=>!i.d).length?[['a',ISS.filter(i=>!i.d).length,'fixes before rough-in']]:[]).map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
+ document.getElementById('fixes').hidden=!ISS.length; // nothing open: hide the card and its layer button
+ document.querySelector('button[data-l="i"]').style.display=ISS.length?'':'none';
  document.getElementById('fixlist').innerHTML=ISS.map(i=>`<li class="${i.d?'d':i.ok?'ok':''}"><span class="k">${i.k}</span><span><b>${esc(i.t)}${i.ok?' <em class="tag">in the drawings</em>':''}</b>${esc(i.b)}</span></li>`).join('')}
 /* ===================== P5 manifold hookup ===================== */
 function drawManifold(){let s='';
@@ -693,7 +691,7 @@ function drawManifold(){let s='';
  const valve=(x,y,v)=>v?`<path class="vl" d="M${x-9},${y-7}L${x+9},${y+7}L${x+9},${y-7}L${x-9},${y+7}Z" style="fill:var(--sheet)"/>`:`<path class="vl" d="M${x-7},${y-9}L${x+7},${y+9}L${x-7},${y+9}L${x+7},${y-9}Z" style="fill:var(--sheet)"/>`;
  const tx=(x,y,t,c='',a='')=>`<text class="${c}" x="${x}" y="${y}" ${a}>${esc(t)}</text>`;
  const Z=id=>ZONES.find(z=>z.id===id);
- const nm=z=>z.n.replace(' (AddOn)','').replace(' (front hose bibb)',' hose bibb').replace(' (future, capped)','');
+ const nm=z=>z.n.replace(' (AddOn)','').replace(' (future, capped)','');
  // Wall elevation, to scale: K px per inch, slab at SL. The joists (seen end-on) start 89 in. up.
  const K=7,SL=770,yin=i=>SL-i*K,JB=yin(89),JT=JB-9.25*K;
  s+=tx(20,20,'Utility-room east wall (the foundation wall), seen from the room. North is left. The ManaBloc, its lines and the joists are to scale.','m');
@@ -707,7 +705,7 @@ function drawManifold(){let s='';
  // Left side: H1-H8 hot, the internal divider, then C10 cold. Right side: C1-C9, all cold.
  const CX=800,TOPI=60,YT=yin(TOPI),P0=YT+2.5*K,PP=1.6875*K,py=j=>P0+j*PP,BW=3.5*K,YB=py(8)+2.5*K;
  const left=[['H1','kt','h'],['H2','ld','h'],['H3','mb','h'],['H4','hb','h'],['H5','bb','h'],['H6',null,'h'],['H7',null,'h'],['H8',null,'h'],['C10','bb','c']];
- const right=[['C1','mb','c'],['C2','hb','c'],['C3','kt','c'],['C4','ld','c'],['C5','ob','c'],['C6',null,'c'],['C7',null,'c'],['C8',null,'c'],['C9',null,'c']];
+ const right=[['C1','mb','c'],['C2','hb','c'],['C3','kt','c'],['C4','ld','c'],['C5',null,'c'],['C6',null,'c'],['C7',null,'c'],['C8',null,'c'],['C9',null,'c']];
  // backer board behind it
  s+=`<rect x="${CX-150}" y="${YT-50}" width="300" height="${YB-YT+110}" style="fill:light-dark(#efe4cf,#3a3326);stroke:var(--mute);stroke-width:1"/>`;
  s+=tx(CX-14,YB+42,'¾ in. plywood backer, anchored to the wall','m','text-anchor="end" style="font-size:11px"');
