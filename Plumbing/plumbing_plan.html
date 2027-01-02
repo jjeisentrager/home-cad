@@ -190,7 +190,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 
 <section class="sheet" id="secsheet">
   <header><h2>P3 — Drain section, looking east</h2><span>Everything projected onto one plane, true scale. Heights from the model.</span></header>
-  <div class="scroll"><svg class="plan sec" id="sec" role="img" aria-label="Section looking east: the building drain under the joists, the 4 inch sewer leaving the east wall 59 inches above the slab, the laundry drain on the slab, vent stacks through the main floor, and the furnace and water heater"></svg></div>
+  <div class="scroll"><svg class="plan sec" id="sec" role="img" aria-label="Section looking east: the building drain under the joists, the 4 inch sewer leaving the east wall 59 inches above the slab, the laundry drain on the slab, vent stacks through the main floor, and the boiler and water heater"></svg></div>
 </section>
 
 <section class="sheet" id="joists">
@@ -254,7 +254,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
   <ul class="jnotes" id="mfnotes">
     <li><b>Why ½ in. ports on ¾ in. lines.</b> ManaBloc ports are ½ in. The port and its valve are only a few inches long, so they cost little pressure. The ¾ in. line after the coupling is what keeps a 40–60 ft run from starving a shower.</li>
     <li><b>Cold supply size.</b> <span id="mfvel"></span></li>
-    <li><b>Mounting.</b> Mount the ManaBloc upright on a plywood backer anchored to the east foundation wall, with its top 60 in. above the slab (Viega: 4–6 ft), between the furnace and the laundry lines. It stays open or behind an access panel: the valves must stay accessible, and Viega forbids covering it (MRC P2903.8).</li>
+    <li><b>Mounting.</b> Mount the ManaBloc upright on a plywood backer anchored to the east foundation wall, with its top 60 in. above the slab (Viega: 4–6 ft), between the boiler and the laundry lines. It stays open or behind an access panel: the valves must stay accessible, and Viega forbids covering it (MRC P2903.8).</li>
     <li><b>Lines up.</b> Each line leaves its port sideways, sweeps up the backer and the wall, and turns north or south under the joists along the wet wall (P2 and the bundle table). Keep the bends no tighter than Viega's minimum (about 6 times the tube's outside diameter: 4 in. for ½ in., 5¼ in. for ¾ in.) or use bend supports, and clip the lines to the backer. The outer lines turn lower, so the only crossings are where the lines cross the middle. P5 spreads the runs under the joists out for clarity; figure 1 on P4 shows how they hang.</li><li><b>Hot and cold supply.</b> The heater's hot comes up to the joists, over under them, and down into the hot inlet at the top. Viega wants at least 36 in. of tube between the heater and a ManaBloc mounted above it. The service, from Room C through the softener, comes into the cold inlet at the bottom; the top cold connection is capped (Viega cap 53601).</li>
     <li><b>Before the walls close.</b> Test every line at the working pressure or higher with water (MRC P2503.7), with the valves open and the fixture stubs capped. Flush each line before the fixtures go on. Check each test and the PRV need with the inspector.</li>
     <li><b>Radiant heating.</b> Its manifold sits beside these, and its fill line tees off the cold service through a backflow preventer. See the <a href="https://claude.ai/artifact/CEf4ASVMph8y9J9cESZiCV">heating plan</a>.</li>
@@ -281,7 +281,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
   <h2>Where the drawing is sure and where it guesses</h2>
   <div class="cols" style="margin-top:10px">
     <ul>
-      <li><b>From the model:</b> walls, fixtures, the furnace and water heater, the chimney, and the joists. Also every drain, trap, vent and cleanout drawn solid: <code>Drain/DrainAssembly.FCStd</code> (both baths, the building drain, the sewer exit), <code>DrainLaundry.FCStd</code> and <code>DrainAddOn.FCStd</code> (kitchen). The master shower drain point is from <code>Main/build_main_interior.py</code>.</li>
+      <li><b>From the model:</b> walls, fixtures, the boiler and water heater, the chimney, and the joists. Also every drain, trap, vent and cleanout drawn solid: <code>Drain/DrainAssembly.FCStd</code> (both baths, the building drain, the sewer exit), <code>DrainLaundry.FCStd</code> and <code>DrainAddOn.FCStd</code> (kitchen). The master shower drain point is from <code>Main/build_main_interior.py</code>.</li>
       <li><b>Your decisions:</b> the PEX manifold on the utility-room east wall; one line per room with a splitter in the room; the lines hung under the east-wall joists, beside the building drain.</li>
       <li><b>Placed by this plan:</b> the manifold model (Viega ManaBloc 49615, P5; any valved PEX manifold with enough ports works), the manifold position along the wall, the routes from each splitter to its fixtures, the splitter spots, the radiant manifold, the washer box and the ice-maker box. The 3 in. main vent stack is drawn in the northwest corner of the master shower; the model still has it at X 6549, Y 6513, so move it in the CAD.</li>
     </ul>
@@ -416,9 +416,9 @@ const LN=lanes();
 // combustion air from outdoors: [label, path [X,Y]]; hoods past the AddOn's south wall
 const AIR=[['high',[[11330,7600],[11330,8480],[15700,8480],[16106,8480]]],['low',[[11580,7540],[11580,8200],[15700,8200],[16106,8200]]]];
 // gas: appliances and a tree. Ratings are typical; use the nameplates.
-const GA={gf:{n:'Furnace',btu:80000,at:[9880,5500]},gw:{n:'Water heater',btu:40000,at:[10868,5745]},gd:{n:'Dryer (DLGX3701W)',btu:22000,at:[16348,7700]},gr:{n:'Range (LRGL5823S)',btu:65000,at:[15150,11156]}};
+const GA={gf:{n:'Boiler (existing)',btu:80000,at:[9880,5500]},gw:{n:'Water heater',btu:40000,at:[10868,5745]},gd:{n:'Dryer (DLGX3701W)',btu:22000,at:[16348,7700]},gr:{n:'Range (LRGL5823S)',btu:65000,at:[15150,11156]}};
 const GE=[ // [from,to,points,rise mm]
- // one straight trunk south in front of the furnace and the water heater to the utility-room south wall, along that wall to the wet wall, then south along the wet wall
+ // one straight trunk south in front of the boiler and the water heater to the utility-room south wall, along that wall to the wet wall, then south along the wet wall
  ['M','A',[[8610,-500],[8610,6000],[9750,6000]],0],['A','gf',[[9750,6000],[9750,5500],[9880,5500]],1500],['A','B',[[9750,6000],[10868,6000]],0],
  ['B','gw',[[10868,6000],[10868,5745]],1500],['B','D',[[10868,6000],[11600,6000],[11600,7250],[15150,7250]],0],
  ['D','gr',[[15150,7250],[15150,11156]],1000],['D','gd',[[15150,7250],[16348,7250],[16348,7700]],1500]];
@@ -552,7 +552,7 @@ function drawBase(){let s='';const t=152.4;
  s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
  s+=`<rect class="beam" x="4378" y="${t}" width="134" height="${17043-2*t}"/>`;
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
- s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'FURNACE','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
+ s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'BOILER','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
  s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6320.2,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6828.2,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
  s+=T(1500,1676,'Room A','room','style="font-size:240px"')+T(1500,6248,'Room B','room','style="font-size:240px"')+T(7500,1676,'Room C','room','style="font-size:240px"')+T(5350,3962,'Hall','room','style="font-size:200px"')+T(5150,5000,'Bath','room','style="font-size:190px;text-anchor:start"')+T(8000,5300,'Utility','room','style="font-size:240px"')+T(14200,6900,'Laundry','room','style="font-size:200px;text-anchor:end"')+T(9500,2000,'Basement (open)','room');
@@ -611,7 +611,7 @@ function drawSec(){let s='';const z=v=>-v,L=(a,c,w,extra='')=>`<path class="${c}
  s+=`<line x1="0" y1="${z(5041)}" x2="17043" y2="${z(5041)}" class="dl" style="stroke-dasharray:120 80"/>`;
  s+=`<text class="m" x="200" y="${z(5041)-60}">main-floor ceiling</text><text class="m" x="200" y="${z(2604)-60}">main floor Z 2604</text><text class="m" x="200" y="${z(2337)+190}">joists</text><text class="m" x="200" y="${z(102)-60}">slab</text>`;
  // equipment
- s+=`<rect class="fix" x="9880" y="${z(2202)}" width="619" height="2100"/><text class="m" x="10190" y="${z(1200)}" text-anchor="middle" style="font-size:150px">furnace</text>`;
+ s+=`<rect class="fix" x="9880" y="${z(2202)}" width="619" height="2100"/><text class="m" x="10190" y="${z(1200)}" text-anchor="middle" style="font-size:150px">boiler</text>`;
  s+=`<rect class="fix" x="10589" y="${z(1650)}" width="558" height="1548" rx="120"/><text class="m" x="10868" y="${z(900)}" text-anchor="middle" style="font-size:150px">WH</text>`;
  s+=`<rect class="chim" x="9855" y="${z(2604)}" width="1804" height="2502" style="opacity:.35"/>`;
  s+=`<rect class="fix" x="14685" y="${z(950)}" width="584" height="850"/><text class="m" x="14977" y="${z(600)}" text-anchor="middle" style="font-size:140px">laundry sink</text>`;
@@ -673,7 +673,7 @@ function drawSizing(){
  w+=`<tr><td>Service and manifold feed</td><td class="n">${total.toFixed(1)}</td><td class="n">${gpm(total).toFixed(1)}</td><td class="n">1 in.</td></tr></tbody></table><p class="note">¾ in. PEX on the room lines keeps the flow at a shower or tub under about 8 ft/s. The splitters feed ½ in. to each fixture, and ⅜ in. to a dishwasher or ice maker. The code minimum for the service is ¾ in. (MPC 603.1). 1 in. is better here, given the demand.</p>`;
  document.getElementById('wsfu').innerHTML=w;
  // gas
- const ge=GE.map(e=>{const btu=load(e[1]),cfh=btu/1000,sz=gsize(cfh),nm=GA[e[1]]?GA[e[1]].n:{A:'the furnace tee',B:'to the water-heater tee',C:'to the east wall',D:'to the laundry and AddOn tee'}[e[1]];
+ const ge=GE.map(e=>{const btu=load(e[1]),cfh=btu/1000,sz=gsize(cfh),nm=GA[e[1]]?GA[e[1]].n:{A:'the boiler tee',B:'to the water-heater tee',C:'to the east wall',D:'to the laundry and AddOn tee'}[e[1]];
   return `<tr><td>${e[0]==='M'?'Meter to ':''}${esc(nm)}</td><td class="n">${Math.round(plen(e[2])/FT+e[3]/FT)}</td><td class="n">${btu/1000}k</td><td class="n"><b>${sz} in.</b></td><td class="n">${GT[sz]?GT[sz][GRI]:''}</td></tr>`}).join('');
  document.getElementById('gas').innerHTML=`<div class="big">${load('M')/1000}k Btu/h</div><p class="note" style="margin:2px 0 10px">connected load. The longest run, meter to the range, is about ${Math.round(GLEN)} ft, so every pipe is sized from the ${GROWS[GRI]} ft row (longest-length method, MRC G2413).</p><table><thead><tr><th>Pipe</th><th>ft</th><th>Carries</th><th>Size</th><th>Holds, ft³/h</th></tr></thead><tbody>${ge}</tbody></table><p class="note">Schedule 40 steel, natural gas, under 2 psi, 0.5 in. w.c. drop, at about 1,000 Btu per ft³. Each appliance gets a shutoff within 6 ft and a sediment trap at the inlet (MRC G2419.4). The ratings are typical for the modeled units, so use the nameplates.</p>`;
 }

@@ -235,7 +235,7 @@ svg.sel .dev.on line{stroke:var(--acc)}svg.sel .leg.on{stroke:var(--acc);opacity
       <li><b>Guessed:</b> the room names and the door to the garage. The front door, the main-floor interior doors, the master closet bifold, both bath counters, the towel closet, the master shower and the lowered ceilings over the counters come from the model (<code>Main/build_mainframing.py</code> and <code>Main/build_main_interior.py</code>).</li>
       <li class="warn">Master bedroom, wall space with no receptacle (210.52(A)): the outside wall between the slider and the bath (about 3½ ft, with the corner) lost its receptacle at your request, and the 27 in. of wall between the closet bifold and the bath door has none. Code wants a receptacle on any wall space 2 ft or wider. Count on the inspector asking for one in each.</li>
       <li class="warn">Living room, south end (210.52(A)): with the south-wall receptacles and the southwest one removed, the whole south wall is more than 6 ft along the floor from any receptacle (nearest: the west wall, about 8 ft from the corner). Code wants one within 6 ft of every point on a wall 2 ft or wider, so plan on at least one on the south wall.</li>
-      <li><b>Basement rooms A, B, C, the bath and the utility room</b> come from <code>Basement/build_basement_framing.py</code>. The furnace and water heater (generic gas units, against the chimney) come from <code>Basement/place_utility.py</code>. <b>Not modeled:</b> main-floor windows and basement stairs.</li>
+      <li><b>Basement rooms A, B, C, the bath and the utility room</b> come from <code>Basement/build_basement_framing.py</code>. The boiler and water heater (generic gas units, against the chimney) come from <code>Basement/place_utility.py</code>. <b>Not modeled:</b> main-floor windows and basement stairs.</li>
       <li><b>Code checks used (2023 NEC / MI):</b> 210.52 receptacle spacing (6 ft walls, 24 in. counters, bath within 3 ft of the basin, outdoor, laundry, basement, halls of 10 ft or more). 210.8 GFCI covers all kitchen, basement, laundry, bath and outdoor receptacles. 210.12 AFCI covers living areas. 210.70 switched lighting. R314/R315 smoke and CO alarms, interconnected.</li>
       <li><b>Routing:</b> runs east–west go along the joist bays with no boring. Only the north–south trunk is bored, through the lapped joists just west of the beam. Keep up to 3 cables per hole. Sheet E4 shows the hole layout and the count per joist. The AddOn has no basement: those circuits pass through the east rim joist into the AddOn floor framing.</li>
     </ul>
@@ -256,7 +256,7 @@ const CK=[
  [4,'Kitchen counter B — range and corner',20,1,'12/2','DF'],
  [5,'Laundry — washer',20,1,'12/2','GFCI'],
  [6,'Kitchen counter C — sink wall and island',20,1,'12/2','DF'],
- [7,'Furnace (dedicated)',15,1,'14/2','—'],
+ [7,'Boiler (dedicated)',15,1,'14/2','—'],
  [8,'Refrigerator',20,1,'12/2','DF'],
  [9,'Basement receptacles',20,1,'12/2','GFCI'],
  [10,'Dishwasher',20,1,'12/2','DF'],
@@ -411,13 +411,13 @@ const BASE=[
  ['bb3','g',10000,290,'y',9],['bb12','g',8596,700,'x',9,'','north wall of the open basement (Room C wall)'],['bb4','g',14500,290,'y',9],
  ['bb9','g',10000,7635,'y',9,'','utility room'],['bb10','g',16750,2500,'x',9],['bb11','g',12700,4650,'y',9,'','service receptacle by panel'],
  ['wa','d',15637,7635,'y',5,'W','washer'],['dr','r240',16348,7635,'y',1,'DRY','30 A dryer receptacle (if electric)'],
- ['fu','j',10172,6080,null,7,'J','furnace connection, fed through the service switch north of the chimney'],
+ ['fu','j',10172,6080,null,7,'J','boiler connection (burner and circulator), fed through the service switch north of the chimney'],
  // bath (south of room B): interior X 5067-6530, Y 4725-7773
  ['bt1','g',5867,7635,'y',22,'','vanity, within 3 ft of basin'],['btv','wl',5450,7700,'y',31,'','vanity light'],['btl','l',5600,5500,null,31],
  ['btf','fan',5600,6450,null,31,'','exhaust fan'],['bts','s',5550,4862,'y',31,'S2'],
  // utility room: interior X 6619-11709, Y 4725-7773
  ['ut1','g',8300,7635,'y',9,'','utility room'],['ut2','g',11570,6300,'x',9,'','utility room'],['ut3','g',6763,6300,'x',9,'','utility room'],
- ['uts','s',7950,4862,'y',11,'S'],['ut4','g',8900,4862,'y',9,'','between the door and the chimney'],['fus','s',9600,4862,'y',7,'S','furnace service switch, just north of the chimney'],
+ ['uts','s',7950,4862,'y',11,'S'],['ut4','g',8900,4862,'y',9,'','between the door and the chimney'],['fus','s',9600,4862,'y',7,'S','boiler service switch, just north of the chimney'],
  ['obsd','sd',14300,1100,null,25,'SD','open basement, a few feet from the foot of the future stairs; photoelectric'],['bl4','l',10700,2200,null,11],['bl5','l',13500,2200,null,11],
  ['bl9','l',7700,6000,null,11],['bl10','l',10300,6500,null,11],['bl11','l',12900,6900,null,11],['bl13','l',15750,6300,null,11,'','laundry, in front of the washer and dryer'],
  ['bs','s',15500,290,'y',11,'S3','open basement lights, at the foot of the future stairs'],['bs2','s',8596,2950,'x',11,'S3','open basement lights, on the north wall by the hall opening'],
@@ -556,8 +556,8 @@ function drawBase(){let s='';const t=152.4;
  s+=`<rect class="beam" x="4378" y="${t}" width="134" height="${17043-2*t}"/>`+T(2700,4330,'center beam — joists lap Y 3975–4915','ann','style="text-anchor:end" transform="rotate(-90 4330 2700)"');
  s+=T(14300,7000,'Laundry','room','style="font-size:220px"');
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
- // furnace and water heater against the chimney (from Basement/place_utility.py)
- s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'FURNACE','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
+ // boiler and water heater against the chimney (from Basement/place_utility.py)
+ s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'BOILER','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
  s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6320.2,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6828.2,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
  s+=T(1500,1676,'Room A','room','style="font-size:260px"')+T(1840,1676,fi(5588)+' × '+fi(3048),'dim')+T(1500,6248,'Room B','room','style="font-size:260px"')+T(1840,6248,fi(4826)+' × '+fi(3048),'dim')+T(6450,1676,'Room C','room','style="font-size:260px"')+T(6790,1676,fi(2540)+' × '+fi(3048),'dim')+T(5350,3962,'Hall','room','style="font-size:220px"')+T(6050,6150,'Bath','room','style="font-size:210px"')+T(6270,6150,fi(1462)+' × '+fi(3048),'dim','style="font-size:140px"')+T(8300,6000,'Utility','room','style="font-size:260px"')+T(8640,6000,fi(5091)+' × '+fi(3048),'dim');
