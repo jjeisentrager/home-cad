@@ -416,7 +416,7 @@ const LN=lanes();
 // combustion air from outdoors: [label, path [X,Y]]; hoods past the AddOn's south wall
 const AIR=[['high',[[11330,7600],[11330,8480],[15700,8480],[16106,8480]]],['low',[[11580,7540],[11580,8200],[15700,8200],[16106,8200]]]];
 // gas: appliances and a tree. Ratings are typical; use the nameplates.
-const GA={gf:{n:'Boiler (existing)',btu:80000,at:[9880,5500]},gw:{n:'Water heater',btu:40000,at:[10868,5745]},gd:{n:'Dryer (DLGX3701W)',btu:22000,at:[16348,7700]},gr:{n:'Range (LRGL5823S)',btu:65000,at:[15150,11156]}};
+const GA={gf:{n:'Boiler (new, condensing)',btu:110000,at:[9880,5500]},gw:{n:'Water heater',btu:40000,at:[10868,5745]},gd:{n:'Dryer (DLGX3701W)',btu:22000,at:[16348,7700]},gr:{n:'Range (LRGL5823S)',btu:65000,at:[15150,11156]}};
 const GE=[ // [from,to,points,rise mm]
  // one straight trunk south in front of the boiler and the water heater to the utility-room south wall, along that wall to the wet wall, then south along the wet wall
  ['M','A',[[8610,-500],[8610,6000],[9750,6000]],0],['A','gf',[[9750,6000],[9750,5500],[9880,5500]],1500],['A','B',[[9750,6000],[10868,6000]],0],
@@ -552,7 +552,7 @@ function drawBase(){let s='';const t=152.4;
  s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
  s+=`<rect class="beam" x="4378" y="${t}" width="134" height="${17043-2*t}"/>`;
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
- s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'BOILER','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
+ s+=R([9909,10354,5100,5500],'fix')+T(10132,5300,'BOILER','fixt','style="font-size:95px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
  s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6320.2,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6828.2,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
  s+=T(1500,1676,'Room A','room','style="font-size:240px"')+T(1500,6248,'Room B','room','style="font-size:240px"')+T(7500,1676,'Room C','room','style="font-size:240px"')+T(5350,3962,'Hall','room','style="font-size:200px"')+T(5150,5000,'Bath','room','style="font-size:190px;text-anchor:start"')+T(8000,5300,'Utility','room','style="font-size:240px"')+T(14200,6900,'Laundry','room','style="font-size:200px;text-anchor:end"')+T(9500,2000,'Basement (open)','room');

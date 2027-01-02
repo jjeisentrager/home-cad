@@ -142,7 +142,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 <body>
 <main>
 <h1>Heating plan: the boiler, one heating manifold, radiators and radiant floors</h1>
-<p class="lede">The house heats with an existing hot-water boiler in the utility room, against the chimney, and radiators in the rooms. The plan runs the boiler into one heating manifold on the east wall of the utility room. Each room's radiators get their own PEX supply-and-return pair from the manifold's radiator section, with a valve and actuator, so each room can have its own thermostat. One more pair from the manifold feeds a mixing valve that brings the water down to about 110 °F for the floor section, which heats the two baths and the AddOn with radiant floor loops. Their leaders hang under the wet-wall joists beside the water lines. Each radiator gets its own home run; they hang as a second bundle just west of the building drain. This is heating only: the water, drains and gas are in the <a href="https://claude.ai/artifact/4orBbTrndznwqCo3e52p2d">plumbing plan</a>, and the power in the <a href="https://claude.ai/artifact/9djyzcHAJgg4qayfHRSbkf">electrical plan</a>.</p>
+<p class="lede">The house heats with radiators and a hot-water boiler in the utility room. The old boiler is replaced with a new wall-hung condensing boiler on the chimney face (spec under Sizing), which runs into one heating manifold on the east wall of the utility room. The manifold's radiator section feeds four radiator zones, each a PEX supply main and return main with short branches to its radiators. A thermostatic valve on every radiator holds its own room's temperature, so each bedroom can be set on its own. One more pair from the manifold feeds a mixing valve that brings the water down to about 110 °F for the floor section, which heats the two baths and the AddOn with radiant floor loops. Their leaders hang under the wet-wall joists beside the water lines. The zone mains hang as a second bundle just west of the building drain. This is heating only: the water, drains and gas are in the <a href="https://claude.ai/artifact/4orBbTrndznwqCo3e52p2d">plumbing plan</a>, and the power in the <a href="https://claude.ai/artifact/9djyzcHAJgg4qayfHRSbkf">electrical plan</a>.</p>
 <div class="figs" id="figs"></div>
 
 <section class="sheet">
@@ -162,13 +162,13 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 </div>
 
 <div class="sheet plansheet">
-  <header><h2>H1 — Main floor and AddOn</h2><span>North up (world −X). Radiators and the dots where their pipes come up from the basement (runs on H2), and the heated floor zones with their loops, 8 in. on center. The bath loops run in the joist bays under the floor; the AddOn loops are drawn where they go, above or below the subfloor (decision 3).</span></header>
+  <header><h2>H1 — Main floor and AddOn</h2><span>North up (world −X). Radiators and the dots where their pipes come up from the basement (runs on H2), and the heated floor zones with their loops, 8 in. on center. The bath loops run in the joist bays under the floor; the AddOn loops go in grooved panels on top of the subfloor, under the finished floor.</span></header>
   <div class="scroll"><svg class="plan" id="main" role="img" aria-label="Main floor and AddOn heating plan: three heated zones with serpentine radiant loops and the leaders that come up from the basement"></svg></div>
 </div>
 
 <div class="row">
   <div class="sheet plansheet">
-    <header><h2>H2 — Basement</h2><span>The boiler, the heating manifold, the basement radiators, and every run: radiator runs in their own bundle west of the drain, floor-loop leaders beside the water lines.</span></header>
+    <header><h2>H2 — Basement</h2><span>The boiler, the heating manifold, the basement radiators, and every run: the four radiator-zone mains in their own bundle west of the drain, floor-loop leaders beside the water lines.</span></header>
     <div class="scroll"><svg class="plan" id="base" role="img" aria-label="Basement heating plan: the boiler against the chimney, its supply and return to the heating manifold on the utility-room east wall, the floor-loop leaders north along the wet wall to the baths, and the AddOn leaders east through the rim"></svg></div>
   </div>
   <div>
@@ -176,8 +176,8 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
       <header><h2>Loops</h2><span>Computed from the zones</span></header>
       <div class="scroll" style="padding:0 8px 8px"><table id="loops"><thead><tr><th>Loop</th><th>Zone</th><th>Tubing</th><th>Leader</th></tr></thead><tbody></tbody></table></div>
       <p class="note" style="padding:0 16px 12px" id="loopnote"></p>
-      <header><h2>Radiator runs</h2><span>A supply and return each, from the radiator section; lengths include the drop or the rise through the floor</span></header>
-      <div class="scroll" style="padding:0 8px 8px"><table id="radruns"><thead><tr><th>Room</th><th>Radiator</th><th>PEX</th><th>Run, each way</th></tr></thead><tbody></tbody></table></div>
+      <header><h2>Radiator zones</h2><span>Each a supply and return main from the radiator section, with branches to its radiators; lengths include the drop or rise through the floor</span></header>
+      <div class="scroll" style="padding:0 8px 8px"><table id="radruns"><thead><tr><th>Zone</th><th>Radiators</th><th>Mains</th><th>Pipe</th></tr></thead><tbody></tbody></table></div>
     </div>
     <div class="sheet">
       <header><h2>Symbols</h2></header>
@@ -188,12 +188,13 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
 
 <section class="sheet" id="hooksheet">
   <header><h2>H3 — Heating manifold hookup</h2><span>Utility-room east wall, seen from the room. Schematic, not to scale.</span></header>
-  <div class="scroll" style="padding:8px 16px"><svg class="jx mf" id="hk" viewBox="0 0 1440 600" role="img" aria-label="Hookup: the boiler feeds an air separator, expansion tank and circulator, then the radiator section of the heating manifold with a supply and return per room and an actuator on each return; one more pair feeds a mixing valve with boiler protection and a floor circulator, then the floor section with a flow meter per loop; all returns go back to the boiler; a fill line from the cold water passes a backflow preventer and a fill valve"></svg></div>
+  <div class="scroll" style="padding:8px 16px"><svg class="jx mf" id="hk" viewBox="0 0 1440 600" role="img" aria-label="Hookup: the boiler feeds an air separator, expansion tank and circulator, then the radiator section of the heating manifold with a supply and return per radiator zone and an actuator on each return; one more pair feeds a mixing valve and a floor circulator, then the floor section with a flow meter per loop; all returns go back to the boiler; a fill line from the cold water passes a backflow preventer and a fill valve"></svg></div>
   <ul class="jnotes" id="hknotes">
     <li><b>Closed loop.</b> The boiler water never mixes with the drinking water. The only tie is the fill line, and it has a backflow preventer so boiler water can't get back into the house supply.</li>
-    <li><b>Radiator section.</b> It runs at boiler temperature, about 160–180 °F, which is what the radiators were sized for. Each room's pair has a valve on the supply and an actuator on the return, driven by that room's thermostat through the zone controller, which also starts the boiler circulator.</li>
+    <li><b>Radiator section.</b> It runs at boiler temperature, about 160–180 °F at most, which is what the radiators were sized for. Each of the four zone pairs has a valve on the supply and an actuator on the return, driven by that zone's thermostat through the zone controller, which also starts the boiler circulator.</li>
+    <li><b>Room control.</b> Every radiator gets a thermostatic valve at its supply end and a lockshield valve at its return end for balancing. Through the heating season, keep the zones circulating and let an outdoor-reset control lower the boiler water on mild days, so the radiator valves do the room control. A radiator valve can only cut heat, not call for it, so a zone that stops circulating leaves its rooms unheated. Smart battery heads that call for heat through a hub can replace the plain heads later with no piping change. The basement hall's two radiators share one valve, on the first.</li>
     <li><b>Floor section.</b> The mixing valve blends cooled floor return into the supply so the floors get about 110 °F and a tile floor stays under about 85 °F at the surface. Each floor zone (each bath, the AddOn) has its own thermostat with a floor sensor and an actuator, and the floor circulator runs whenever one calls.</li>
-    <li><b>Protect the boiler.</b> A cast-iron boiler that isn't a condensing boiler rots if its return water runs below about 130 °F, because the flue gas condenses inside it. Use a mixing valve with boiler protection, or pipe the floor section off two closely spaced tees (primary/secondary), so the cool floor return never goes straight back to the boiler.</li>
+    <li><b>Condensing boiler.</b> It is most efficient when the water coming back is cool, under about 130 °F, so cool floor returns help it. Outdoor reset runs the radiators at about 120 °F on mild days and up to about 170 °F on the coldest ones; the big cast-iron radiators still heat well at the lower temperatures. The hydraulic separator lets the boiler's own pump and the system circulator run at different flows. The condensate goes through a neutralizer to the floor drain.</li>
     <li><b>Balancing.</b> Set each floor-loop balancing valve so the flow meters read about what the loop table asks for, with the longest loop fully open. Balance the radiator runs the same way once they are drawn.</li>
     <li><b>Fill and purge.</b> Fill and purge each run in turn until the water runs clear of air. Leave the system at about 12–15 psi cold.</li>
   </ul>
@@ -229,11 +230,11 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
   <div class="cols" style="margin-top:10px">
     <ul>
       <li><b>From the model:</b> walls, fixtures, the joists, the boiler, the water heater and the chimney.</li>
-      <li><b>Your decisions:</b> keep the existing hot-water boiler and radiators; run the boiler into one heating manifold on the utility-room east wall, with a home run to each room's radiators; radiant floors in the master bath, the hall bath and the AddOn (floor only) off the same manifold through a mixing valve; the leaders hung under the east-wall joists with the water lines.</li>
+      <li><b>Your decisions:</b> replace the old boiler with a new wall-hung condensing boiler (spec under Sizing) and keep the radiators; run the boiler into one heating manifold on the utility-room east wall, feeding four radiator zones (mains with branches) and a thermostatic valve on each radiator, so each bedroom can be set on its own; radiant floors in the master bath, the hall bath and the AddOn (floor only) off the same manifold through a mixing valve; the leaders hung under the east-wall joists with the water lines.</li>
     </ul>
     <ul>
       <li><b>Placed by this plan:</b> the heated areas, the loop layouts and the manifold spot. The loops are a layout guide; the installer lays them out for the real joists and fixtures.</li>
-      <li><b>Assumed:</b> 25 Btu/h per ft² of floor and about 1.5 ft of tubing per ft² at 8 in. on center. The boiler is drawn at 80,000 Btu/h until its nameplate is read. Do a room-by-room heat loss before buying anything (decision 4). Check the system with the inspector under the Michigan Residential Code's hydronic chapter (MRC Chapter 21).</li>
+      <li><b>Assumed:</b> 25 Btu/h per ft² of floor and about 1.5 ft of tubing per ft² at 8 in. on center. The boiler is sized from a rough load of about 70,000 Btu/h (main floor about 30 Btu/h per ft², basement about 12, AddOn floor 10,000). Do a room-by-room heat loss before buying anything (decision 1). Check the system with the inspector under the Michigan Residential Code's hydronic chapter (MRC Chapter 21).</li>
     </ul>
   </div>
 </section>
@@ -338,30 +339,42 @@ function lanes(){const L=[];let n=0,s=0;
  for(const r of RZ.filter(r=>r.dir<0))for(const t of['rs','rr'])L.push({z:r,t,lane:n++,rad:1});
  return L}
 const LN=lanes();
-const HS=[10172,5474]; // the existing boiler, against the chimney (Basement/place_utility.py)
+const HS=[10132,5300]; // the new wall-hung condensing boiler, on the chimney face (Basement/place_utility.py)
 // existing radiators, from the user's list (2027-01-02); spots drawn from the description: 'long' about 6 ft, 'small' about 2 ft.
-// r: radiator footprint [X0,X1,Y0,Y1]; c: where its supply and return come through (the home run turns west at c[0] and ends at c[1]);
+// r: radiator footprint [X0,X1,Y0,Y1]; c: where its supply comes through (its branch turns west off the zone main at c[0] and ends at c[1]); z: its zone;
 // lv: m = main floor (pipes up through the floor), b = basement (pipes down the wall); j: series jumper to a second radiator
 const RADS=[
- {n:'Master bedroom',lv:'m',w:'register along the whole north wall',r:[102,222,3300,7750],c:[320,7600],sz:'¾'},
- {n:'Bedroom 2',lv:'m',w:'register on the west wall, from the north wall down to about where the door opening ends on the east wall',r:[102,5900,102,222],c:[5800,320],sz:'¾'},
- {n:'Entry',lv:'m',w:'small radiator on the north wall, at its west end',r:[6883,7003,250,850],c:[7100,850],sz:'½'},
- {n:'Great room',lv:'m',w:'radiator along the whole north wall',r:[7569,7689,4330,7800],c:[7790,7600],sz:'¾'},
- {n:'Living room',lv:'m',w:'radiator on the west wall, from the north wall to where the room\'s east wall ends',r:[9322,14300,102,222],c:[14200,320],sz:'¾'},
- {n:'Mudroom',lv:'m',w:'small radiator on the south wall, west of the door',r:[16823,16943,6000,6550],c:[16720,6550],sz:'½'},
- {n:'Room A',lv:'b',w:'radiator on the east wall, from the north wall to the door',r:[200,3000,3080,3200],c:[2950,3000],sz:'¾'},
- {n:'Room B',lv:'b',w:'radiator on the west wall, from the north wall to the door',r:[200,3000,4724,4844],c:[2950,4940],sz:'¾'},
- {n:'Basement bath',lv:'b',w:'small radiator on the south wall',r:[6410,6530,5800,6400],c:[6330,6400],sz:'½'},
- {n:'Basement hall',lv:'b',w:'two long radiators in series: one on the northeast side, one on the southwest side between the Room A and Room C doors',r:[600,2400,4515,4635],r2:[4300,6100,3289,3409],c:[2400,4440],cr:[6100,3480],j:[[600,4440],[600,3800],[4300,3800],[4300,3480]],sz:'¾'},
- {n:'Basement (open)',lv:'b',w:'long radiator along the whole west wall',r:[8600,16800,152,272],c:[8600,380],sz:'¾'},
- {n:'Laundry',lv:'b',w:'radiator on the north wall',r:[11798,11918,5000,6200],c:[12000,6200],sz:'¾'},
+ {n:'Master bedroom',z:1,lv:'m',w:'register along the whole north wall',r:[160,280,3300,7750],c:[380,7600],cr:[300,3400],sz:'¾'},
+ {n:'Bedroom 2',z:1,lv:'m',w:'register on the west wall, from the north wall down to about where the door opening ends on the east wall',r:[160,5900,160,280],c:[5800,380],sz:'¾'},
+ {n:'Entry',z:1,lv:'m',w:'small radiator on the north wall, at its west end',r:[6883,7003,250,850],c:[7100,850],sz:'½'},
+ {n:'Great room',z:1,lv:'m',w:'radiator along the whole north wall',r:[7569,7689,4330,7800],c:[7790,7600],sz:'¾'},
+ {n:'Living room',z:2,lv:'m',w:'radiator on the west wall, from the north wall to where the room\'s east wall ends',r:[9330,14300,160,280],c:[14200,380],sz:'¾'},
+ {n:'Mudroom',z:2,lv:'m',w:'small radiator on the south wall, west of the door',r:[16823,16943,6000,6550],c:[16720,6550],sz:'½'},
+ {n:'Room A',z:3,lv:'b',w:'radiator on the east wall, from the north wall to the door',r:[200,3000,3080,3200],c:[2950,3000],sz:'¾'},
+ {n:'Room B',z:3,lv:'b',w:'radiator on the west wall, from the north wall to the door',r:[200,3000,4724,4844],c:[2950,4940],sz:'¾'},
+ {n:'Basement bath',z:3,lv:'b',w:'small radiator on the south wall',r:[6410,6530,5800,6400],c:[6330,6400],sz:'½'},
+ {n:'Basement hall',z:3,lv:'b',w:'two long radiators in series: one on the northeast side, one on the southwest side between the Room A and Room C doors',r:[600,2400,4515,4635],r2:[4300,6100,3289,3409],c:[2400,4440],cr:[6100,3480],j:[[600,4440],[600,3800],[4300,3800],[4300,3480]],sz:'¾'},
+ {n:'Basement (open)',z:4,lv:'b',w:'long radiator along the west wall, from the Room C wall to about 6 ft short of the south wall, clear of the foot of the future stairs (shortened from the full wall)',r:[8600,15200,152,272],c:[8600,380],sz:'¾'},
+ {n:'Laundry',z:4,lv:'b',w:'radiator on the north wall',r:[11798,11918,5000,6200],c:[12000,6200],sz:'¾'},
 ];
-const RADR=RADS.map(r=>r.n);
-const RB=7360; // the radiator runs hang in their own bundle just west of the building drain (drain Y 7402-7491)
+// hybrid: four zones off the manifold's radiator section, each a supply main and a return main with short branches;
+// a thermostatic valve on each radiator does the room control (the zones run with constant circulation and outdoor reset)
+const RZN=[{k:1,n:'Upstairs north',m:'1'},{k:2,n:'Upstairs south',m:'¾'},{k:3,n:'Basement rooms',m:'1'},{k:4,n:'Open basement and laundry',m:'¾'}];
+const RADR=['Z1 upstairs N','Z2 upstairs S','Z3 bsmt rooms','Z4 open, laundry']; // short labels for the H3 drawing
+const RB=7360; // the zone mains hang in their own bundle just west of the building drain (drain Y 7402-7491)
 // each radiator: supply in at one end (c), return out at the other (cr, or the far end of the radiator)
 const radOut=r=>{if(r.cr)return r.cr;const b=r.r,c=r.c;if(b[1]-b[0]>b[3]-b[2])return [Math.abs(c[0]-b[0])<Math.abs(c[0]-b[1])?b[1]-100:b[0]+100,c[1]];return [c[0]+Math.sign(c[0]-(b[0]+b[1])/2)*90,Math.abs(c[1]-b[2])<Math.abs(c[1]-b[3])?b[3]-100:b[2]+100]};
-const RL=(()=>{let n=0,k=0;const L=[];for(const r of RADS)for(const t of['s','r']){const e=t==='s'?r.c:radOut(r),d=e[0]<RM[0]?-1:1;L.push({r,t,e,d,lane:d<0?n++:k++})}return L})();
-function radPath(l){const y=RB-l.lane*24,e=l.e,x0=RM[0]+(l.t==='r'?90:-90);return [[x0,RM[1]],[x0,y],[e[0],y],[e[0],e[1]]]}
+const bay=x=>{const k=Math.round(x/406.4),a=k*406.4-15-25,b=k*406.4+26+25;return x>a&&x<b?(x-a<b-x?a:b):x}; // keep a pipe out of the joists
+const rIn=r=>[bay(r.c[0]),r.c[1]],rOut=r=>{const o=radOut(r);return [bay(o[0]),o[1]]};
+// per zone and per side of the manifold (north, south): a main along its lane, and a branch from the main to each radiator end
+const ZG=RZN.map(z=>{const rs=RADS.filter(r=>r.z===z.k),g={z,rs,mains:[],br:[]};
+ for(const t of['s','r']){const y=RB-((z.k-1)*2+(t==='r'?1:0))*48,x0=RM[0]-210+(z.k-1)*120+(t==='r'?50:0);
+  const ps=rs.map(r=>({r,e:t==='s'?rIn(r):rOut(r)}));
+  for(const side of[-1,1]){const q=ps.filter(p=>side<0?p.e[0]<x0:p.e[0]>=x0);if(!q.length)continue;
+   const far=side<0?Math.min(...q.map(p=>p.e[0])):Math.max(...q.map(p=>p.e[0]));
+   g.mains.push({t,pts:[[x0,RM[1]],[x0,y],[far,y]]});
+   for(const p of q)g.br.push({t,r:p.r,pts:[[p.e[0],y],[p.e[0],p.e[1]]]})}}
+ return g});
 const plen=pts=>pts.slice(1).reduce((a,p,i)=>a+Math.abs(p[0]-pts[i][0])+Math.abs(p[1]-pts[i][1]),0);
 // color along a series run: red in, blue out, blended in between
 const rcol=t=>t<=0?'var(--hot)':t>=1?'var(--cold)':`color-mix(in oklab, var(--hot) ${Math.round(100-t*100)}%, var(--cold))`;
@@ -371,18 +384,20 @@ function radSvg(level){let s='';
    let x1=cx,y1=cy,x2=cx,y2=cy;if(lx){const a=Math.abs(inP[0]-b[0])<Math.abs(inP[0]-b[1]);y1=a?b[0]:b[1];y2=a?b[1]:b[0]}else{const a=Math.abs(inP[1]-b[2])<Math.abs(inP[1]-b[3]);x1=a?b[2]:b[3];x2=a?b[3]:b[2]}
    const id=`rg${ri}_${k}`;
    s+=`<g class="L-h">${tip(r.n+': '+r.w+(n>1?` (${k+1} of ${n} in series)`:'')+'. Supply in at the red end, return out at the blue end')}<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" style="stop-color:${rcol(k/n)}"/><stop offset="1" style="stop-color:${rcol((k+1)/n)}"/></linearGradient></defs><rect x="${b[2]}" y="${b[0]}" width="${b[3]-b[2]}" height="${b[1]-b[0]}" class="radi" style="fill:url(#${id});stroke:url(#${id})"/></g>`})});
- const dot=(r,fill)=>[[r.c,'var(--hot)','supply'],[radOut(r),'var(--cold)','return']].map(([p,c,w])=>`<g class="L-h">${tip(r.n+' (main floor): '+w+' '+(level==='m'?'comes up through the floor here':'goes up through the floor to its radiator'))}<circle cx="${p[1]}" cy="${p[0]}" r="70" style="${fill?`fill:${c}`:`fill:var(--sheet);stroke:${c};stroke-width:22`}"/></g>`).join('');
+ const dot=(r,fill)=>[[rIn(r),'var(--hot)','supply'],[rOut(r),'var(--cold)','return']].map(([p,c,w])=>`<g class="L-h">${tip(r.n+' (main floor): '+w+' '+(level==='m'?'comes up through the floor here':'goes up through the floor to its radiator'))}<circle cx="${p[1]}" cy="${p[0]}" r="70" style="${fill?`fill:${c}`:`fill:var(--sheet);stroke:${c};stroke-width:22`}"/></g>`).join('');
  if(level==='m')for(const r of RADS.filter(r=>r.lv==='m'))s+=dot(r,true);
- if(level==='b'){for(const l of RL)s+=`<g class="L-h">${tip(`${l.t==='s'?'Supply':'Return'} — ${l.r.n} radiator, ${l.r.sz} in. PEX home run`)}<path class="ph2${l.t==='r'?' ret':''}" style="stroke:${l.t==='s'?rcol(0):rcol(1)}" d="${P(radPath(l))}"/></g>`;
+ if(level==='b'){for(const g of ZG){const Z='Zone '+g.z.k+' ('+g.z.n+')';
+   for(const m of g.mains)s+=`<g class="L-h">${tip(`${Z}: ${m.t==='s'?'supply':'return'} main, ${g.z.m} in. PEX`)}<path class="ph2${m.t==='r'?' ret':''}" style="stroke-width:30;stroke:${rcol(m.t==='s'?0:1)}" d="${P(m.pts)}"/></g>`;
+   for(const b of g.br)s+=`<g class="L-h">${tip(`${Z}: ${b.t==='s'?'supply':'return'} branch, ${b.r.n}, ${b.r.sz} in. PEX`)}<path class="ph2${b.t==='r'?' ret':''}" style="stroke-width:14;stroke:${rcol(b.t==='s'?0:1)}" d="${P(b.pts)}"/></g>`;
+   const sm=g.mains.filter(m=>m.t==='s');for(const m of sm){const e=m.pts[2];s+=T(e[0]+(e[0]<RM[0]?-60:60),e[1]-120,'Z'+g.z.k,'lh','style="font-size:110px;text-anchor:end;dominant-baseline:'+(e[0]<RM[0]?'auto':'hanging')+'"')}}
   for(const r of RADS)if(r.j)s+=`<g class="L-h">${tip(r.n+': series pipe from the first radiator to the second')}<path class="ph2" style="stroke:${rcol(1/2)}" d="${P(r.j)}"/></g>`;
   for(const r of RADS.filter(r=>r.lv==='m'))s+=dot(r,false)+T(r.c[0],r.c[1]+(r.c[1]<3000?110:-110),'↑ '+r.n,'ann','style="font-size:100px;text-anchor:'+(r.c[1]<3000?'start':'end')+'"');}
+ // thermostatic valve at each radiator's supply end, and its zone tag
+ for(const r of RADS.filter(r=>r.lv===level)){s+=`<g class="L-h">${tip(r.n+': thermostatic radiator valve (room control)')}<rect x="${r.c[1]-55}" y="${r.c[0]-55}" width="110" height="110" style="fill:var(--ink)"/></g>`;
+  const b=r.r,lx=b[1]-b[0]>b[3]-b[2],rs=lx?r.c[1]>(b[2]+b[3])/2:r.c[0]>(b[0]+b[1])/2;s+=T(lx?(b[0]+b[1])/2:(rs?b[1]+200:b[0]-120),lx?(rs?b[3]+140:b[2]-140):(b[2]+b[3])/2,'Z'+r.z,'lh','style="font-size:110px;text-anchor:'+(lx?(rs?'start':'end'):'middle')+'"')}
  return s}
 const ISS=[
- {k:1,t:'Check the boiler: nameplate, condition and boiler protection',b:'The existing hot-water boiler is the heat source for everything. Read its nameplate (drawn here at 80,000 Btu/h) and have it serviced. If it is a cast-iron boiler that isn\'t a condensing boiler, the floor section needs a mixing valve with boiler protection, or primary/secondary piping, so its return stays above about 130 °F (H3).',at:[['b',9600,5900]]},
- {k:2,t:'Add the circuits to the electrical plan',b:'The zone controller and the floor circulator need a 120 V circuit by the manifold, and every room thermostat needs low-voltage wire back to the controller: one per radiator room and one per floor zone. The boiler keeps its own dedicated circuit (circuit 7).',at:[['b',RM[0]-450,RM[1]-1050]]},
- {k:3,t:'Decide: AddOn loops above or below the subfloor',d:1,b:'The AddOn isn\'t built yet, so its loops can go in grooved panels on top of the subfloor, which heat faster and run cooler water, or under it in plates with heavy insulation like the baths.',at:[['m',11000,9000]]},
- {k:4,t:'Do a heat loss before buying',b:'The 25 Btu/h per ft² here is a planning number. A room-by-room heat loss (ACCA Manual J) sets the water temperatures, the loop spacing, and whether the boiler and radiators are the right size. The AddOn is floor only, so check that its floor covers its loss on a design-cold day.',at:[]},
- {k:5,t:'Check the radiator spots, sizes and pipe sizes',b:'The radiators are drawn from your list, each on the wall you named: the master bedroom, great room and living room ones run the wall, Bedroom 2\'s and the Room A and B ones run from the north wall to the door, the other long ones are about 6 ft and small ones about 2 ft. Measure the real ones and where their pipes come through the floor, and note their sizes (sections and height, or the nameplate). Each gets a home run: ½ in. PEX carries about 10,000 Btu/h, ¾ in. about 25,000, so the long radiators are drawn ¾ in. The basement hall\'s two radiators share one run, piped in series.',at:[]},
+ {k:1,t:'Do a heat loss before buying',b:'The 25 Btu/h per ft² here is a planning number. A room-by-room heat loss (ACCA Manual J) sets the water temperatures, the loop spacing, the zone main sizes, and whether the 100,000 Btu/h boiler should step down to the 80,000 size. The AddOn is floor only, so check that its floor covers its loss on a design-cold day.',at:[]},
 ];
 
 /* ===================== computations ===================== */
@@ -431,7 +446,7 @@ function drawMain(){let s='';
 /* ===================== H2 basement ===================== */
 function drawBase(){let s='';const t=152.4;
  s+=R([0,17043,0,t],'wall')+R([0,17043,7925-t,7925],'wall')+R([0,t,0,7925],'wall')+R([17043-t,17043,0,7925],'wall');
- s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'BOILER','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
+ s+=R([9909,10354,5100,5500],'fix')+T(10132,5300,'BOILER','fixt','style="font-size:95px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
  s+=BW.map(w=>R(w,'wall')).join('');
  s+=T(8000,5300,'Utility','room','style="font-size:240px"')+T(9500,2000,'Basement (open)','room')+T(14200,6900,'Laundry','room','style="font-size:200px;text-anchor:end"');
@@ -441,13 +456,13 @@ function drawBase(){let s='';const t=152.4;
  for(const l of LN.filter(l=>l.rad))s+=`<g class="L-r">${tip(`Radiant ${l.t==='rs'?'supply':'return'} — ${l.z.n}`)}<path class="pr" style="stroke-width:18" d="${P(linePath(l))}"/></g>`;
  const ra=ZD.find(d=>d.z.id==='ra');for(let i=0;i<ra.n;i++){const ex=RM[0]+(i-1)*140;s+=`<g class="L-r">${tip(`AddOn loop ${i+1}: supply and return east through the rim`)}<path class="pr" d="${P([[ex,RM[1]+70],[ex,7925]])}"/></g>`}
  // manifold and heat source
- s+=`<g class="sym L-r">${tip('Heating manifold: a radiator section at boiler temperature with a supply and return per room, and a floor section behind the mixing valve with a flow meter and actuator per loop')}<rect x="${RM[1]-60}" y="${RM[0]-300}" width="132" height="600"/><path class="mr" d="M${RM[1]},${RM[0]-250}L${RM[1]},${RM[0]+250}"/></g>`;
- s+=`<g class="L-r">${tip('Boiler supply and return to the heating manifold, under the joists')}<path class="pr" style="stroke-dasharray:none;stroke-width:30" d="${P([[HS[0]-120,5900],[HS[0]-120,6600],[RM[0]-250,6600],[RM[0]-250,RM[1]-80]])}"/><path class="pr" style="stroke-width:30" d="${P([[HS[0]+120,5900],[HS[0]+120,6450],[RM[0]+250,6450],[RM[0]+250,RM[1]-80]])}"/></g>`;
+ s+=`<g class="sym L-r">${tip('Heating manifold: a radiator section at boiler temperature with a supply and return per radiator zone, and a floor section behind the mixing valve with a flow meter and actuator per loop')}<rect x="${RM[1]-60}" y="${RM[0]-300}" width="132" height="600"/><path class="mr" d="M${RM[1]},${RM[0]-250}L${RM[1]},${RM[0]+250}"/></g>`;
+ s+=`<g class="L-r">${tip('Boiler supply and return to the heating manifold, under the joists')}<path class="pr" style="stroke-dasharray:none;stroke-width:30" d="${P([[HS[0]-120,5500],[HS[0]-120,6600],[RM[0]-250,6600],[RM[0]-250,RM[1]-80]])}"/><path class="pr" style="stroke-width:30" d="${P([[HS[0]+120,5500],[HS[0]+120,6450],[RM[0]+250,6450],[RM[0]+250,RM[1]-80]])}"/></g>`;
  s+=T(RM[0]+400,RM[1]-100,'heating manifold','lr','style="text-anchor:end;font-size:120px"')+T(10470,6550,'boiler supply and return','lr','style="text-anchor:middle;font-size:110px"');
  s+=T(3300,WW-260,'wet wall: leaders under the joists with the water lines','lr','style="text-anchor:middle;font-size:120px" transform="rotate(-90 '+(WW-260)+' 3300)"');
  s+=T(RM[0]-420,8050,'AddOn loops ↗','lr','style="font-size:130px;text-anchor:end" transform="rotate(-90 8050 '+(RM[0]-420)+')"');
  s+=radSvg('b');
- s+=T(8200,RB-200,'radiator runs: own bundle west of the drain','lh','style="text-anchor:middle;font-size:110px;fill:var(--hot)" transform="rotate(-90 '+(RB-200)+' 8200)"');
+ s+=T(8200,RB-520,'radiator zone mains, west of the drain','lh','style="text-anchor:middle;font-size:110px;fill:var(--hot)" transform="rotate(-90 '+(RB-200)+' 8200)"');
  s+=issSvg('b');
  s+=dimSvg(0,17043,-650,'x',fi(17043))+dimSvg(0,7925,-650,'y',fi(7925))+north(8650,-150)+scale(500,17500);
  const el=document.getElementById('base');el.setAttribute('viewBox','-1100 -1000 10150 19200');el.innerHTML=s}
@@ -463,23 +478,23 @@ function drawHook(){let s='';
  s+=`<rect x="10" y="20" width="1420" height="40" style="fill:var(--fix);stroke:var(--line)"/>`+tx(20,14,'joists: the runs hang under them along the wet wall; the AddOn floor leaders go east through the rim','m');
  s+=`<line x1="10" y1="580" x2="1430" y2="580" style="stroke:var(--ink);stroke-width:3"/>`+tx(1430,596,'slab','m','text-anchor="end"');
  // boiler
- s+=box(30,300,170,200,'boiler')+tx(115,430,'existing, hot water','m','text-anchor="middle"')+tx(115,448,'≈80k Btu/h (nameplate)','m','text-anchor="middle"')+tx(115,290,'relief valve, 30 psi','m','text-anchor="middle"');
+ s+=box(30,300,170,200,'boiler')+tx(115,430,'new, wall-hung','m','text-anchor="middle"')+tx(115,448,'condensing, ≈100k out','m','text-anchor="middle"')+tx(115,290,'relief valve, 30 psi','m','text-anchor="middle"');
  // supply: boiler -> air separator -> circulator -> radiator supply header
- s+=Lp([[200,340],[290,340]],H)+box(290,320,70,40,'air sep.')+Lp([[360,340],[423,340]],H)+pumpG(445,340)+tx(445,388,'circulator','m','text-anchor="middle"');
+ s+=Lp([[200,340],[290,340]],H)+box(290,320,70,40,'separator')+Lp([[360,340],[423,340]],H)+pumpG(445,340)+tx(445,388,'circulator','m','text-anchor="middle"')+tx(325,378,'hydraulic separator','m','text-anchor="middle"')+tx(325,392,'(air, dirt, low-loss header)','m','text-anchor="middle"');
  s+=Lp([[467,340],[520,340],[520,239]],H);
  s+=Lp([[325,320],[325,270]],'var(--ink)','stroke-width:1.5')+`<ellipse class="bx" cx="325" cy="245" rx="26" ry="24"/>`+tx(325,205,'expansion tank','m','text-anchor="middle"');
- // radiator section: a supply and return per room
- const nR=RADR.length,x0=545,dx=40,hx1=x0+(nR-1)*dx+30;
+ // radiator section: a supply and return per zone
+ const nR=RADR.length,x0=560,dx=70,hx1=x0+(nR-1)*dx+30;
  s+=`<rect x="505" y="221" width="${hx1-505}" height="18" rx="4" style="fill:var(--hot);opacity:.85"/>`;
  s+=`<rect x="505" y="431" width="${hx1-505}" height="18" rx="4" style="fill:var(--cold);opacity:.6"/>`;
  RADR.forEach((nm,i)=>{const x=x0+i*dx;
-  s+=`<g>${tip(nm+': supply and return to its radiators, with a valve and actuator')}`+Lp([[x,221],[x,60]],H)+Lp([[x+16,431],[x+16,60]],C,DS)+valve(x+16,405)+`<rect class="bx" x="${x+9}" y="372" width="14" height="14"/></g>`;
+  s+=`<g>${tip(nm+': supply and return mains to its radiators, with a valve and actuator')}`+Lp([[x,221],[x,60]],H)+Lp([[x+16,431],[x+16,60]],C,DS)+valve(x+16,405)+`<rect class="bx" x="${x+9}" y="372" width="14" height="14"/></g>`;
   s+=`<text transform="translate(${x+10},172) rotate(-90)" style="font-size:13px">${esc(nm)}</text>`});
- s+=tx((505+hx1)/2,262,'radiators ≈160–180 °F, a pair per room','t','text-anchor="middle" style="font-size:13px"');
- s+=tx((505+hx1)/2,478,'valve and actuator on each room\'s return','m','text-anchor="middle"');
+ s+=tx((505+hx1)/2,262,'radiators ≈160–180 °F, a pair per zone','t','text-anchor="middle" style="font-size:13px"');
+ s+=tx((505+hx1)/2,478,'valve and actuator on each zone\'s return','m','text-anchor="middle"');
  // return to the boiler
  s+=Lp([[505,440],[200,440]],C,DS)+tx(330,432,'return to the boiler','m','text-anchor="middle"');
- // floor branch: mixing valve (boiler protection) and floor circulator
+ // floor branch: mixing valve and floor circulator
  const mx=hx1+35;
  s+=Lp([[hx1,230],[mx,230]],H)+box(mx,206,90,48,'mixing');
  s+=tx(mx+45,196,'≈110 °F out','m','text-anchor="middle"');
@@ -510,7 +525,8 @@ function drawJoists(){let b='';for(let i=0;i<4;i++){b+=`<rect class="wood" x="${
  document.getElementById('jnotes').innerHTML=[
   '<b>Tubing</b> is ½ in. PEX with an oxygen barrier (PEX-AL-PEX, or PEX-A with EVOH). Without the barrier, oxygen gets in and rusts the iron parts of the system.',
   '<b>Loops</b> stay under about 300 ft each, leaders included, and about the same length, so they balance. Run two passes per joist bay, 8 in. apart, in aluminum plates under the subfloor.',
-  '<b>Insulate below</b> every heated bay (R-19 here), or the heat goes down into the basement ceiling.',
+  '<b>Insulate below</b> every heated bay, or the heat goes down into the basement ceiling. Use foam that water can\'t ruin: 2 in. of foil-faced polyiso or XPS cut to fit below the plates (leave about a 1 in. air gap), or closed-cell spray foam. No fiberglass: a leak would soak it and hide.',
+  '<b>Waterproof the floor above.</b> Tile and grout aren\'t waterproof. Put a bonded waterproofing membrane (sheet or liquid) under the tile across the whole bath, turned 2–3 in. up the walls and sealed at the toilet flange, the tub, the shower and any drain, so a spill stays on top.',
   '<b>Keep clear</b> of the toilet flanges, the tub and shower drains and the vanity drains: the bays with drains stay unheated (H4 figure).',
   '<b>Pressure-test</b> the loops with air or water before the plates and insulation go on, and leave them under pressure while the floor is finished, so a nail through a tube shows up.',
  ].map(t=>`<li>${t}</li>`).join('')}
@@ -521,16 +537,26 @@ function drawSizing(){
  r+=`</tbody></table><p class="note">About ${Math.round(tot/1000)}k Btu/h at 25 Btu/h per ft², with ${lp} loops and ${Math.round(tu/50)*50} ft of ½ in. tubing, leaders included. The master-bath shower floor is left out; it can be added. The baths are heated from below with plates in the joist bays.</p>`;
  document.getElementById('rad').innerHTML=r;
  const gpmF=tot/(500*20);
- document.getElementById('src').innerHTML=`<div class="big">${Math.round(tot/1000)}k Btu/h</div><p class="note" style="margin:2px 0 10px">floor load, about ${gpmF.toFixed(1)} gpm at a 20 °F drop</p><p>The existing boiler (drawn at 80,000 Btu/h until the nameplate is read) covers the radiators and the floors. The floors take about ${Math.round(tot/1000)}k of it through the mixing valve. The radiators' share comes from the heat loss (decision 4).</p>`}
+ document.getElementById('src').innerHTML=`<div class="big">≈100k Btu/h</div><p class="note" style="margin:2px 0 10px">new boiler output; the floors take about ${Math.round(tot/1000)}k of it (${gpmF.toFixed(1)} gpm at a 20 °F drop)</p>
+ <ul class="jnotes" style="margin:0;padding-left:18px">
+ <li><b>Type:</b> wall-hung gas condensing boiler (a "mod-con"), sealed combustion, 95 % AFUE or better.</li>
+ <li><b>Size:</b> about 110,000 Btu/h input, 100,000 output, with a 10:1 turndown (down to about 11,000) so one zone or the bath floors alone don't make it short-cycle. The rough load is about 70,000 Btu/h; if the heat loss comes in under about 55,000, step down to the 80,000 size.</li>
+ <li><b>Controls:</b> outdoor reset with the sensor on the north wall, out of the sun; zone control for the four radiator zones and the floor section (built in or an add-on zone panel).</li>
+ <li><b>Piping:</b> a hydraulic separator, an ECM system circulator, the radiator section, and the mixing valve and circulator for the floors (H3).</li>
+ <li><b>Venting:</b> a 3 in. polypropylene exhaust and a 3 in. intake up a listed liner kit in the old boiler flue. The chimney has three flues, so the water heater keeps its own and the fireplace its own.</li>
+ <li><b>Condensate:</b> through a neutralizer to the utility floor drain.</li>
+ <li><b>Power and gas:</b> circuit 7 through its service switch; a 110,000 Btu/h outlet on the gas plan.</li>
+ <li><b>Comparable models:</b> Lochinvar Noble, Navien NHB, Weil-McLain ECO Tec, Viessmann Vitodens 100. Later, an indirect tank off this boiler could replace the gas water heater.</li>
+ </ul>`}
 function drawLists(){
  const rows=[];for(const d of ZD){const l=d.z.id==='ra'?'east through the rim':'north along the wet wall';for(let i=0;i<d.n;i++)rows.push(`<tr><td class="n">${rows.length+1}</td><td>${esc(d.z.n)}</td><td class="n">${Math.round(d.tube/d.n/10)*10} ft</td><td>${l}</td></tr>`)}
  document.querySelector('#loops tbody').innerHTML=rows.join('');
- document.querySelector('#radruns tbody').innerHTML=RADS.map(r=>{const l=RL.find(l=>l.r===r&&l.t==='s');return `<tr><td>${esc(r.n)}</td><td>${esc(r.w)}</td><td class="n">${r.sz} in.</td><td class="n">${Math.round((plen(radPath(l))+(r.j?plen(r.j):0)+(r.lv==='m'?2440:600))/FT/5)*5} ft</td></tr>`}).join('');
+ document.querySelector('#radruns tbody').innerHTML=ZG.map(g=>{const ml=sum(g.mains,m=>plen(m.pts)),bl=sum(g.br,b=>plen(b.pts)+(b.r.lv==='m'?2440:600))+sum(g.rs,r=>r.j?plen(r.j):0);return `<tr><td>${g.z.k} · ${esc(g.z.n)}</td><td>${esc(g.rs.map(r=>r.n).join(', '))}</td><td class="n">${g.z.m} in.</td><td class="n">${Math.round((ml+bl)/FT/5)*5} ft</td></tr>`}).join('')+`<tr><td colspan="3"><b>Total</b></td><td class="n"><b>${Math.round(sum(ZG,g=>sum(g.mains,m=>plen(m.pts))+sum(g.br,b=>plen(b.pts)+(b.r.lv==='m'?2440:600))+sum(g.rs,r=>r.j?plen(r.j):0))/FT/10)*10} ft</b></td></tr>`;
  document.getElementById('loopnote').textContent=`${rows.length} loops on the floor section of the heating manifold. The two bath pairs take wet-wall lanes 7 to 10, just west of the 6 water lines that run north (plumbing plan). The AddOn loops leave east through the rim.`;
- document.getElementById('figs').innerHTML=[['',RADS.length,'radiator runs'],['',RZ.length,'heated floor zones'],['',Math.round(sum(ZD,d=>d.a)),'ft² of heated floor'],['',sum(ZD,d=>d.n),'loops'],['',Math.round(sum(ZD,d=>d.tube)/50)*50+' ft','of ½ in. tubing'],['',Math.round(sum(ZD,d=>d.q)/1000)+'k','Btu/h at the floors'],['a',ISS.filter(i=>!i.d).length,'to do'],['',ISS.filter(i=>i.d).length,'to decide']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
+ document.getElementById('figs').innerHTML=[['',RADS.length,'radiators'],['',RZN.length,'radiator zones'],['',RZ.length,'heated floor zones'],['',Math.round(sum(ZD,d=>d.a)),'ft² of heated floor'],['',sum(ZD,d=>d.n),'loops'],['',Math.round(sum(ZD,d=>d.tube)/50)*50+' ft','of ½ in. tubing'],['',Math.round(sum(ZD,d=>d.q)/1000)+'k','Btu/h at the floors'],['a',ISS.filter(i=>!i.d).length,'to do'],['',ISS.filter(i=>i.d).length,'to decide']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
  document.getElementById('fixlist').innerHTML=ISS.map(i=>`<li class="${i.d?'d':''}"><span class="k">${i.k}</span><span><b>${esc(i.t)}</b>${esc(i.b)}</span></li>`).join('');
  const sv=(inner,vb='-330 -280 660 560')=>`<svg viewBox="${vb}" class="plan">${inner}</svg>`,ln=(c,w='')=>`<path class="${c}" d="M-300,0L300,0" ${w}/>`;
- document.getElementById('legend').innerHTML=[[`<rect class="rz" x="-280" y="-200" width="560" height="400"/>`,'Heated floor zone'],[ln('pr','style="stroke-width:30;stroke-dasharray:none"'),'Loop, ½ in. PEX, 8 in. on center'],[ln('pr'),'Leader, supply or return'],[`<defs><linearGradient id="lgR"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--cold)"/></linearGradient></defs><rect x="-280" y="-70" width="560" height="140" class="radi" style="fill:url(#lgR);stroke:url(#lgR)"/>`,'Radiator: in at red, out at blue; in series, each one bluer'],[`<path class="ph2" d="M-300,-60L300,-60"/><path class="ph2 ret" style="stroke:var(--cold)" d="M-300,60L300,60"/>`,'Radiator run: supply in (red), return out (blue)'],[`<g class="sym"><rect x="-66" y="-260" width="132" height="520"/><path class="mr" d="M0,-220L0,220"/></g>`,'Heating manifold'],[`<path class="pr" d="M-300,-60L300,-60M-300,60L300,60" style="stroke-dasharray:none;stroke-width:30"/>`,'Boiler supply and return'],[`<g class="iss"><circle cx="0" cy="0" r="190"/><text x="0" y="0">1</text></g>`,'Decision or to-do']].map(([g,t])=>`<div>${sv(g)}${esc(t)}</div>`).join('')}
+ document.getElementById('legend').innerHTML=[[`<rect class="rz" x="-280" y="-200" width="560" height="400"/>`,'Heated floor zone'],[ln('pr','style="stroke-width:30;stroke-dasharray:none"'),'Loop, ½ in. PEX, 8 in. on center'],[ln('pr'),'Leader, supply or return'],[`<defs><linearGradient id="lgR"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--cold)"/></linearGradient></defs><rect x="-280" y="-70" width="560" height="140" class="radi" style="fill:url(#lgR);stroke:url(#lgR)"/>`,'Radiator: in at red, out at blue; in series, each one bluer'],[`<path class="ph2" d="M-300,-60L300,-60"/><path class="ph2 ret" style="stroke:var(--cold)" d="M-300,60L300,60"/>`,'Radiator zone main (thick) and branch (thin): supply red, return blue'],[`<rect x="-70" y="-70" width="140" height="140" style="fill:var(--ink)"/>`,'Thermostatic radiator valve'],[`<g class="sym"><rect x="-66" y="-260" width="132" height="520"/><path class="mr" d="M0,-220L0,220"/></g>`,'Heating manifold'],[`<path class="pr" d="M-300,-60L300,-60M-300,60L300,60" style="stroke-dasharray:none;stroke-width:30"/>`,'Boiler supply and return'],[`<g class="iss"><circle cx="0" cy="0" r="190"/><text x="0" y="0">1</text></g>`,'Decision or to-do']].map(([g,t])=>`<div>${sv(g)}${esc(t)}</div>`).join('')}
 
 drawMain();drawBase();drawHook();drawJoists();drawSizing();drawLists();
 

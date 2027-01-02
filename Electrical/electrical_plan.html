@@ -282,6 +282,7 @@ const CK=[
  [30,'Basement room B (under master)',15,1,'14/2','DF'],
  [31,'Basement bath light and fan',15,1,'14/2','—'],
  [32,'Basement room C (south of room A)',15,1,'14/2','DF'],
+ [33,'Heating controls — zone panel, circulators, mixing valve (at the heating manifold)',15,1,'14/2','—'],
 ];
 const CKM=Object.fromEntries(CK.map(c=>[c[0],c]));
 
@@ -411,7 +412,7 @@ const BASE=[
  ['bb3','g',10000,290,'y',9],['bb12','g',8596,700,'x',9,'','north wall of the open basement (Room C wall)'],['bb4','g',14500,290,'y',9],
  ['bb9','g',10000,7635,'y',9,'','utility room'],['bb10','g',16750,2500,'x',9],['bb11','g',12700,4650,'y',9,'','service receptacle by panel'],
  ['wa','d',15637,7635,'y',5,'W','washer'],['dr','r240',16348,7635,'y',1,'DRY','30 A dryer receptacle (if electric)'],
- ['fu','j',10172,6080,null,7,'J','boiler connection (burner and circulator), fed through the service switch north of the chimney'],
+ ['fu','j',10172,6080,null,7,'J','boiler connection (new wall-hung condensing boiler on the chimney face), fed through the service switch north of the chimney'],['hcj','j',10700,7300,null,33,'J','heating controls at the heating manifold: zone panel, system and floor circulators, mixing valve (thermostat wiring not shown)'],
  // bath (south of room B): interior X 5067-6530, Y 4725-7773
  ['bt1','g',5867,7635,'y',22,'','vanity, within 3 ft of basin'],['btv','wl',5450,7700,'y',31,'','vanity light'],['btl','l',5600,5500,null,31],
  ['btf','fan',5600,6450,null,31,'','exhaust fan'],['bts','s',5550,4862,'y',31,'S2'],
@@ -557,7 +558,7 @@ function drawBase(){let s='';const t=152.4;
  s+=T(14300,7000,'Laundry','room','style="font-size:220px"');
  s+=[[14685,15269,7176,7671,'SINK'],[15294,15980,6958,7671,'W'],[16005,16691,7004,7671,'D']].map(f=>R(f,'fix')+T((f[0]+f[1])/2,(f[2]+f[3])/2,f[4],'fixt')).join('');
  // boiler and water heater against the chimney (from Basement/place_utility.py)
- s+=R([9905,10439,5105,5842],'fix')+T(10172,5474,'BOILER','fixt','style="font-size:105px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
+ s+=R([9909,10354,5100,5500],'fix')+T(10132,5300,'BOILER','fixt','style="font-size:95px"')+`<circle class="fix" cx="5384" cy="10868" r="279"/>`+T(10868,5384,'WH','fixt');
  s+=chim(false);
  s+=BW.map(w=>R(w,'wall')).join('')+[{h:[3073,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[3073,4679.95],a:'x',w:813,d:1,s:1,t:89},{h:[6692.9,3244.85],a:'x',w:813,d:1,s:-1,t:89},{h:[6320.2,4680.15],a:'x',w:711,d:-1,s:1,t:89},{h:[6828.2,4680.15],a:'x',w:813,d:1,s:1,t:89}].map(doorSvg).join('');
  s+=T(1500,1676,'Room A','room','style="font-size:260px"')+T(1840,1676,fi(5588)+' × '+fi(3048),'dim')+T(1500,6248,'Room B','room','style="font-size:260px"')+T(1840,6248,fi(4826)+' × '+fi(3048),'dim')+T(6450,1676,'Room C','room','style="font-size:260px"')+T(6790,1676,fi(2540)+' × '+fi(3048),'dim')+T(5350,3962,'Hall','room','style="font-size:220px"')+T(6050,6150,'Bath','room','style="font-size:210px"')+T(6270,6150,fi(1462)+' × '+fi(3048),'dim','style="font-size:140px"')+T(8300,6000,'Utility','room','style="font-size:260px"')+T(8640,6000,fi(5091)+' × '+fi(3048),'dim');

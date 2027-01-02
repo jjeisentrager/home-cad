@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Build the generic boiler and water heater library parts, then place them in
 the basement utility room against the east face of the chimney (world Y=5080),
-both facing east (+Y): the existing hot-water boiler at the north end of the
-chimney face and the water heater south of it (+X). Their vent connectors run
+both facing east (+Y): the new wall-hung condensing boiler (hung on the chimney face) at the
+north end and the water heater south of it (+X). Their vent connectors run
 straight back into the chimney. (The house heats with a boiler and radiators;
 an earlier version placed a furnace here, and any Furnace link is removed.)
 
@@ -19,13 +19,13 @@ def P(*a): rep.write(" ".join(str(x) for x in a) + "\n"); rep.flush()
 
 FLOOR = 101.6
 CHIM_X0, CHIM_X1, CHIM_FACE = 9855.2, 11658.6, 5080.0
-GAP_BACK = 25.0          # air gap between the units and the chimney
+GAP_BACK = 25.0          # air gap between the water heater and the chimney (the boiler hangs on its backer)
 BOIL_X0 = CHIM_X0 + 50.0
 WH_X0 = BOIL_X0 + 21 * 25.4 + 150.0   # unchanged from the furnace layout
 
-P("start"); runpy.run_path(os.path.join(R, "Library/Boiler-CastIron/build_boiler.py")); P("boiler built")
+P("start"); runpy.run_path(os.path.join(R, "Library/Boiler-Condensing/build_boiler.py")); P("boiler built")
 runpy.run_path(os.path.join(R, "Library/WaterHeater-Gas50/build_water_heater.py"))
-bdoc = App.openDocument(os.path.join(R, "Library/Boiler-CastIron/Boiler-CastIron.FCStd"))
+bdoc = App.openDocument(os.path.join(R, "Library/Boiler-Condensing/Boiler-Condensing.FCStd"))
 wdoc = App.openDocument(os.path.join(R, "Library/WaterHeater-Gas50/WaterHeater-Gas50.FCStd"))
 
 P("parts built"); bas = App.openDocument(os.path.join(R, "Basement/Basement.FCStd")); P("basement open")
@@ -33,7 +33,7 @@ asm = bas.getObject("Assembly")
 if bas.getObject("Furnace") is not None:
     bas.removeObject("Furnace"); P("removed the old Furnace link")
 JOBS = [
-    ("Boiler", bdoc.getObject("Part"), V(BOIL_X0, CHIM_FACE + GAP_BACK, FLOOR)),
+    ("Boiler", bdoc.getObject("Part"), V(BOIL_X0 + 40.0, CHIM_FACE, FLOOR)),
     ("WaterHeater", wdoc.getObject("Part"), V(WH_X0, CHIM_FACE + GAP_BACK, FLOOR)),
 ]
 for name, part, base in JOBS:
