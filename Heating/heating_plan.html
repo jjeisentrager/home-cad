@@ -135,7 +135,7 @@ body.off-w .L-w,body.off-v .L-v,body.off-c .L-c,body.off-h .L-h,body.off-r .L-r,
  table{font-size:9pt}
  .cols{display:block}.cols li{break-inside:avoid}
 }
-.radi{fill:light-dark(#f6d6cf,#5a2a22);stroke:var(--hot);stroke-width:22}.ph2{fill:none;stroke:var(--hot);stroke-width:16;stroke-linejoin:round}.ph2.ret{stroke-dasharray:60 40}
+.radi{fill-opacity:.4;stroke-width:22}.ph2{fill:none;stroke:var(--hot);stroke-width:16;stroke-linejoin:round}.ph2.ret{stroke-dasharray:60 40}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -358,15 +358,24 @@ const RADS=[
 ];
 const RADR=RADS.map(r=>r.n);
 const RB=7360; // the radiator runs hang in their own bundle just west of the building drain (drain Y 7402-7491)
-const RL=(()=>{let n=0,k=0;const L=[];for(const r of RADS){const d=r.c[0]<RM[0]?-1:1;for(const t of['s','r'])L.push({r,t,d,lane:d<0?n++:k++})}return L})();
-function radPath(l){const y=RB-l.lane*24,e=l.t==='r'?(l.r.cr||[l.r.c[0]+45,l.r.c[1]]):l.r.c,x0=RM[0]+(l.t==='r'?90:-90);return [[x0,RM[1]],[x0,y],[e[0],y],[e[0],e[1]]]}
+// each radiator: supply in at one end (c), return out at the other (cr, or the far end of the radiator)
+const radOut=r=>{if(r.cr)return r.cr;const b=r.r,c=r.c;if(b[1]-b[0]>b[3]-b[2])return [Math.abs(c[0]-b[0])<Math.abs(c[0]-b[1])?b[1]-100:b[0]+100,c[1]];return [c[0]+Math.sign(c[0]-(b[0]+b[1])/2)*90,Math.abs(c[1]-b[2])<Math.abs(c[1]-b[3])?b[3]-100:b[2]+100]};
+const RL=(()=>{let n=0,k=0;const L=[];for(const r of RADS)for(const t of['s','r']){const e=t==='s'?r.c:radOut(r),d=e[0]<RM[0]?-1:1;L.push({r,t,e,d,lane:d<0?n++:k++})}return L})();
+function radPath(l){const y=RB-l.lane*24,e=l.e,x0=RM[0]+(l.t==='r'?90:-90);return [[x0,RM[1]],[x0,y],[e[0],y],[e[0],e[1]]]}
 const plen=pts=>pts.slice(1).reduce((a,p,i)=>a+Math.abs(p[0]-pts[i][0])+Math.abs(p[1]-pts[i][1]),0);
+// color along a series run: red in, blue out, blended in between
+const rcol=t=>t<=0?'var(--hot)':t>=1?'var(--cold)':`color-mix(in oklab, var(--hot) ${Math.round(100-t*100)}%, var(--cold))`;
 function radSvg(level){let s='';
- for(const r of RADS.filter(r=>r.lv===level))for(const b of[r.r,r.r2].filter(Boolean))s+=`<g class="L-h">${tip(r.n+': '+r.w)}<rect x="${b[2]}" y="${b[0]}" width="${b[3]-b[2]}" height="${b[1]-b[0]}" class="radi"/></g>`;
- if(level==='m')for(const r of RADS.filter(r=>r.lv==='m'))s+=`<g class="L-h">${tip(r.n+': supply and return come up through the floor here')}<circle cx="${r.c[1]}" cy="${r.c[0]}" r="70" style="fill:var(--hot)"/></g>`;
- if(level==='b'){for(const l of RL)s+=`<g class="L-h">${tip(`${l.t==='s'?'Supply':'Return'} — ${l.r.n} radiator, ${l.r.sz} in. PEX home run`)}<path class="ph2${l.t==='r'?' ret':''}" d="${P(radPath(l))}"/></g>`;
-  for(const r of RADS)if(r.j)s+=`<g class="L-h">${tip(r.n+': series pipe from the first radiator to the second')}<path class="ph2" d="${P(r.j)}"/></g>`;
-  for(const r of RADS.filter(r=>r.lv==='m'))s+=`<g class="L-h">${tip(r.n+' (main floor): up through the floor to its radiator')}<circle cx="${r.c[1]}" cy="${r.c[0]}" r="70" style="fill:var(--sheet);stroke:var(--hot);stroke-width:22"/></g>`+T(r.c[0],r.c[1]+(r.c[1]<3000?110:-110),'↑ '+r.n,'ann','style="font-size:100px;text-anchor:'+(r.c[1]<3000?'start':'end')+'"');}
+ RADS.forEach((r,ri)=>{if(r.lv!==level)return;const bs=[r.r,r.r2].filter(Boolean),n=bs.length;
+  bs.forEach((b,k)=>{const inP=k===0?r.c:r.j[r.j.length-1],lx=b[1]-b[0]>b[3]-b[2],cx=(b[2]+b[3])/2,cy=(b[0]+b[1])/2;
+   let x1=cx,y1=cy,x2=cx,y2=cy;if(lx){const a=Math.abs(inP[0]-b[0])<Math.abs(inP[0]-b[1]);y1=a?b[0]:b[1];y2=a?b[1]:b[0]}else{const a=Math.abs(inP[1]-b[2])<Math.abs(inP[1]-b[3]);x1=a?b[2]:b[3];x2=a?b[3]:b[2]}
+   const id=`rg${ri}_${k}`;
+   s+=`<g class="L-h">${tip(r.n+': '+r.w+(n>1?` (${k+1} of ${n} in series)`:'')+'. Supply in at the red end, return out at the blue end')}<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" style="stop-color:${rcol(k/n)}"/><stop offset="1" style="stop-color:${rcol((k+1)/n)}"/></linearGradient></defs><rect x="${b[2]}" y="${b[0]}" width="${b[3]-b[2]}" height="${b[1]-b[0]}" class="radi" style="fill:url(#${id});stroke:url(#${id})"/></g>`})});
+ const dot=(r,fill)=>[[r.c,'var(--hot)','supply'],[radOut(r),'var(--cold)','return']].map(([p,c,w])=>`<g class="L-h">${tip(r.n+' (main floor): '+w+' '+(level==='m'?'comes up through the floor here':'goes up through the floor to its radiator'))}<circle cx="${p[1]}" cy="${p[0]}" r="70" style="${fill?`fill:${c}`:`fill:var(--sheet);stroke:${c};stroke-width:22`}"/></g>`).join('');
+ if(level==='m')for(const r of RADS.filter(r=>r.lv==='m'))s+=dot(r,true);
+ if(level==='b'){for(const l of RL)s+=`<g class="L-h">${tip(`${l.t==='s'?'Supply':'Return'} — ${l.r.n} radiator, ${l.r.sz} in. PEX home run`)}<path class="ph2${l.t==='r'?' ret':''}" style="stroke:${l.t==='s'?rcol(0):rcol(1)}" d="${P(radPath(l))}"/></g>`;
+  for(const r of RADS)if(r.j)s+=`<g class="L-h">${tip(r.n+': series pipe from the first radiator to the second')}<path class="ph2" style="stroke:${rcol(1/2)}" d="${P(r.j)}"/></g>`;
+  for(const r of RADS.filter(r=>r.lv==='m'))s+=dot(r,false)+T(r.c[0],r.c[1]+(r.c[1]<3000?110:-110),'↑ '+r.n,'ann','style="font-size:100px;text-anchor:'+(r.c[1]<3000?'start':'end')+'"');}
  return s}
 const ISS=[
  {k:1,t:'Check the boiler: nameplate, condition and boiler protection',b:'The existing hot-water boiler is the heat source for everything. Read its nameplate (drawn here at 80,000 Btu/h) and have it serviced. If it is a cast-iron boiler that isn\'t a condensing boiler, the floor section needs a mixing valve with boiler protection, or primary/secondary piping, so its return stays above about 130 °F (H3).',at:[['b',9600,5900]]},
@@ -462,14 +471,14 @@ function drawHook(){let s='';
  // radiator section: a supply and return per room
  const nR=RADR.length,x0=545,dx=40,hx1=x0+(nR-1)*dx+30;
  s+=`<rect x="505" y="221" width="${hx1-505}" height="18" rx="4" style="fill:var(--hot);opacity:.85"/>`;
- s+=`<rect x="505" y="431" width="${hx1-505}" height="18" rx="4" style="fill:var(--hot);opacity:.5"/>`;
+ s+=`<rect x="505" y="431" width="${hx1-505}" height="18" rx="4" style="fill:var(--cold);opacity:.6"/>`;
  RADR.forEach((nm,i)=>{const x=x0+i*dx;
-  s+=`<g>${tip(nm+': supply and return to its radiators, with a valve and actuator')}`+Lp([[x,221],[x,60]],H)+Lp([[x+16,431],[x+16,60]],H,DS)+valve(x+16,405)+`<rect class="bx" x="${x+9}" y="372" width="14" height="14"/></g>`;
+  s+=`<g>${tip(nm+': supply and return to its radiators, with a valve and actuator')}`+Lp([[x,221],[x,60]],H)+Lp([[x+16,431],[x+16,60]],C,DS)+valve(x+16,405)+`<rect class="bx" x="${x+9}" y="372" width="14" height="14"/></g>`;
   s+=`<text transform="translate(${x+10},172) rotate(-90)" style="font-size:13px">${esc(nm)}</text>`});
  s+=tx((505+hx1)/2,262,'radiators ≈160–180 °F, a pair per room','t','text-anchor="middle" style="font-size:13px"');
  s+=tx((505+hx1)/2,478,'valve and actuator on each room\'s return','m','text-anchor="middle"');
  // return to the boiler
- s+=Lp([[505,440],[200,440]],H,DS)+tx(330,432,'return to the boiler','m','text-anchor="middle"');
+ s+=Lp([[505,440],[200,440]],C,DS)+tx(330,432,'return to the boiler','m','text-anchor="middle"');
  // floor branch: mixing valve (boiler protection) and floor circulator
  const mx=hx1+35;
  s+=Lp([[hx1,230],[mx,230]],H)+box(mx,206,90,48,'mixing');
@@ -521,7 +530,7 @@ function drawLists(){
  document.getElementById('figs').innerHTML=[['',RADS.length,'radiator runs'],['',RZ.length,'heated floor zones'],['',Math.round(sum(ZD,d=>d.a)),'ft² of heated floor'],['',sum(ZD,d=>d.n),'loops'],['',Math.round(sum(ZD,d=>d.tube)/50)*50+' ft','of ½ in. tubing'],['',Math.round(sum(ZD,d=>d.q)/1000)+'k','Btu/h at the floors'],['a',ISS.filter(i=>!i.d).length,'to do'],['',ISS.filter(i=>i.d).length,'to decide']].map(f=>`<div class="${f[0]}"><b>${f[1]}</b>${f[2]}</div>`).join('');
  document.getElementById('fixlist').innerHTML=ISS.map(i=>`<li class="${i.d?'d':''}"><span class="k">${i.k}</span><span><b>${esc(i.t)}</b>${esc(i.b)}</span></li>`).join('');
  const sv=(inner,vb='-330 -280 660 560')=>`<svg viewBox="${vb}" class="plan">${inner}</svg>`,ln=(c,w='')=>`<path class="${c}" d="M-300,0L300,0" ${w}/>`;
- document.getElementById('legend').innerHTML=[[`<rect class="rz" x="-280" y="-200" width="560" height="400"/>`,'Heated floor zone'],[ln('pr','style="stroke-width:30;stroke-dasharray:none"'),'Loop, ½ in. PEX, 8 in. on center'],[ln('pr'),'Leader, supply or return'],[`<rect x="-280" y="-70" width="560" height="140" class="radi"/>`,'Radiator (existing)'],[`<path class="ph2" d="M-300,-60L300,-60"/><path class="ph2 ret" d="M-300,60L300,60"/>`,'Radiator run: supply, return'],[`<g class="sym"><rect x="-66" y="-260" width="132" height="520"/><path class="mr" d="M0,-220L0,220"/></g>`,'Heating manifold'],[`<path class="pr" d="M-300,-60L300,-60M-300,60L300,60" style="stroke-dasharray:none;stroke-width:30"/>`,'Boiler supply and return'],[`<g class="iss"><circle cx="0" cy="0" r="190"/><text x="0" y="0">1</text></g>`,'Decision or to-do']].map(([g,t])=>`<div>${sv(g)}${esc(t)}</div>`).join('')}
+ document.getElementById('legend').innerHTML=[[`<rect class="rz" x="-280" y="-200" width="560" height="400"/>`,'Heated floor zone'],[ln('pr','style="stroke-width:30;stroke-dasharray:none"'),'Loop, ½ in. PEX, 8 in. on center'],[ln('pr'),'Leader, supply or return'],[`<defs><linearGradient id="lgR"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--cold)"/></linearGradient></defs><rect x="-280" y="-70" width="560" height="140" class="radi" style="fill:url(#lgR);stroke:url(#lgR)"/>`,'Radiator: in at red, out at blue; in series, each one bluer'],[`<path class="ph2" d="M-300,-60L300,-60"/><path class="ph2 ret" style="stroke:var(--cold)" d="M-300,60L300,60"/>`,'Radiator run: supply in (red), return out (blue)'],[`<g class="sym"><rect x="-66" y="-260" width="132" height="520"/><path class="mr" d="M0,-220L0,220"/></g>`,'Heating manifold'],[`<path class="pr" d="M-300,-60L300,-60M-300,60L300,60" style="stroke-dasharray:none;stroke-width:30"/>`,'Boiler supply and return'],[`<g class="iss"><circle cx="0" cy="0" r="190"/><text x="0" y="0">1</text></g>`,'Decision or to-do']].map(([g,t])=>`<div>${sv(g)}${esc(t)}</div>`).join('')}
 
 drawMain();drawBase();drawHook();drawJoists();drawSizing();drawLists();
 
